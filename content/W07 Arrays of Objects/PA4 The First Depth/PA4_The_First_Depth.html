@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 PA4 - The First Depth</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Programming Assignment 4</strong>
+  <span>Spring 2027 · Niflheim, part 4</span>
+</header>
+<main>
+
+<h1>PA4 — The First Depth</h1>
+<div class="student-info">
+  <div><label>Name:</label><span class="line">&nbsp;</span></div>
+  <div><label>Section:</label><span class="line">&nbsp;</span></div>
+</div>
+
+<h2>Scenario</h2>
+<div class="scenario">
+<p>Your hero and your <code>Enemy</code> class are ready. Now they need somewhere to meet. The first depth of Niflheim is a 5 × 5 grid of frozen rooms: some hold enemies, some treasure, one a shrine, and one the stairs down.</p>
+<p>You'll write <strong><code>Room</code></strong>, one room, and <strong><code>Depth</code></strong>, the grid of rooms and the hero's place in it. The given <code>ExploreDepth</code> program turns them into a game you can walk through with <code>n</code>, <code>s</code>, <code>e</code>, <code>w</code>.</p>
+</div>
+
+<div class="objectives">
+<strong>You will practice (Weeks 7–8):</strong>
+<ul>
+<li>a 2D array of objects, <code>Room[][]</code>, built from a 1D array of <code>String</code>s</li>
+<li>bounds checking: moving off the grid is a wall, not a crash</li>
+<li>row-by-row traversal: counting, searching (returning <code>{row, col}</code> or <code>null</code>), and building a <code>String</code></li>
+<li>collecting objects into a partially filled array and returning an exactly sized copy</li>
+<li>a class with a <code>null</code>-able object field (Week 6)</li>
+</ul>
+</div>
+
+<div class="warning"><strong>Due:</strong> Sunday, March 14, 2027, 11:59 pm ET. Submit <code>Room.java</code> and <code>Depth.java</code> on Canvas. Keep every header and constant exactly as in the starter: <code>ExploreDepth</code> and the grader use them. Output must match the sample runs exactly.</div>
+
+<h2>Timeline</h2>
+<table>
+<thead><tr><th scope="col">When</th><th scope="col">What you can do</th></tr></thead>
+<tbody><tr><td>Week 7 (now)</td><td>Part A, <code>Room</code>: only Weeks 5–6 skills. Then <code>livingEnemies</code>'s idea (collect into a partially filled array) from the Week 7 lectures.</td></tr><tr><td>Week 8, after the 2D arrays lecture</td><td>Parts B and C, <code>Depth</code>.</td></tr></tbody>
+</table>
+
+<h2>Files</h2>
+<table>
+<thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+<tbody><tr><td><code>Dice.java</code>, <code>Hero.java</code></td><td><strong>Given. Don't change them.</strong> The same as PA3.</td></tr><tr><td><code>Enemy.java</code></td><td><strong>Given:</strong> the PA3 checkpoint. You may use your own PA3 <code>Enemy</code> instead if it passes all PA3 tests.</td></tr><tr><td><code>ExploreDepth.java</code></td><td><strong>Given. Don't change it.</strong> The game. Read it: it shows how every method you write is used.</td></tr><tr><td><code>DepthTester.java</code></td><td><strong>Given.</strong> Checks <code>Room</code> first, then <code>Depth</code>. Every actual value should equal its <code>Expected</code> value. It stops at the first <code>null</code> enemy, so finish Part A before running it.</td></tr><tr><td><code>Room.java</code>, <code>Depth.java</code></td><td>Your classes. The starters have every header and constant.</td></tr></tbody>
+</table>
+
+<h2>The layout</h2>
+<p>A depth is described by 5 <code>String</code>s of 5 characters, one per row. <code>ExploreDepth</code> uses this one:</p>
+<pre aria-label="The DEPTH_1 layout" tabindex="0">"@.D.$",
+".W..+",
+"..T..",
+"$...D",
+"+.W.&gt;"</pre>
+<table>
+<thead><tr><th scope="col">Symbol</th><th scope="col">Constant</th><th scope="col">Room</th></tr></thead>
+<tbody><tr><td><code>@</code></td><td><code>START</code></td><td>where the hero starts (an empty room)</td></tr><tr><td><code>.</code></td><td><code>EMPTY</code></td><td>nothing</td></tr><tr><td><code>D</code> <code>W</code> <code>T</code></td><td><code>DRAUGR</code> <code>WOLF</code> <code>TROLL</code></td><td>an enemy, made with <code>Enemy.spawn</code>: Draugr, Frost Wolf, Troll</td></tr><tr><td><code>$</code></td><td><code>TREASURE</code></td><td>a chest with <code>TREASURE_GOLD</code> (12) gold</td></tr><tr><td><code>+</code></td><td><code>SHRINE</code></td><td>heals <code>SHRINE_HEAL</code> (15) HP, once</td></tr><tr><td><code>&gt;</code></td><td><code>STAIRS</code></td><td>the way down: the depth is cleared</td></tr></tbody>
+</table>
+<p>Rows are numbered 0–4 from the top and columns 0–4 from the left. North is row − 1, south row + 1, east column + 1, west column − 1.</p>
+
+<h2>Part A — Room <span class="concept-tag">CLASSES, NULL</span></h2>
+<p>Private fields: the symbol, whether the room has been visited, its <code>Enemy</code> (or <code>null</code>), its gold, and whether its shrine still glows. Then:</p>
+<table>
+<thead><tr><th scope="col">Member</th><th scope="col">Does</th></tr></thead>
+<tbody><tr><td><code>Room(char symbol)</code></td><td>stores the symbol; not visited. <code>D</code>/<code>W</code>/<code>T</code> → spawn that enemy, otherwise the enemy is <code>null</code>. A <code>$</code> room starts with <code>TREASURE_GOLD</code>; a <code>+</code> room's shrine starts lit.</td></tr><tr><td><code>char getSymbol()</code>, <code>boolean isVisited()</code>, <code>void visit()</code></td><td>the obvious</td></tr><tr><td><code>Enemy getEnemy()</code></td><td>the enemy, or <code>null</code>. A defeated enemy is still returned.</td></tr><tr><td><code>boolean hasLivingEnemy()</code></td><td>an enemy is here and not defeated</td></tr><tr><td><code>int takeGold()</code></td><td>returns the gold and leaves 0 behind</td></tr><tr><td><code>boolean useShrine()</code></td><td><code>true</code> the first time in a lit shrine room (and the shrine goes dark); <code>false</code> otherwise</td></tr><tr><td><code>String describe()</code></td><td>see the table below</td></tr><tr><td><code>char mapSymbol()</code></td><td><code>?</code> if not visited. Once visited: <code>.</code> for the start room and for a room whose enemy is defeated, otherwise the symbol.</td></tr></tbody>
+</table>
+<table>
+<thead><tr><th scope="col">Room</th><th scope="col">describe() returns</th></tr></thead>
+<tbody><tr><td>enemy, standing</td><td><code>A Draugr blocks your path!</code> (the enemy's name)</td></tr><tr><td>enemy, defeated</td><td><code>The Draugr's remains lie frozen in the snow.</code></td></tr><tr><td>treasure</td><td><code>A chest glints in the ice.</code>, or <code>An empty chest.</code> once the gold is taken</td></tr><tr><td>shrine</td><td><code>A shrine to Eir glows softly.</code>, or <code>The shrine is dark.</code> once used</td></tr><tr><td>stairs</td><td><code>Stairs lead down into the dark.</code></td></tr><tr><td>anything else</td><td><code>Ice and silence.</code></td></tr></tbody>
+</table>
+
+<h2>Part B — Depth: the grid and moving <span class="concept-tag">2D ARRAYS</span></h2>
+<p>Private fields: a <code>Room[][]</code>, the hero's row and column, and the number of moves made.</p>
+<table>
+<thead><tr><th scope="col">Member</th><th scope="col">Does</th></tr></thead>
+<tbody><tr><td><code>Depth(String[] layout)</code></td><td>builds a <code>SIZE</code> × <code>SIZE</code> grid, one <code>Room</code> per character (<code>layout[r].charAt(c)</code>). The hero starts on the <code>@</code> room, which is visited. Moves start at 0.</td></tr><tr><td><code>int getRow()</code>, <code>int getCol()</code>, <code>int getMoves()</code></td><td>the obvious</td></tr><tr><td><code>Room current()</code></td><td>the hero's room</td></tr><tr><td><code>Room roomAt(int r, int c)</code></td><td>that room, or <code>null</code> if <code>(r, c)</code> is outside the grid</td></tr><tr><td><code>boolean move(char dir)</code></td><td><code>'n'</code>, <code>'s'</code>, <code>'e'</code>, or <code>'w'</code>: moves one room, visits it, counts the move, returns <code>true</code>. Off the grid, or any other character: returns <code>false</code> and changes nothing.</td></tr></tbody>
+</table>
+<p class="hint">Use <code>roomAt</code> inside <code>move</code> to check the target. One bounds check, in one place.</p>
+
+<h2>Part C — Depth: traversals <span class="concept-tag">SEARCH, COUNT, COLLECT</span></h2>
+<table>
+<thead><tr><th scope="col">Member</th><th scope="col">Returns</th></tr></thead>
+<tbody><tr><td><code>String map()</code></td><td>5 lines of 5 characters separated by single spaces, lines separated by <code>\n</code> (no newline at the end): <code>@</code> on the hero's room, every other room's <code>mapSymbol()</code></td></tr><tr><td><code>int count(char symbol)</code></td><td>how many rooms were built from that symbol</td></tr><tr><td><code>int[] find(char symbol)</code></td><td><code>{{row, col}}</code> of the first room with that symbol, searching row by row; <code>null</code> if there is none</td></tr><tr><td><code>Enemy[] livingEnemies()</code></td><td>every enemy still standing, row by row, in an array of <strong>exactly</strong> the right length. Collect into a partially filled array first, then <code>Arrays.copyOf</code>.</td></tr></tbody>
+</table>
+
+<h2>Expected output of DepthTester</h2>
+<pre aria-label="Expected output of DepthTester" tabindex="0">==== Room ====
+A chest glints in the ice.   Expected: A chest glints in the ice.
+12 then 0   Expected: 12 then 0
+An empty chest.   Expected: An empty chest.
+true then false   Expected: true then false
+false   Expected: false
+Troll, alive: true   Expected: Troll, alive: true
+Map symbol: ?   Expected: ?
+Map symbol: T   Expected: T
+The Troll's remains lie frozen in the snow.   Expected: The Troll's remains lie frozen in the snow.
+Map symbol: ., alive: false   Expected: ., alive: false
+Empty room enemy: null   Expected: null
+==== Depth ====
+Start: 2,2   Expected: 2,2
+Count D: 1, count .: 20   Expected: 1, 20
+Stairs at: [4, 4]   Expected: [4, 4]
+Find X: null   Expected: null
+roomAt(5, 0): null   Expected: null
+Living enemies: 3   Expected: 3
+First enemy: Draugr   Expected: Draugr
+move('n'): true -&gt; 1,2   Expected: true -&gt; 1,2
+move('x'): false   Expected: false
+move('n'): true, move('n'): false   Expected: true, false
+Moves: 2   Expected: 2
+Living enemies: 2   Expected: 2
+Map:
+? ? . ? ?
+? @ . ? ?
+? ? . ? ?
+? ? ? ? ?
+? ? ? ? ?
+Expected:
+? ? . ? ?
+? @ . ? ?
+? ? . ? ?
+? ? ? ? ?
+? ? ? ? ?</pre>
+
+<h2>Sample runs of ExploreDepth</h2>
+<p>Text after each prompt is what the player typed.</p>
+<h3>Sample run 1: treasure, a shrine, two fights, and the stairs</h3>
+<pre aria-label="Sample run 1: treasure, a shrine, two fights, and the stairs" tabindex="0">=== NIFLHEIM: THE FIRST DEPTH ===
+Your hero's name: Astrid
+Training points for ATTACK (0-4): 2
+Dice seed: 42
+
+@ ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+Enemies on this depth: 5
+
+Astrid     [##########] 30/30  Gold: 10  &gt; e
+Ice and silence.
+
+Astrid     [##########] 30/30  Gold: 10  &gt; e
+A Draugr blocks your path!
+  You roll 3 and hit the Draugr for 7.
+  The Draugr rolls 4 and hits you for 4.
+  You roll 1 and hit the Draugr for 5.
+  The Draugr rolls 3 and hits you for 3.
+  You roll 1 and hit the Draugr for 5.
+  The Draugr rolls 2 and hits you for 2.
+  You roll 6: CRITICAL! You hit the Draugr for 20.
+You defeat the Draugr and take 8 gold.
+
+Astrid     [#######---] 21/30  Gold: 18  &gt; s
+Ice and silence.
+
+Astrid     [#######---] 21/30  Gold: 18  &gt; map
+. . . ? ?
+? ? @ ? ?
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+
+Astrid     [#######---] 21/30  Gold: 18  &gt; look
+Ice and silence.
+Enemies left: 4
+
+Astrid     [#######---] 21/30  Gold: 18  &gt; fly
+Commands: n s e w map look quit
+
+Astrid     [#######---] 21/30  Gold: 18  &gt; n
+The Draugr's remains lie frozen in the snow.
+
+Astrid     [#######---] 21/30  Gold: 18  &gt; n
+A wall of ice blocks your way.
+
+Astrid     [#######---] 21/30  Gold: 18  &gt; e
+Ice and silence.
+
+Astrid     [#######---] 21/30  Gold: 18  &gt; e
+A chest glints in the ice.
+You take 12 gold.
+
+Astrid     [#######---] 21/30  Gold: 30  &gt; s
+A shrine to Eir glows softly.
+Warmth returns to your limbs. (30/30 HP)
+
+Astrid     [##########] 30/30  Gold: 30  &gt; s
+Ice and silence.
+
+Astrid     [##########] 30/30  Gold: 30  &gt; s
+A Draugr blocks your path!
+  You roll 3 and hit the Draugr for 7.
+  The Draugr rolls 2 and hits you for 2.
+  You roll 6: CRITICAL! You hit the Draugr for 20.
+You defeat the Draugr and take 8 gold.
+
+Astrid     [#########-] 28/30  Gold: 38  &gt; s
+Stairs lead down into the dark.
+
+*** Astrid descends to depth 2 after 10 moves, with 38 gold. ***
+. . . . $
+? ? . ? +
+? ? ? ? .
+? ? ? ? .
+? ? ? ? @</pre>
+<h3>Sample run 2: fighting everything is a bad plan</h3>
+<pre aria-label="Sample run 2: fighting everything is a bad plan" tabindex="0">=== NIFLHEIM: THE FIRST DEPTH ===
+Your hero's name: Bjorn
+Training points for ATTACK (0-4): 3
+Dice seed: 4
+
+@ ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+Enemies on this depth: 5
+
+Bjorn      [##########] 30/30  Gold: 10  &gt; e
+Ice and silence.
+
+Bjorn      [##########] 30/30  Gold: 10  &gt; e
+A Draugr blocks your path!
+  You roll 3 and hit the Draugr for 8.
+  The Draugr rolls 5 and hits you for 6.
+  You roll 4 and hit the Draugr for 9.
+  The Draugr rolls 5 and hits you for 6.
+  You roll 4 and hit the Draugr for 9.
+You defeat the Draugr and take 8 gold.
+
+Bjorn      [######----] 18/30  Gold: 18  &gt; s
+Ice and silence.
+
+Bjorn      [######----] 18/30  Gold: 18  &gt; w
+A Frost Wolf blocks your path!
+  You roll 4 and hit the Frost Wolf for 11.
+  The Frost Wolf rolls 2 and hits you for 4.
+  You roll 5 and hit the Frost Wolf for 12.
+You defeat the Frost Wolf and take 4 gold.
+
+Bjorn      [####------] 14/30  Gold: 22  &gt; s
+Ice and silence.
+
+Bjorn      [####------] 14/30  Gold: 22  &gt; e
+A Troll blocks your path!
+  You roll 1 and hit the Troll for 7.
+  The Troll rolls 2 and hits you for 5.
+  You roll 3 and hit the Troll for 9.
+  The Troll rolls 3 and hits you for 6.
+  You drink your mead and recover 10 HP.
+  You roll 3 and hit the Troll for 9.
+  The Troll rolls 3 and hits you for 6.
+  You roll 3 and hit the Troll for 9.
+You defeat the Troll and take 15 gold.
+
+Bjorn      [##--------] 7/30  Gold: 37  &gt; s
+Ice and silence.
+
+Bjorn      [##--------] 7/30  Gold: 37  &gt; e
+Ice and silence.
+
+Bjorn      [##--------] 7/30  Gold: 37  &gt; e
+A Draugr blocks your path!
+  You roll 1 and hit the Draugr for 6.
+  The Draugr rolls 2 and hits you for 3.
+  You roll 1 and hit the Draugr for 6.
+  The Draugr rolls 5 and hits you for 6.
+
+*** Bjorn has fallen in Niflheim. ***
+. . . ? ?
+? . . ? ?
+? . . ? ?
+? ? . . @
+? ? ? ? ?</pre>
+<h3>Sample run 3: bad training points, a wall, and quitting</h3>
+<pre aria-label="Sample run 3: bad training points, a wall, and quitting" tabindex="0">=== NIFLHEIM: THE FIRST DEPTH ===
+Your hero's name: Sigrun
+Training points for ATTACK (0-4): 9
+Training points must be 0-4. Using 2.
+Dice seed: 5
+
+@ ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+Enemies on this depth: 5
+
+Sigrun     [##########] 30/30  Gold: 10  &gt; w
+A wall of ice blocks your way.
+
+Sigrun     [##########] 30/30  Gold: 10  &gt; s
+Ice and silence.
+
+Sigrun     [##########] 30/30  Gold: 10  &gt; s
+Ice and silence.
+
+Sigrun     [##########] 30/30  Gold: 10  &gt; s
+A chest glints in the ice.
+You take 12 gold.
+
+Sigrun     [##########] 30/30  Gold: 22  &gt; map
+. ? ? ? ?
+. ? ? ? ?
+. ? ? ? ?
+@ ? ? ? ?
+? ? ? ? ?
+
+Sigrun     [##########] 30/30  Gold: 22  &gt; quit
+
+You leave Niflheim for now.
+. ? ? ? ?
+. ? ? ? ?
+. ? ? ? ?
+@ ? ? ? ?
+? ? ? ? ?</pre>
+
+<h2>Grading (100 points)</h2>
+<table>
+<thead><tr><th scope="col">Part</th><th scope="col">Points</th><th scope="col">How it's checked</th></tr></thead>
+<tbody><tr><td>ExploreDepth output matches the 3 sample runs + 2 hidden runs</td><td>25</td><td>autograder (5 points per run)</td></tr><tr><td>Room and Depth unit tests</td><td>40</td><td>autograder: 41 checks, including edges (walls, a missing symbol, defeated enemies)</td></tr><tr><td>Code quality</td><td>10</td><td>fields private; constants used, never raw characters such as <code>'$'</code>; one bounds check; loops use <code>SIZE</code> or <code>.length</code></td></tr><tr><td>Oral review</td><td>25</td><td>a 5-minute conversation about your code</td></tr></tbody>
+</table>
+
+<h2>Oral review</h2>
+<p><strong>If you can't say it, you don't know it.</strong> Your 5-minute oral review for this PA happens shortly after the due date. Booking it is your job: use <a href="http://bit.ly/3YwI1oD">Book time with Stephan Ralescu</a>, book in advance if you can, and submit early if you can, which makes it easier to get a time. Expect questions like these:</p>
+<ul>
+<li>Draw the <code>Room[][]</code> in memory after the constructor runs. How many <code>Room</code> objects are there? How many <code>Enemy</code> objects?</li>
+<li>Which method stops the hero walking off the grid? Walk me through <code>move('w')</code> from column 0.</li>
+<li>Why does <code>find</code> return an <code>int[]</code>? Why <code>null</code>, and what does <code>ExploreDepth</code> do with it?</li>
+<li><code>livingEnemies</code> first fills an array of 25 slots. Why not return that array?</li>
+<li>An enemy is defeated in <code>ExploreDepth.fight</code>. How does <code>Depth</code> find out, although no <code>Depth</code> method was called?</li>
+</ul>
+
+<h2>Submission checklist</h2>
+<ul class="checklist">
+<li>You submitted <code>Room.java</code> and <code>Depth.java</code>; you didn't change the given files.</li>
+<li>Every header and constant is exactly as in the starter.</li>
+<li>DepthTester's actual and expected values all agree.</li>
+<li>All three sample runs match exactly.</li>
+<li>Your name is in the comment at the top of both files.</li>
+</ul>
+
+</main>
+</body>
+</html>

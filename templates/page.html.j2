@@ -1,0 +1,12 @@
+{% extends "base.html.j2" %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+  <h1>{{ title }}</h1>
+  {% if lede %}<p class="lede">{{ lede }}</p>{% endif %}
+</div></div>
+<div class="wrap{% if narrow %} handout{% endif %}">
+{{ body | safe }}
+</div>
+{% if course_json %}<script type="application/json" id="course-data">{{ course_json | safe }}</script>{% endif %}
+{% endblock %}

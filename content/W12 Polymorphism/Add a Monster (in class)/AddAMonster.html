@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 Week 12 In-Class - Add a Monster</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Week 12 In-Class Assignment</strong>
+  <span>Spring 2027 · Niflheim</span>
+</header>
+<main>
+
+<h1>In-Class Assignment: Add a Monster</h1>
+<p><strong>Topic:</strong> abstract classes, abstract methods, <code>protected</code>, <code>final</code>, polymorphism · <strong>Goes with:</strong> the lecture notebook <em>Polymorphism and Abstract Classes (The Jötunn)</em> · <strong>Work:</strong> in pairs</p>
+
+<div class="scenario">
+<p>Niflheim's arena pits a brand-new hero, Sigrun, against one monster at a time. The arena's code never asks what kind of monster it is fighting: it only calls <code>takeTurn</code>. Today your pair adds a monster to the game. You'll write one new class and change <strong>one line</strong> anywhere else. If you have to touch the fight code, something has gone wrong.</p>
+</div>
+<p><strong>Instructions:</strong> put every file from <code>given/</code> and <code>starter/</code> in one folder (IntelliJ, VS Code, or the terminal all work). Don't change any given file. Complete each part right after the matching lecture section.</p>
+
+<table>
+<thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+<tbody><tr><td><code>Dice</code>, <code>Character</code>, <code>Hero</code></td><td>as in Week 11, except that <code>Dice</code> is now a <code>final</code> class and <code>Character.takeDamage</code> is a <code>final</code> method</td></tr><tr><td><code>Enemy</code></td><td>now <strong>abstract</strong>, with <code>public abstract void takeTurn(Hero hero)</code>, <code>strike(hero)</code>, the <strong>protected</strong> helper <code>strike(hero, ignoreDefense)</code>, and <code>toString()</code></td></tr><tr><td><code>IceBat</code>, <code>Jotunn</code></td><td>the lecture's monsters: examples to copy from</td></tr><tr><td><code>Arena</code></td><td>fights a new hero against each monster on the roster, 20 seeded fights each, then shows one fight in full</td></tr><tr><td><code>MonsterCheck</code></td><td>checks every monster on the roster</td></tr><tr><td><code>MyMonster</code>, <code>Monsters</code> (starter)</td><td>your monster, and the roster you add it to</td></tr></tbody>
+</table>
+
+<h2>Part 1 — An abstract Enemy, and your monster</h2>
+<p class="hint">Begin after the lecture sections on abstract classes and <code>protected</code>.</p>
+<p><strong>1a.</strong> Read <code>Enemy.java</code>. Then, in <code>Monsters.roster()</code>, add <code>roster.add(new Enemy("Blob", 10, 1, 1, 0, 0));</code>, compile, and read the error. Write the message down in one line, then delete the line.<br>
+<strong>1b.</strong> Choose a monster from the menu, or invent your own. Rename <code>MyMonster</code> to your monster's name: the class <em>and</em> the file (for example, <code>Mare</code> in <code>Mare.java</code>).<br>
+<strong>1c.</strong> Set its stats in the <code>super(...)</code> call and write its <code>takeTurn</code>. Every turn, print what the monster does.<br>
+<strong>1d.</strong> Add your monster at the end of <code>Monsters.roster()</code>: one line. Run <code>MonsterCheck</code> until every line says <code>ok</code>.</p>
+
+<h3>The menu</h3>
+<table>
+<thead><tr><th scope="col">Monster</th><th scope="col">name, HP, attack, defense, gold, XP</th><th scope="col">On its turn</th></tr></thead>
+<tbody><tr><td><code>Mare</code></td><td><code>"Mare", 22, 8, 4, 12, 45</code></td><td>If the hero has <strong>more than half</strong> their max HP (<code>hero.getHp() &gt; hero.getMaxHp() / 2</code>): print <code>The Mare rides your dreams...</code>, strike, then heal itself by <strong>half the damage</strong> (<code>damage / 2</code>). If it recovered any HP, print <code>The Mare feeds and recovers N HP.</code> Otherwise it just strikes.</td></tr><tr><td><code>FireGiant</code></td><td><code>"Fire Giant", 40, 7, 3, 40, 150</code></td><td>Has a <code>boolean</code> field <code>charged</code>, <code>false</code> at first. Not charged: print <code>The Fire Giant raises its burning sword.</code> and become charged (no attack). Charged: print <code>The Fire Giant swings twice!</code>, strike, strike again <strong>if the hero is still alive</strong>, and stop being charged.</td></tr><tr><td><code>IceWraith</code></td><td><code>"Ice Wraith", 20, 7, 7, 15, 50</code></td><td>Rolls <code>Dice.roll(2)</code>. On a 1: print <code>The Ice Wraith flickers out of sight.</code> (no attack). On a 2: print <code>The Ice Wraith's cold touch passes through your armor.</code> and strike <strong>ignoring the hero's defense</strong>, using the protected helper.</td></tr><tr><td>your own</td><td>your choice</td><td>Must use at least one of: a field of its own, <code>Dice</code>, the protected <code>strike(hero, true)</code>, or <code>heal</code>. It must print what it does every turn, and it may not copy the damage formula: hurt the hero only through <code>strike</code>.</td></tr></tbody>
+</table>
+<p class="hint"><code>strike</code> returns the damage it did, and <code>heal</code> returns the HP actually recovered. Roll the dice in exactly the order the menu describes, or your arena numbers won't match the expected output below.</p>
+
+<h2>Part 2 — Into the arena</h2>
+<p class="hint">Begin after the lecture section on the Jötunn and the polymorphic battle loop.</p>
+<p><strong>2a.</strong> Run <code>Arena</code>. If you chose a menu monster, your table line and showcase fight must match the expected output exactly. If they don't, check the order of your dice rolls and messages.<br>
+<strong>2b.</strong> If you invented a monster, balance it: a new hero should win <strong>between 5 and 18</strong> of the 20 fights. Change only the numbers in <code>super(...)</code>, run <code>Arena</code> again, and record the stats you settled on and the win count.<br>
+<strong>2c.</strong> The Jötunn wins 19 of 20 fights. Is that a bug in the Jötunn? Write one sentence.</p>
+
+<h2>Part 3 — What subclasses may not do</h2>
+<p class="hint">Begin after the lecture sections on <code>final</code> and <code>Object</code>.</p>
+<p><strong>3a.</strong> Try to make your monster invulnerable: add <code>@Override public void takeDamage(int amount) { }</code> to its class. Compile, read the error, then remove the method. Which rule of the game would that override have broken?<br>
+<strong>3b.</strong> Try <code>public class LoadedDice extends Dice { }</code> in a new file. Read the error, then delete the file.<br>
+<strong>3c (stretch).</strong> Override <code>toString()</code> in your monster to add a tag through <code>super.toString()</code>, for example <code>Mare 22/22 (dream-eater)</code>. Run <code>Arena</code>: which lines changed, and why didn't you have to change <code>Arena</code> to get them?</p>
+
+<h2>Expected output</h2>
+<p><code>MonsterCheck</code> with the Mare added (each monster gets the same five checks):</p>
+<pre aria-label="Expected output of MonsterCheck with the Mare" tabindex="0">=== Monster check: 3 monsters on the roster ===
+#1 Ice Bat (IceBat)
+  ok    a new IceBat on each call to Monsters.roster()
+  ok    stats: HP 6, attack 2, defense 0, gold 1, XP 5
+  ok    declares its own takeTurn(Hero)
+  ok    toString starts with its name: Ice Bat 6/6
+  ok    10 turns without an exception; it prints something every turn
+#2 Jotunn (Jotunn)
+  ok    a new Jotunn on each call to Monsters.roster()
+  ok    stats: HP 60, attack 8, defense 4, gold 100, XP 300
+  ok    declares its own takeTurn(Hero)
+  ok    toString starts with its name: Jotunn 60/60
+  ok    10 turns without an exception; it prints something every turn
+#3 Mare (Mare)
+  ok    a new Mare on each call to Monsters.roster()
+  ok    stats: HP 22, attack 8, defense 4, gold 12, XP 45
+  ok    declares its own takeTurn(Hero)
+  ok    toString starts with its name: Mare 22/22
+  ok    10 turns without an exception; it prints something every turn
+All checks passed.</pre>
+<p><code>Arena</code> with one menu monster added:</p>
+<details>
+<summary>Arena with the Mare</summary>
+<pre aria-label="Expected Arena output with the Mare" tabindex="0">=== NIFLHEIM ARENA: a new hero against each monster, 20 fights each ===
+#   Monster                  HP  ATK  DEF   Hero wins
+1   Ice Bat                   6    2    0   20/20
+2   Jotunn                   60    8    4    1/20
+3   Mare                     22    8    4   14/20
+
+=== Showcase: monster #3, seed 10 ===
+Sigrun faces the Mare 22/22.
+-- Round 1: 30 HP vs Mare 22/22
+You roll 4 and hit the Mare for 7.
+The Mare rides your dreams...
+The Mare rolls 1 and hits you for 5.
+The Mare feeds and recovers 2 HP.
+-- Round 2: 25 HP vs Mare 17/22
+You roll 4 and hit the Mare for 7.
+The Mare rides your dreams...
+The Mare rolls 1 and hits you for 5.
+The Mare feeds and recovers 2 HP.
+-- Round 3: 20 HP vs Mare 12/22
+You roll 5 and hit the Mare for 8.
+The Mare rides your dreams...
+The Mare rolls 5 and hits you for 9.
+The Mare feeds and recovers 4 HP.
+-- Round 4: 11 HP vs Mare 8/22
+You roll 2 and hit the Mare for 5.
+The Mare rolls 5 and hits you for 9.
+You drink your mead and recover 10 HP.
+-- Round 5: 12 HP vs Mare 3/22
+You roll 4 and hit the Mare for 7.
+The Mare falls.
+Victory in 5 rounds, with 12 HP left.</pre>
+</details>
+<details>
+<summary>Arena with the Fire Giant</summary>
+<pre aria-label="Expected Arena output with the Fire Giant" tabindex="0">=== NIFLHEIM ARENA: a new hero against each monster, 20 fights each ===
+#   Monster                  HP  ATK  DEF   Hero wins
+1   Ice Bat                   6    2    0   20/20
+2   Jotunn                   60    8    4    1/20
+3   Fire Giant               40    7    3   11/20
+
+=== Showcase: monster #3, seed 10 ===
+Sigrun faces the Fire Giant 40/40.
+-- Round 1: 30 HP vs Fire Giant 40/40
+You roll 4 and hit the Fire Giant for 8.
+The Fire Giant raises its burning sword.
+-- Round 2: 30 HP vs Fire Giant 32/40
+You roll 1 and hit the Fire Giant for 5.
+The Fire Giant swings twice!
+The Fire Giant rolls 4 and hits you for 7.
+The Fire Giant rolls 1 and hits you for 4.
+-- Round 3: 19 HP vs Fire Giant 27/40
+You roll 5 and hit the Fire Giant for 9.
+The Fire Giant raises its burning sword.
+-- Round 4: 19 HP vs Fire Giant 18/40
+You roll 5 and hit the Fire Giant for 9.
+The Fire Giant swings twice!
+The Fire Giant rolls 2 and hits you for 5.
+The Fire Giant rolls 5 and hits you for 8.
+You drink your mead and recover 10 HP.
+-- Round 5: 16 HP vs Fire Giant 9/40
+You roll 4 and hit the Fire Giant for 8.
+The Fire Giant raises its burning sword.
+-- Round 6: 16 HP vs Fire Giant 1/40
+You roll 5 and hit the Fire Giant for 9.
+The Fire Giant falls.
+Victory in 6 rounds, with 16 HP left.</pre>
+</details>
+<details>
+<summary>Arena with the Ice Wraith</summary>
+<pre aria-label="Expected Arena output with the Ice Wraith" tabindex="0">=== NIFLHEIM ARENA: a new hero against each monster, 20 fights each ===
+#   Monster                  HP  ATK  DEF   Hero wins
+1   Ice Bat                   6    2    0   20/20
+2   Jotunn                   60    8    4    1/20
+3   Ice Wraith               20    7    7   14/20
+
+=== Showcase: monster #3, seed 10 ===
+Sigrun faces the Ice Wraith 20/20.
+-- Round 1: 30 HP vs Ice Wraith 20/20
+You roll 4 and hit the Ice Wraith for 4.
+The Ice Wraith flickers out of sight.
+-- Round 2: 30 HP vs Ice Wraith 16/20
+You roll 4 and hit the Ice Wraith for 4.
+The Ice Wraith flickers out of sight.
+-- Round 3: 30 HP vs Ice Wraith 12/20
+You roll 5 and hit the Ice Wraith for 5.
+The Ice Wraith's cold touch passes through your armor.
+The Ice Wraith rolls 2 and hits you for 9, through your armor.
+-- Round 4: 21 HP vs Ice Wraith 7/20
+You roll 5 and hit the Ice Wraith for 5.
+The Ice Wraith's cold touch passes through your armor.
+The Ice Wraith rolls 5 and hits you for 12, through your armor.
+-- Round 5: 9 HP vs Ice Wraith 2/20
+You roll 2 and hit the Ice Wraith for 2.
+The Ice Wraith falls.
+Victory in 5 rounds, with 9 HP left.</pre>
+</details>
+
+<h2>Discussion</h2>
+<ul>
+<li>How many lines did you change outside your monster's file? Which line, and why was that enough?</li>
+<li>Suppose <code>Arena</code> chose each monster's behavior with an <code>if (m instanceof ...)</code> chain. What would adding your monster have required, and in how many places?</li>
+<li>Last week <code>Enemy.takeTurn</code> had a default: strike once. Now it's abstract. Which mistake does the compiler now catch for you?</li>
+<li>The Ice Wraith uses the protected <code>strike(hero, true)</code> rather than its own damage formula. What does that buy you? What would it cost if <code>Enemy</code>'s fields were <code>protected</code> instead?</li>
+</ul>
+
+</main>
+</body>
+</html>

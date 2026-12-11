@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 Week 13 In-Class - The Hall of Heroes</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Week 13 In-Class Assignment</strong>
+  <span>Spring 2027 · Niflheim</span>
+</header>
+<main>
+
+<h1>In-Class Assignment: The Hall of Heroes</h1>
+<p><strong>Topic:</strong> <code>Comparable</code>, <code>Comparator</code>, <code>ArrayList</code>, file review · <strong>Files:</strong> <code>Score.java</code>, <code>Leaderboard.java</code>, <code>HallTester.java</code> (given) · <strong>Goes with:</strong> the lecture notebook <em>Comparable, Comparator, and Generics (The Bounty Board)</em> · <strong>Work:</strong> in pairs</p>
+
+<div class="scenario">
+<p>Every game of Niflheim ends the same way: in victory or in the snow. Either way, the skalds remember it. The <strong>Hall of Heroes</strong> lists every finished game, best first. Your PA7 game records each finished game here and shows the top five, so today you build the board it will use.</p>
+</div>
+<p><strong>Instructions:</strong> complete each part right after the matching lecture section, then run <code>HallTester</code>. Every line should say <code>ok</code>; a <code>DIFF</code> line shows what was expected. The constructor, getters, and <code>fromCsvLine</code> are given.</p>
+
+<h2>The natural order</h2>
+<table>
+<thead><tr><th scope="col">Rank by</th><th scope="col">Better is</th><th scope="col">Example</th></tr></thead>
+<tbody><tr><td>1. <code>depthReached</code> (1–3, or <code>Score.VICTORY</code> = 4 for a hero who defeated the Jötunn)</td><td>deeper</td><td>a victory beats any depth 3</td></tr><tr><td>2. <code>gold</code></td><td>more</td><td>depth 3 with 130 gold beats depth 3 with 95</td></tr><tr><td>3. <code>turns</code></td><td>fewer</td><td>95 gold in 98 turns beats 95 gold in 120</td></tr><tr><td>4. <code>name</code></td><td>A to Z, ignoring capitals</td><td><code>ann</code> before <code>Bo</code></td></tr></tbody>
+</table>
+
+<h2>Part 1 — Score</h2>
+<p class="hint">Begin after the lecture section on <code>Comparable</code>.</p>
+<p><strong>1a.</strong> Write <code>compareTo</code> in the order above: negative when <em>this</em> score ranks above <code>other</code>. Use <code>Integer.compare</code>; to make "bigger is better", swap its arguments.<br>
+<strong>1b.</strong> Write <code>toString</code> with <code>String.format("%-12s %-9s %5d gold %4d turns", ...)</code>. The second field is <code>VICTORY</code> for a victory and <code>depth N</code> otherwise.</p>
+
+<h2>Part 2 — The Leaderboard</h2>
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Returns or does</th></tr></thead>
+<tbody><tr><td><code>int add(Score score)</code></td><td>adds the score, keeps the list in natural order, and returns its rank (1 = best). <code>Collections.sort</code> and <code>indexOf</code> do most of the work.</td></tr><tr><td><code>ArrayList&lt;Score&gt; top(int n)</code></td><td>a <strong>new</strong> list of the best <code>n</code> scores, or all of them if there are fewer</td></tr><tr><td><code>String show(int n)</code></td><td>the best <code>n</code>, one per line, numbered with <code>%2d. </code>; <code>(no games yet)</code> for an empty board. No newline after the last line.</td></tr></tbody>
+</table>
+<p class="hint">Why should <code>top</code> return a new list rather than the board's own <code>ArrayList</code>? Think about what a caller could do to the board with the real one.</p>
+
+<h2>Part 3 — Other orders</h2>
+<p class="hint">Begin after the lecture section on <code>Comparator</code>.</p>
+<p><strong>3a.</strong> Replace the two <code>null</code>s in <code>Score</code>: <code>BY_NAME</code>, alphabetical ignoring capitals (<code>Comparator.comparing(Score::getName, String.CASE_INSENSITIVE_ORDER)</code>), and <code>BY_GOLD</code>, most gold first.<br>
+<strong>3b.</strong> Write <code>sortedBy(Comparator&lt;Score&gt; order)</code>: a sorted <strong>copy</strong>. The board itself stays in natural order.</p>
+<p class="hint">Halla and Sigrun both have 95 gold. Java's sort is <em>stable</em>: equal elements keep the order they were in, so by gold they stay in the board's order, Sigrun first.</p>
+
+<h2>Part 4 — scores.csv (finish at home)</h2>
+<p>A review of Week 9. Write <code>save(filename)</code>: the line <code>name,depthReached,gold,turns</code>, then one <code>toCsvLine()</code> per score. Write <code>static Leaderboard load(filename)</code>:</p>
+<ul>
+<li>a <strong>missing file</strong> isn't an error: the first game ever played has no scores yet, so return an empty board;</li>
+<li>skip blank lines and the header line;</li>
+<li>a <strong>damaged line</strong> (<code>fromCsvLine</code> throws <code>IllegalArgumentException</code>) is skipped and counted in <code>skipped</code>; one bad line must not lose everyone else's scores.</li>
+</ul>
+<p class="hint">The tester writes <code>hall_test.csv</code> in the folder it runs from, with two damaged lines added at the end.</p>
+
+<h2>Expected output of HallTester</h2>
+<pre aria-label="Expected output of HallTester" tabindex="0">==== Part 1: Score ====
+  ok    toString: Astrid       VICTORY     212 gold  140 turns
+  ok    toString: Bjorn        depth 2      40 gold   61 turns
+  ok    deeper first: true
+  ok    deeper first: true
+  ok    same depth: more gold first: true
+  ok    same depth and gold: fewer turns first: true
+  ok    everything equal: name A to Z: true
+  ok    a score compared with itself: 0
+  ok    depth 5: Depth must be 1-4, not 5.
+==== Part 2: Leaderboard ====
+  ok    empty board: (no games yet)
+  ok    rank of Bjorn: 1
+  ok    rank of Halla: 1
+  ok    rank of Ulf: 1
+  ok    rank of Sigrun: 2
+  ok    rank of Astrid: 1
+  ok    size: 5
+  ok    top 3: Astrid Ulf Sigrun
+  ok    top 10 of 5: Astrid Ulf Sigrun Halla Bjorn
+ 1. Astrid       VICTORY     212 gold  140 turns
+ 2. Ulf          depth 3     130 gold  150 turns
+ 3. Sigrun       depth 3      95 gold   98 turns
+Expected the three lines:
+ 1. Astrid       VICTORY     212 gold  140 turns
+ 2. Ulf          depth 3     130 gold  150 turns
+ 3. Sigrun       depth 3      95 gold   98 turns
+==== Part 3: Comparators ====
+  ok    by name: Astrid Bjorn Halla Sigrun Ulf
+  ok    by gold (ties keep the board's order): Astrid Ulf Sigrun Halla Bjorn
+  ok    the board itself is unchanged: Astrid Ulf Sigrun Halla Bjorn
+==== Part 4: scores.csv ====
+  ok    csv line: Halla,3,95,120
+  ok    from a csv line: Eirik        depth 1      12 gold   30 turns
+  ok    loaded: 6 scores, 2 skipped
+  ok    loaded order: Astrid Ulf Sigrun Halla Bjorn Ragna
+  ok    missing file: 0 scores, 0 skipped
+Every check matches.</pre>
+
+<h2>Discussion</h2>
+<ul>
+<li>Your <code>compareTo</code> has four keys. Which line would you change so that, among victories, the <em>fastest</em> win ranks first instead of the richest?</li>
+<li><code>load</code> catches <code>FileNotFoundException</code> and returns an empty board, but Week 9's <code>loadGame</code> let it escape to the caller. Why is the right choice different here?</li>
+<li>In PA7, the game calls <code>add</code> once when a game ends and then <code>show(5)</code>. Who decides what counts as "best": the game, or <code>Score</code>?</li>
+</ul>
+<p class="hint">The key is posted after class. PA7 lets you use your own <code>Score</code> and <code>Leaderboard</code> or the key's.</p>
+
+</main>
+</body>
+</html>

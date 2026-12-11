@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 PA1 - Character Creation</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Programming Assignment 1</strong>
+  <span>Spring 2027 · Niflheim, part 1</span>
+</header>
+<main>
+
+<h1>PA1 — Character Creation</h1>
+
+<div class="student-info">
+  <div><label>Name:</label><span class="line">&nbsp;</span></div>
+  <div><label>Section:</label><span class="line">&nbsp;</span></div>
+</div>
+
+<h2>Scenario</h2>
+<div class="scenario">
+<p>Welcome to <strong>Niflheim</strong>, the game you will build this semester. Your hero fell in battle and woke in the frozen Norse underworld, and must fight down through three depths to face the Jötunn, the frost giant.</p>
+<p>Every game begins with character creation. The player names their hero, says where they're from, and decides how to spend <strong>4 training points</strong> between attack and defense. Your program builds the hero's stats, prints a character sheet, and then shows a <strong>fight preview</strong>: how each of Niflheim's enemies would go against this hero.</p>
+</div>
+
+<div class="objectives">
+<strong>You will practice (Weeks 1–3):</strong>
+<ul>
+<li>typed variables, <code>final</code> constants, integer division, and rounding up with integers</li>
+<li><code>Scanner</code> input, <code>String</code> methods, and <code>printf</code> formatting</li>
+<li><code>if</code> statements to validate input and choose a verdict</li>
+</ul>
+</div>
+
+<div class="warning"><strong>Due:</strong> Sunday, January 31, 2027, 11:59 pm ET. Submit <code>CharacterCreation.java</code> on Canvas. Your output must match the sample runs <strong>exactly</strong>, including spaces, because the autograder compares them character by character.</div>
+
+<h2>The game rules you need</h2>
+<p>These come from the Niflheim design and are already in the starter file as <code>final</code> constants. Use the constant names in your code, never the raw numbers.</p>
+<table>
+<thead><tr><th scope="col">Rule</th><th scope="col">Value</th></tr></thead>
+<tbody><tr><td>Hero base HP / attack / defense / gold</td><td>30 / 5 / 2 / 10</td></tr><tr><td>Training points</td><td>4 (attack points chosen by the player; the rest go to defense)</td></tr><tr><td>Damage per hit</td><td><code>max(1, attackerAttack + roll - defenderDefense)</code></td></tr><tr><td>Preview die roll</td><td>every roll is <strong>3</strong> (real dice arrive in PA2)</td></tr></tbody>
+</table>
+<table>
+<thead><tr><th scope="col">Enemy</th><th scope="col">HP</th><th scope="col">Attack</th><th scope="col">Defense</th></tr></thead>
+<tbody><tr><td>Draugr</td><td>18</td><td>4</td><td>3</td></tr><tr><td>Frost Wolf</td><td>12</td><td>5</td><td>1</td></tr><tr><td>Troll</td><td>30</td><td>6</td><td>2</td></tr><tr><td>Jotunn</td><td>60</td><td>8</td><td>4</td></tr></tbody>
+</table>
+
+<h2>Part 1 — Input <span class="concept-tag">SCANNER</span></h2>
+<ol>
+<li>Print <code>=== NIFLHEIM: CHARACTER CREATION ===</code>.</li>
+<li>Prompt <code>Your hero's name: </code> and read the <strong>whole line</strong>. Remove extra spaces at either end.</li>
+<li>Prompt <code>Home village: </code> and read the whole line.</li>
+<li>Prompt <code>Training points for ATTACK (0-4): </code> and read an <code>int</code>. Build the prompt from <code>TRAINING_POINTS</code>; don't type the 4.</li>
+<li>If the number is below 0 or above <code>TRAINING_POINTS</code>, print <code>Training points must be 0-4. Using 2.</code> and use 2.</li>
+</ol>
+
+<h2>Part 2 — Stats <span class="concept-tag">ARITHMETIC</span></h2>
+<ul>
+<li>Defense points are the training points <em>not</em> spent on attack.</li>
+<li><code>attack = BASE_ATTACK + attack points</code>; <code>defense = BASE_DEFENSE + defense points</code>; HP starts at <code>BASE_HP</code>.</li>
+<li>Display the name and village with a capital first letter and the rest lowercase (<code>BJORN</code> → <code>Bjorn</code>, <code>liv ek</code> → <code>Liv ek</code>).</li>
+</ul>
+
+<h2>Part 3 — Character sheet <span class="concept-tag">PRINTF</span></h2>
+<p>Print a blank line, then the card. The card is 32 characters wide. Every line between the borders is printed with the format <code>"|%-30s|%n"</code>, so the right border always lines up. The HP bar is 10 <code>#</code> characters, because the hero starts at full health. Match the sample runs exactly.</p>
+
+<h2>Part 4 — Fight preview <span class="concept-tag">INTEGER MATH</span></h2>
+<p>For each enemy, compute four numbers, assuming <strong>every roll is 3</strong>:</p>
+<table>
+<thead><tr><th scope="col">Value</th><th scope="col">Meaning</th><th scope="col">Formula</th></tr></thead>
+<tbody><tr><td><code>dealt</code></td><td>damage the hero deals per hit</td><td><code>max(1, heroAttack + 3 - enemyDefense)</code></td></tr><tr><td><code>hits</code></td><td>hits the hero needs to defeat it</td><td><code>enemyHp / dealt</code>, rounded <strong>up</strong></td></tr><tr><td><code>taken</code></td><td>damage the hero takes per hit</td><td><code>max(1, enemyAttack + 3 - heroDefense)</code></td></tr><tr><td><code>survive</code></td><td>hits the hero can take before reaching 0 HP</td><td><code>heroHp / taken</code>, rounded <strong>up</strong></td></tr></tbody>
+</table>
+<p class="hint">Rounding up with integers only: <code>(a + b - 1) / b</code>. Check it on 18 HP and 8 damage per hit: 3 hits.</p>
+
+<h2>Part 5 — Verdicts <span class="concept-tag">IF</span></h2>
+<p>The hero always strikes first, so the hero wins if <code>hits &lt;= survive</code>. The verdict is <code>WIN</code> in that case and <code>AVOID</code> otherwise. Print a blank line, the title <code>FIGHT PREVIEW (every roll = 3)</code>, and the table. Use these formats:</p>
+<pre aria-label="printf formats for the preview table" tabindex="0">header:  "%-11s %5s %5s %6s %7s  %s%n"   (ENEMY, DEALT, HITS, TAKEN, SURVIVE, VERDICT)
+rows:    "%-11s %5d %5d %6d %7d  %s%n"</pre>
+
+<h2>Sample runs</h2>
+<p>Text after each prompt is what the player typed.</p>
+<h3>Sample run 1</h3>
+<pre aria-label="Sample run 1" tabindex="0">=== NIFLHEIM: CHARACTER CREATION ===
+Your hero's name: astrid
+Home village: birka
+Training points for ATTACK (0-4): 3
+
++------------------------------+
+| Astrid of Birka              |
+| HP      [##########] 30/30   |
+| Attack  8 (5 + 3)            |
+| Defense 3 (2 + 1)            |
+| Gold    10                   |
++------------------------------+
+
+FIGHT PREVIEW (every roll = 3)
+ENEMY       DEALT  HITS  TAKEN SURVIVE  VERDICT
+Draugr          8     3      4       8  WIN
+Frost Wolf     10     2      5       6  WIN
+Troll           9     4      6       5  WIN
+Jotunn          7     9      8       4  AVOID</pre>
+<h3>Sample run 2</h3>
+<pre aria-label="Sample run 2" tabindex="0">=== NIFLHEIM: CHARACTER CREATION ===
+Your hero's name: BJORN
+Home village: uppsala
+Training points for ATTACK (0-4): 0
+
++------------------------------+
+| Bjorn of Uppsala             |
+| HP      [##########] 30/30   |
+| Attack  5 (5 + 0)            |
+| Defense 6 (2 + 4)            |
+| Gold    10                   |
++------------------------------+
+
+FIGHT PREVIEW (every roll = 3)
+ENEMY       DEALT  HITS  TAKEN SURVIVE  VERDICT
+Draugr          5     4      1      30  WIN
+Frost Wolf      7     2      2      15  WIN
+Troll           6     5      3      10  WIN
+Jotunn          4    15      5       6  AVOID</pre>
+<h3>Sample run 3 (points out of range)</h3>
+<pre aria-label="Sample run 3 (points out of range)" tabindex="0">=== NIFLHEIM: CHARACTER CREATION ===
+Your hero's name: liv ek
+Home village: hedeby
+Training points for ATTACK (0-4): 7
+Training points must be 0-4. Using 2.
+
++------------------------------+
+| Liv ek of Hedeby             |
+| HP      [##########] 30/30   |
+| Attack  7 (5 + 2)            |
+| Defense 4 (2 + 2)            |
+| Gold    10                   |
++------------------------------+
+
+FIGHT PREVIEW (every roll = 3)
+ENEMY       DEALT  HITS  TAKEN SURVIVE  VERDICT
+Draugr          7     3      3      10  WIN
+Frost Wolf      9     2      4       8  WIN
+Troll           8     4      5       6  WIN
+Jotunn          6    10      7       5  AVOID</pre>
+
+<div class="warning"><strong>Notice the repetition.</strong> You compute the same four formulas four times, with only the enemy's numbers changed. That's on purpose. In PA2 you'll replace the copies with <em>methods</em>, and see why programmers write them.</div>
+
+<h2>Grading (100 points)</h2>
+<table>
+<thead><tr><th scope="col">Part</th><th scope="col">Points</th><th scope="col">How it's checked</th></tr></thead>
+<tbody><tr><td>Output matches the 3 sample runs + 2 hidden runs</td><td>60</td><td>autograder (12 points per run)</td></tr><tr><td>Code quality: constants used instead of raw numbers, clear variable names, consistent indentation</td><td>15</td><td>instructor review</td></tr><tr><td>Oral review</td><td>25</td><td>a 5-minute conversation about your code</td></tr></tbody>
+</table>
+
+<h2>Oral review</h2>
+<p><strong>If you can't say it, you don't know it.</strong> Your 5-minute oral review for this PA happens shortly after the due date. Booking it is your job: use <a href="http://bit.ly/3YwI1oD">Book time with Stephan Ralescu</a>, book in advance if you can, and submit early if you can, which makes it easier to get a time. You may use AI tools to help (see the syllabus), but you must be able to explain every line you submit. Expect questions like these:</p>
+<ul>
+<li>Walk me through how you computed <code>hits</code> for the Troll. Why does <code>30 / 9</code> alone give the wrong answer?</li>
+<li>Why is <code>Math.max(1, …)</code> part of the damage formula? What would happen to the Jotunn row without it, if the hero's attack were very low?</li>
+<li>What does <code>%-30s</code> do? What happens to the card if the hero's name is 40 characters long?</li>
+<li>If you had read the training points <em>before</em> the name, what would have gone wrong? How would you fix it?</li>
+<li>Change one rule right now: the preview roll is 4 instead of 3. What do you edit, and how many places?</li>
+</ul>
+
+<h2>Submission checklist</h2>
+<ul class="checklist">
+<li>The file is named <code>CharacterCreation.java</code> and the class is <code>CharacterCreation</code>.</li>
+<li>It compiles and runs with no changes.</li>
+<li>All three sample runs match exactly (compare line by line).</li>
+<li>No raw rule numbers in your formulas: <code>BASE_ATTACK</code>, not <code>5</code>. Enemy stats may be written as numbers.</li>
+<li>Your name is in the comment at the top.</li>
+</ul>
+
+</main>
+</body>
+</html>

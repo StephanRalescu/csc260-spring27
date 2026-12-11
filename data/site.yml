@@ -1,0 +1,17 @@
+# Site settings that are not in the syllabus. Dates, deadlines and weights are NOT here:
+# they come from data/course.yml, which tools/sync.py writes from the syllabus.
+title: "CSC 260: Object-Oriented Programming I"
+short: "CSC 260 · OOP I"
+term: "Spring 2027"
+base_url: "https://stephanralescu.github.io/csc260-spring27/"
+repo: "https://github.com/StephanRalescu/csc260-spring27"
+# Direct Microsoft Bookings link (replaces the bit.ly link in the course files everywhere on the site).
+booking_url: "https://bookings.cloud.microsoft/bookwithme/user/a49f5584076b43979ac245404a5e8fad@nku.edu?anonymous&ismsaljsauthenabled&ep=pcard"
+booking_short_links: ["http://bit.ly/3YwI1oD", "https://bit.ly/3YwI1oD"]
+# Days after a PA's due date during which the home page shows a "book your oral review" card.
+oral_review_card_days: 7
+# The home page draws the 15 weeks as three depths of Niflheim.
+depths:
+  - {name: "Depth 1", weeks: [1, 5], sub: "From Python to Java, then the first classes"}
+  - {name: "Depth 2", weeks: [6, 10], sub: "Objects that hold the game together"}
+  - {name: "Depth 3", weeks: [11, 15], sub: "Families of classes, down to the Jötunn"}

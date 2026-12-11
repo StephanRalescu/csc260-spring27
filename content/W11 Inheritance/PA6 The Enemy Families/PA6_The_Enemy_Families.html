@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 PA6 - The Enemy Families</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Programming Assignment 6</strong>
+  <span>Spring 2027 · Niflheim, part 6</span>
+</header>
+<main>
+
+<h1>PA6 — The Enemy Families</h1>
+<div class="student-info">
+  <div><label>Name:</label><span class="line">&nbsp;</span></div>
+  <div><label>Section:</label><span class="line">&nbsp;</span></div>
+</div>
+
+<h2>Scenario</h2>
+<div class="scenario">
+<p>Until now every enemy in Niflheim fought the same way: one strike per turn. In this week's lecture, <code>Enemy</code> became a subclass of <code>Character</code> and gained <code>takeTurn</code>, the method a new kind of enemy overrides to fight its own way.</p>
+<p>You'll write Niflheim's three enemy families, and a factory that builds a whole encounter (a group of enemies) from a file. The given <code>Skirmish</code> program sends your hero against the group. Its fight loop calls <code>e.takeTurn(hero)</code> for every enemy without knowing which kind each one is: polymorphism makes the wolves bite twice and the trolls regenerate.</p>
+</div>
+
+<div class="objectives">
+<strong>You will practice (Week 11, with Weeks 8–9):</strong>
+<ul>
+<li>subclasses with <code>extends</code> and <code>super(...)</code></li>
+<li>overriding a method, and extending the inherited version with <code>super.method(...)</code></li>
+<li>polymorphism: one <code>ArrayList&lt;Enemy&gt;</code> holding three kinds of enemy</li>
+<li>a <strong>factory</strong>: a static method that decides which subclass to create</li>
+<li>reading a file and reporting bad lines with exceptions (Week 9)</li>
+</ul>
+</div>
+
+<div class="warning"><strong>Due:</strong> Sunday, April 11, 2027, 11:59 pm ET. Submit <code>Draugr.java</code>, <code>FrostWolf.java</code>, <code>Troll.java</code>, and <code>EnemyFactory.java</code> on Canvas. Keep every header and constant exactly as in the starter, and every message exactly as below. Work in IntelliJ, VS Code, or the terminal; run the programs from the folder that holds the encounter files.</div>
+
+<h2>Files</h2>
+<table>
+<thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+<tbody><tr><td><code>Dice.java</code></td><td><strong>Given.</strong> As before.</td></tr><tr><td><code>Character.java</code></td><td><strong>Given:</strong> the Week 11 lecture's superclass: name, HP, attack, defense, <code>takeDamage</code>, <code>heal</code> (returns the HP actually gained), <code>describe</code>.</td></tr><tr><td><code>Hero.java</code></td><td><strong>Given:</strong> <code>Hero extends Character</code>, with gold, mead, and the Week 9 save line.</td></tr><tr><td><code>Enemy.java</code></td><td><strong>Given:</strong> <code>Enemy extends Character</code>, with gold, XP, <code>strike(Hero)</code> (one blow, as in PA3), and <code>takeTurn(Hero)</code>, which just strikes once. <strong>Read it before you start.</strong></td></tr><tr><td><code>Skirmish.java</code></td><td><strong>Given. Don't change it.</strong> The fight: each round the hero attacks the first enemy in line, then every enemy still standing takes its turn.</td></tr><tr><td><code>encounters/</code></td><td><strong>Given:</strong> <code>hunt.txt</code>, <code>troll.txt</code>, <code>bridge.txt</code>.</td></tr><tr><td><code>EnemyFamiliesTester.java</code></td><td><strong>Given.</strong> Checks your classes; writes its own test files.</td></tr><tr><td><code>Draugr.java</code>, <code>FrostWolf.java</code>, <code>Troll.java</code>, <code>EnemyFactory.java</code></td><td>Yours. Starters are provided.</td></tr></tbody>
+</table>
+
+<h2>Part A — The three families <span class="concept-tag">EXTENDS + OVERRIDE</span></h2>
+<table>
+<thead><tr><th scope="col">Class</th><th scope="col">super(...) stats: name, HP, attack, defense, gold, XP</th><th scope="col">On its turn</th></tr></thead>
+<tbody><tr><td><code>Draugr</code></td><td><code>"Draugr", 18, 4, 3, 8, 30</code></td><td>strikes once, like any enemy. <strong>Don't override anything.</strong></td></tr><tr><td><code>FrostWolf</code></td><td><code>"Frost Wolf", 12, 5, 1, 4, 25</code></td><td>strikes, then strikes <strong>again</strong> if the hero is still alive</td></tr><tr><td><code>Troll</code></td><td><code>"Troll", 30, 6, 2, 15, 60</code></td><td>first <code>heal</code>s <code>REGENERATION</code> (2) HP; if it actually gained any, prints <code>The Troll regenerates 2 HP.</code> (the number it really gained). Then fights like any enemy: call <code>super.takeTurn(hero)</code>.</td></tr></tbody>
+</table>
+<p class="hint">Each constructor is one line. Neither override copies any of <code>strike</code>'s code: they <em>call</em> it. If you find yourself rolling dice in your classes, stop.</p>
+
+<h2>Part B — <code>EnemyFactory</code> <span class="concept-tag">FACTORY + FILES</span></h2>
+<p><strong>B1.</strong> <code>public static Enemy create(String name)</code> returns a <strong>new</strong> <code>Draugr</code>, <code>FrostWolf</code>, or <code>Troll</code> for <code>"Draugr"</code>, <code>"Frost Wolf"</code>, or <code>"Troll"</code>, in any capitalization, ignoring spaces around the name. Anything else: throw <code>IllegalArgumentException("Unknown enemy: " + name)</code>, with the name stripped of surrounding spaces.</p>
+<p class="hint">The return type is <code>Enemy</code>, but the object is a subclass. That's substitution, and it's the whole point of a factory: the caller never needs to know which class was chosen.</p>
+<p><strong>B2.</strong> <code>public static ArrayList&lt;Enemy&gt; loadEncounter(String filename) throws FileNotFoundException</code> reads an encounter file:</p>
+<pre aria-label="An encounter file" tabindex="0"># An example: a Draugr, a Troll, and two wolves
+Draugr
+
+troll
+2 Frost Wolf</pre>
+<ul>
+<li>Strip each line. Skip blank lines and lines starting with <code>#</code>.</li>
+<li>A line may start with a count: <code>2 Frost Wolf</code> means two wolves. Without a count, one.</li>
+<li>Line numbers start at 1 and count <em>every</em> line, blank and comment lines included.</li>
+</ul>
+<table>
+<thead><tr><th scope="col">Problem</th><th scope="col">Throw IllegalArgumentException with</th></tr></thead>
+<tbody><tr><td>an unknown name on line 3</td><td><code>ambush.txt line 3: Unknown enemy: Ice Dragon</code> (catch the exception from <code>create</code> and throw a new one with the file name and line in front)</td></tr><tr><td>a count below 1</td><td><code>ambush.txt line 1: count must be at least 1</code></td></tr><tr><td>no enemies at all</td><td><code>ambush.txt: no enemies</code></td></tr></tbody>
+</table>
+<p>A missing file throws <code>FileNotFoundException</code>. Use try-with-resources.</p>
+
+<h2>Expected output of EnemyFamiliesTester</h2>
+<pre aria-label="Expected output of EnemyFamiliesTester" tabindex="0">==== The three families ====
+Draugr 18/4/3/8/30   Expected: Draugr 18/4/3/8/30
+Frost Wolf 12/5/1/4/25   Expected: Frost Wolf 12/5/1/4/25
+Troll 30/6/2/15/60   Expected: Troll 30/6/2/15/60
+A Troll is an Enemy: true   Expected: true
+==== takeTurn ====
+The Draugr rolls 3 and hits you for 3.
+Astrid: 27   Expected: 27 (one strike: 4 + 3 - 4 = 3)
+The Frost Wolf rolls 3 and hits you for 4.
+The Frost Wolf rolls 4 and hits you for 5.
+Bjorn: 21   Expected: 21 (two strikes: 4, then 5)
+The Troll regenerates 2 HP.
+The Troll rolls 3 and hits you for 5.
+Troll: 22, Sigrun: 25   Expected: Troll: 22, Sigrun: 25
+The Troll rolls 3 and hits you for 5.
+Unhurt Troll: 30   Expected: 30 (and no regeneration message)
+The Frost Wolf rolls 3 and hits you for 4.
+Weak: 0   Expected: 0 (the wolf strikes only once: the hero fell)
+==== create ====
+Frost Wolf   Expected: Frost Wolf
+true   Expected: true
+Unknown enemy: Dragon   Expected: Unknown enemy: Dragon
+==== loadEncounter ====
+t_good.txt: Frost Wolf, Frost Wolf, Troll, Draugr   Expected: Frost Wolf, Frost Wolf, Troll, Draugr
+t_unknown.txt line 3: Unknown enemy: Ice Dragon   Expected: t_unknown.txt line 3: Unknown enemy: Ice Dragon
+t_count.txt line 1: count must be at least 1   Expected: t_count.txt line 1: count must be at least 1
+t_empty.txt: no enemies   Expected: t_empty.txt: no enemies
+t_missing.txt: FileNotFoundException   Expected: FileNotFoundException</pre>
+
+<h2>Sample runs of Skirmish</h2>
+<p>Text after each prompt is what the player typed. Run 4's <code>ambush.txt</code> reads <code>Frost Wolf</code> / <code>2 Draugr</code> / <code>Ice Dragon</code>.</p>
+<h3>Sample run 1: a wolf and its master</h3>
+<pre aria-label="Sample run 1: a wolf and its master" tabindex="0">=== NIFLHEIM: SKIRMISH ===
+Your hero's name: Astrid
+Training points for ATTACK (0-4): 2
+Dice seed: 8
+Encounter file: hunt.txt
+You face: Frost Wolf, Draugr
+
+--- Round 1 ---
+Astrid     [##########] 30/30
+Frost Wolf [##########] 12/12
+Draugr     [##########] 18/18
+You roll 5 and hit the Frost Wolf for 11.
+The Frost Wolf rolls 5 and hits you for 6.
+The Frost Wolf rolls 5 and hits you for 6.
+The Draugr rolls 2 and hits you for 2.
+
+--- Round 2 ---
+Astrid     [#####-----] 16/30
+Frost Wolf [----------] 1/12
+Draugr     [##########] 18/18
+You roll 1 and hit the Frost Wolf for 7.
+The Frost Wolf falls.
+The Draugr rolls 3 and hits you for 3.
+
+--- Round 3 ---
+Astrid     [####------] 13/30
+Draugr     [##########] 18/18
+You roll 4 and hit the Draugr for 8.
+The Draugr rolls 6: CRITICAL! It hits you for 12.
+You drink your mead and recover 10 HP.
+
+--- Round 4 ---
+Astrid     [###-------] 11/30
+Draugr     [#####-----] 10/18
+You roll 6: CRITICAL! You hit the Draugr for 20.
+The Draugr falls.
+
+*** VICTORY in 4 rounds! 12 gold and 55 XP. ***
+Astrid     [###-------] 11/30</pre>
+<h3>Sample run 2: a lone Troll</h3>
+<pre aria-label="Sample run 2: a lone Troll" tabindex="0">=== NIFLHEIM: SKIRMISH ===
+Your hero's name: Sigrun
+Training points for ATTACK (0-4): 3
+Dice seed: 1
+Encounter file: troll.txt
+You face: Troll
+
+--- Round 1 ---
+Sigrun     [##########] 30/30
+Troll      [##########] 30/30
+You roll 4 and hit the Troll for 10.
+The Troll regenerates 2 HP.
+The Troll rolls 5 and hits you for 8.
+
+--- Round 2 ---
+Sigrun     [#######---] 22/30
+Troll      [#######---] 22/30
+You roll 2 and hit the Troll for 8.
+The Troll regenerates 2 HP.
+The Troll rolls 4 and hits you for 7.
+
+--- Round 3 ---
+Sigrun     [#####-----] 15/30
+Troll      [#####-----] 16/30
+You roll 3 and hit the Troll for 9.
+The Troll regenerates 2 HP.
+The Troll rolls 5 and hits you for 8.
+You drink your mead and recover 10 HP.
+
+--- Round 4 ---
+Sigrun     [#####-----] 17/30
+Troll      [###-------] 9/30
+You roll 3 and hit the Troll for 9.
+The Troll falls.
+
+*** VICTORY in 4 rounds! 15 gold and 60 XP. ***
+Sigrun     [#####-----] 17/30</pre>
+<h3>Sample run 3: the bridge at Gjoll is too much for a new hero</h3>
+<pre aria-label="Sample run 3: the bridge at Gjoll is too much for a new hero" tabindex="0">=== NIFLHEIM: SKIRMISH ===
+Your hero's name: Bjorn
+Training points for ATTACK (0-4): 4
+Dice seed: 2
+Encounter file: bridge.txt
+You face: Draugr, Troll, Frost Wolf
+
+--- Round 1 ---
+Bjorn      [##########] 30/30
+Draugr     [##########] 18/18
+Troll      [##########] 30/30
+Frost Wolf [##########] 12/12
+You roll 5 and hit the Draugr for 11.
+The Draugr rolls 1 and hits you for 3.
+The Troll rolls 3 and hits you for 7.
+The Frost Wolf rolls 2 and hits you for 5.
+The Frost Wolf rolls 4 and hits you for 7.
+You drink your mead and recover 10 HP.
+
+--- Round 2 ---
+Bjorn      [######----] 18/30
+Draugr     [###-------] 7/18
+Troll      [##########] 30/30
+Frost Wolf [##########] 12/12
+You roll 1 and hit the Draugr for 7.
+The Draugr falls.
+The Troll rolls 1 and hits you for 5.
+The Frost Wolf rolls 4 and hits you for 7.
+The Frost Wolf rolls 2 and hits you for 5.
+
+--- Round 3 ---
+Bjorn      [----------] 1/30
+Troll      [##########] 30/30
+Frost Wolf [##########] 12/12
+You roll 1 and hit the Troll for 8.
+The Troll regenerates 2 HP.
+The Troll rolls 3 and hits you for 7.
+
+*** Bjorn has fallen in round 3. ***
+Bjorn      [----------] 0/30</pre>
+<h3>Sample run 4: a damaged encounter file</h3>
+<pre aria-label="Sample run 4: a damaged encounter file" tabindex="0">=== NIFLHEIM: SKIRMISH ===
+Your hero's name: Liv
+Training points for ATTACK (0-4): 2
+Dice seed: 5
+Encounter file: ambush.txt
+Bad encounter file: ambush.txt line 3: Unknown enemy: Ice Dragon</pre>
+<h3>Sample run 5: a missing encounter file</h3>
+<pre aria-label="Sample run 5: a missing encounter file" tabindex="0">=== NIFLHEIM: SKIRMISH ===
+Your hero's name: Ulf
+Training points for ATTACK (0-4): 2
+Dice seed: 5
+Encounter file: lair.txt
+No such encounter file: lair.txt</pre>
+
+
+<h2>Grading (100 points)</h2>
+<table>
+<thead><tr><th scope="col">Part</th><th scope="col">Points</th><th scope="col">How it's checked</th></tr></thead>
+<tbody><tr><td>Unit tests</td><td>40</td><td>autograder: 24 checks, including a wounded troll near full health, a wolf whose first bite fells the hero, and bad encounter files</td></tr><tr><td>Skirmish output matches the 5 sample runs</td><td>20</td><td>autograder (4 points per run)</td></tr><tr><td>Code quality</td><td>15</td><td>each class extends <code>Enemy</code> directly; <code>Draugr</code> overrides nothing; no strike or dice code copied; <code>@Override</code> on every override; try-with-resources</td></tr><tr><td>Oral review</td><td>25</td><td>a 5-minute conversation about your code</td></tr></tbody>
+</table>
+
+<h2>Oral review</h2>
+<p><strong>If you can't say it, you don't know it.</strong> Your 5-minute oral review for this PA happens shortly after the due date. Booking it is your job: use <a href="http://bit.ly/3YwI1oD">Book time with Stephan Ralescu</a>, book in advance if you can, and submit early if you can, which makes it easier to get a time. Expect questions like these:</p>
+<ul>
+<li><code>Skirmish</code> calls <code>e.takeTurn(hero)</code> on an <code>Enemy</code> variable. Walk me through what happens when <code>e</code> holds a <code>Troll</code>.</li>
+<li>Why does <code>Draugr</code> exist as a class if it overrides nothing?</li>
+<li>Your <code>Troll.takeTurn</code> calls <code>super.takeTurn(hero)</code>. What would happen if it called <code>takeTurn(hero)</code> instead?</li>
+<li>Why does <code>create</code> return <code>Enemy</code> and not <code>Troll</code>?</li>
+<li>Where does a bad line's line number get added to the message, and why not inside <code>create</code>?</li>
+</ul>
+
+<h2>Submission checklist</h2>
+<ul class="checklist">
+<li>You submitted the four files; you didn't change the given ones.</li>
+<li>Every header, constant, and message is exactly as above.</li>
+<li>EnemyFamiliesTester's actual and expected values all agree.</li>
+<li>All five sample runs match.</li>
+<li>Your name is in the comment at the top of each file.</li>
+</ul>
+
+</main>
+</body>
+</html>

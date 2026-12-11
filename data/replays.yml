@@ -1,0 +1,12 @@
+# Prompts used to mark typed input in sample runs whose inputs are not in the grader's config.
+# The PA1-PA6 sample runs don't need this: their exact inputs come from grading/assignments.py.
+# Each entry: page file name -> regexes; the text after the last prompt on a line is shown as typed.
+PA7_The_Final_Descent.html:
+  - '\(new/load\): '
+  - "hero's name: "
+  - '\(0-4\): '
+  - 'random game\): '
+  - '  > '
+Battle_Log_Analyzer.html:
+  - '\(1-5\): '
+  - 'end battle\): '

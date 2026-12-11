@@ -1,0 +1,24 @@
+CSC 260 PLAYTEST REPORT                         Tester: ______________
+Game by: ______________   How to run it: ______________   Save file name: ______________
+
+Copy one BUG block per bug. Be exact: someone else must be able to make it happen again.
+
+=== BUG 1 ===
+Area:        (start / commands / rooms / fights / items / gear / stairs / files / the end / their feature)
+Severity:    (CRASH = the program stops; WRONG = a rule is broken; ANNOYING = it works but badly; COSMETIC = wording or spacing)
+Steps:       1. Start a new game, name ___, points ___, seed ___   (or: load kit file ___ as the save file)
+             2.
+             3.
+Expected:    (what the PA7 page says should happen)
+Actual:      (paste what the game printed; for a crash, the first 3 lines of the error)
+
+=== CHECKED, NO BUG FOUND ===
+List the checklist rows you tried that worked, by number (for example: 1, 2, 4, 7):
+
+=====================================================================
+AUTHOR'S TRIAGE (the game's author fills this in after class; due Wed Apr 21, 11:59 pm)
+The 3 bugs I'll fix before PA7 is due, most important first, and why:
+1.
+2.
+3.
+Bugs I won't fix, and why:

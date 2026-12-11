@@ -1,0 +1,100 @@
+{% extends "base.html.j2" %}
+{% block strip %}
+<nav class="strip" aria-label="Weeks">
+  <div class="wrap">
+    {% for n in range(1, 16) %}<a href="{{ root }}weeks/{{ '%02d' % n }}/" data-week="{{ n }}"{% if n == w.n %} aria-current="page"{% endif %}><span class="sr-only">Week </span>{{ n }}</a>{% endfor %}
+  </div>
+</nav>
+{% endblock %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <p class="eyebrow">Week {{ w.n }} · {{ fmt_range_long(w.start, w.end) }} · {{ w.depth_name }}</p>
+  <h1>{{ w.topic }}</h1>
+  {% if w.summary %}<p class="lede">{{ w.summary }}</p>{% endif %}
+</div></div>
+<div class="wrap">
+  <div class="cards section">
+    <div class="tile"><h2>Read before class</h2><p class="big">zyBook {{ w.zybook or "—" }}</p><p>Readings and participation activities</p></div>
+    {% for e in w.events %}
+    <div class="tile{% if e.kind in ['exam', 'final'] %} gold{% endif %}"><h2>{{ e.tile_kind }}</h2><p class="big">{% if e.href and not e.href.startswith('http') %}<a href="{{ root }}{{ e.href }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</p><p>{% if e.exact is defined and not e.exact %}This week{% else %}{{ fmt_long(e.date) }}{% endif %}{% if e.time %} · {{ e.time }}{% endif %}</p></div>
+    {% endfor %}
+    {% if w.other %}<div class="tile"><h2>Also this week</h2><p class="big">{{ w.other }}</p></div>{% endif %}
+  </div>
+
+  {% if w.lectures %}
+  <section class="section" aria-labelledby="lec-h">
+    <h2 id="lec-h">Lecture notebooks</h2>
+    <ol class="mat-list">
+      {% for nb in w.lectures %}
+      <li class="mat reveal-up">
+        <span class="kind">Notebook {{ loop.index }}</span>
+        <p class="name">{{ nb.title }}</p>
+        <span class="btns">
+          <a class="btn primary" href="{{ root }}{{ nb.url }}">Read online<span class="sr-only">: {{ nb.title }}</span></a>
+          <a class="btn" href="{{ root }}{{ nb.file.url }}" download="{{ nb.file.name }}">Download .ipynb ({{ nb.file.size }})<span class="sr-only">: {{ nb.title }}</span></a>
+        </span>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% if w.walkthrough %}
+  <section class="section" aria-labelledby="walk-h">
+    <h2 id="walk-h">Step through: {{ w.walkthrough.title }}</h2>
+    <div class="walk">
+      <div class="explain">
+        <p>{{ w.walkthrough.intro }}</p>
+        <div class="note" aria-live="polite">{{ w.walkthrough.steps[0].note }}</div>
+        <p class="btns"><button type="button" class="btn back">Back</button><button type="button" class="btn primary next">Next line</button><span class="step-label" style="align-self:center">Step 1 of {{ w.walkthrough.steps | length }}</span></p>
+        <p class="eyebrow">From <a href="{{ root }}{{ w.walkthrough.source_url }}">{{ w.walkthrough.source_title }}</a>.</p>
+      </div>
+      <pre tabindex="0" aria-label="{{ w.walkthrough.title }}: code" role="region"><code>{% for line in w.walkthrough.lines %}<span>{{ line if line else ' ' }}</span>{% endfor %}</code></pre>
+      <script type="application/json">{{ w.walkthrough.steps_json | safe }}</script>
+    </div>
+  </section>
+  {% endif %}
+
+  {% if w.acts %}
+  <section class="section" aria-labelledby="act-h">
+    <h2 id="act-h">In class: Active Learning</h2>
+    <ul class="mat-list">
+      {% for a in w.acts %}
+      <li class="mat reveal-up">
+        <span class="kind">{{ a.kind }}</span>
+        <p class="name">{{ a.title }}</p>
+        <span class="btns">
+          <a class="btn primary" href="{{ root }}{{ a.url }}">Open<span class="sr-only">: {{ a.title }}</span></a>
+          {% if a.zip %}<a class="btn" href="{{ root }}{{ a.zip.url }}" download="{{ a.zip.name }}">Starter files (zip, {{ a.zip.size }})</a>{% endif %}
+          {% if a.file %}<a class="btn" href="{{ root }}{{ a.file.url }}" download="{{ a.file.name }}">Download .ipynb ({{ a.file.size }})</a>{% endif %}
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="eyebrow">Submit in-class work on Canvas. Answer keys are not posted on this site.</p>
+  </section>
+  {% endif %}
+
+  {% if w.pas %}
+  <section class="section" aria-labelledby="pa-h">
+    <h2 id="pa-h">Programming assignment</h2>
+    <ul class="mat-list">
+      {% for p in w.pas %}
+      <li class="mat reveal-up">
+        <span class="kind">{{ p.code }} · released {{ p.released }} · due {{ fmt(p.due) }}</span>
+        <p class="name">{{ p.title }}</p>
+        <span class="btns"><a class="btn primary" href="{{ root }}{{ p.url }}">Open {{ p.code }}</a>
+        {% if p.zip %}<a class="btn" href="{{ root }}{{ p.zip.url }}" download="{{ p.zip.name }}">{{ p.code }} files (zip, {{ p.zip.size }})</a>{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <nav class="section head-row" aria-label="Previous and next week">
+    <div>{% if w.prev %}<a href="{{ root }}weeks/{{ '%02d' % w.prev.n }}/">← Week {{ w.prev.n }}: {{ w.prev.topic }}</a>{% endif %}</div>
+    <div>{% if w.next %}<a href="{{ root }}weeks/{{ '%02d' % w.next.n }}/">Week {{ w.next.n }}: {{ w.next.topic }} →</a>{% endif %}</div>
+  </nav>
+</div>
+<script type="application/json" id="course-data">{{ course_json | safe }}</script>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html.j2" %}
+{% block main %}
+<section class="hero on-dark" aria-labelledby="h1">
+  <div class="wrap">
+    <p class="kicker" id="today-line">{{ site.term }} · 15 weeks · three depths</p>
+    <h1 id="h1">Object-Oriented Programming I</h1>
+    <p>{{ course.meta.meetings }} {{ course.meta.instructor }}. All semester you build <strong>Niflheim</strong>, a text dungeon crawler, down through three frozen depths to the Jötunn.</p>
+    <div class="progress">
+      <div class="meta"><span>Semester progress</span><span id="progress-label">Classes begin {{ fmt_long(course.meta.classes_begin) }}</span></div>
+      <div class="bar" role="progressbar" aria-label="Semester progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Not started"><div class="fill" id="progress-fill"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="section" aria-labelledby="due-h">
+    <h2 id="due-h">Due next</h2>
+    <div class="cards" id="due-next">
+      {% for e in first_events %}
+      <article class="card">
+        <p><span class="pill{% if e.kind in ['exam', 'final'] %} gold{% elif e.kind == 'oral' %} black{% endif %}">{{ fmt(e.date) }}</span></p>
+        <h3>{{ e.title }}</h3>
+        <p>{{ e.detail }}</p>
+        <a class="go" href="{% if not e.href.startswith('http') %}{{ root }}{% endif %}{{ e.href }}">{{ e.link_text }}</a>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="legend"><a href="{{ root }}schedule/">Every date on one page</a></p>
+  </section>
+
+  <section class="section" aria-labelledby="path-h">
+    <div class="head-row"><div><h2 id="path-h">The descent: 15 weeks, three depths</h2></div>
+    <p class="legend">Filled circle: done · Gold: this week · White: ahead</p></div>
+    {% for d in depths %}
+    <div class="depth d{{ loop.index }} reveal-up">
+      <div class="depth-head"><h3>{{ d.name }} · Weeks {{ d.weeks[0] }}–{{ d.weeks[-1] }}</h3><p>{{ d.sub }}</p></div>
+      <ol class="weeks">
+        {% for w in d.wk %}
+        <li><a class="wk" href="{{ root }}weeks/{{ '%02d' % w.n }}/" data-week="{{ w.n }}">
+          <span class="row"><span class="dot" aria-hidden="true">{{ w.n }}</span><span class="dates"><span class="sr-only">Week {{ w.n }}, </span>{{ fmt_range(w.start, w.end) }}</span></span>
+          <span class="topic">{{ w.topic }}</span>
+          <span class="note now-note">{{ w.badge }}</span>
+        </a></li>
+        {% endfor %}
+      </ol>
+      {% if d.camp %}<p class="camp">{{ d.camp }}</p>{% endif %}
+    </div>
+    {% endfor %}
+    <div class="boss reveal-up"><span class="pill gold">The Jötunn</span><span>{{ final_line }}</span></div>
+  </section>
+</div>
+<script type="application/json" id="course-data">{{ course_json | safe }}</script>
+{% endblock %}

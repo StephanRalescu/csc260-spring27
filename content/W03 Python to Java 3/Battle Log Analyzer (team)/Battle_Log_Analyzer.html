@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 Week 3 - Battle Log Analyzer</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Week 3 In-Class Team Activity</strong>
+  <span>Spring 2027 · Niflheim</span>
+</header>
+<main>
+
+<h1>In-Class Team Activity: Battle Log Analyzer</h1>
+<div class="student-info">
+  <div><label>Team members:</label><span class="line">&nbsp;</span></div>
+  <div><label>Date:</label><span class="line">&nbsp;</span></div>
+</div>
+<p><strong>Topic:</strong> loops (<code>for</code>, <code>while</code>, <code>do-while</code>) · <strong>Time:</strong> about 60 minutes · <strong>Team size:</strong> 4–5</p>
+
+<h2>Scenario</h2>
+<div class="scenario">
+<p>In Niflheim, the skalds record every blow struck in battle. After a fight, the player can feed the damage numbers into a <strong>Battle Log Analyzer</strong>. The player doesn't know in advance how many hits a battle had, so they keep entering damage values until they type <code>-1</code>.</p>
+<p>Your program computes statistics, flags interesting hits as they're entered, and finishes with a report.</p>
+</div>
+<p>Work through Parts A–E as a team. Each part builds on the previous one. <strong>Discuss before coding:</strong> every team member should be able to explain why you chose each kind of loop.</p>
+
+<h2>Setup</h2>
+<p>Open the starter file <code>BattleLogAnalyzer.java</code>. It has the constants <code>MAX_BATTLES = 5</code>, <code>MAX_DAMAGE = 30</code>, and <code>SENTINEL = -1</code>. Use them, not the raw numbers.</p>
+
+<h2>Part A — Input validation (10 min) <span class="concept-tag">DO-WHILE</span></h2>
+<p>Ask how many battles to analyze. It must be between 1 and <code>MAX_BATTLES</code>, inclusive. If not, print an error and ask again. Once valid, print <code>Analyzing n battle(s).</code></p>
+<p class="hint">Discussion question: which loop fits here better than <code>while</code>? Write your answer as a comment in the code.</p>
+<p><strong>Expected behavior:</strong></p>
+<pre aria-label="Expected behavior for Part A" tabindex="0">How many battles to analyze (1-5): 0
+Invalid input. Must be between 1 and 5.
+How many battles to analyze (1-5): 7
+Invalid input. Must be between 1 and 5.
+How many battles to analyze (1-5): 2
+Analyzing 2 battle(s).</pre>
+
+<h2>Part B — Collecting hits (20 min) <span class="concept-tag">FOR + WHILE</span></h2>
+<p>For each battle, read damage values until the player enters <code>-1</code>.</p>
+<ul>
+<li>A valid damage value is between 0 and <code>MAX_DAMAGE</code>, inclusive. <code>0</code> is a miss, and still counts as a hit attempt.</li>
+<li>An invalid value prints a warning and is <strong>skipped</strong>: not counted.</li>
+<li>After each battle, print the number of hits, the total damage, and the average per hit (2 decimals).</li>
+</ul>
+<p class="hint">You know how many battles there are, but not how many hits are in each. Which loop fits each job?</p>
+
+<h2>Part C — Echo strikes (10 min) <span class="concept-tag">ADJACENT VALUES</span></h2>
+<p>Within a battle, if two <strong>consecutive valid</strong> hits do the same damage, print an echo-strike message (format below). Compare against the previous <em>valid</em> hit, never against a skipped value. What should "previous" start as, before the first hit?</p>
+<p><strong>Expected behavior for Parts B and C:</strong></p>
+<pre aria-label="Expected behavior for Parts B and C" tabindex="0">--- Battle 1 ---
+Damage (-1 to end battle): 8
+Damage (-1 to end battle): 12
+Damage (-1 to end battle): 35
+   Invalid damage (must be 0-30). Skipping.
+Damage (-1 to end battle): 12
+   Echo strike! Same damage twice in a row (12).
+Damage (-1 to end battle): 0
+Damage (-1 to end battle): -1
+Battle 1: 4 hits, 32 damage, average 8.00 per hit
+
+--- Battle 2 ---
+Damage (-1 to end battle): 15
+Damage (-1 to end battle): 3
+Damage (-1 to end battle): 6
+Damage (-1 to end battle): -1
+Battle 2: 3 hits, 24 damage, average 8.00 per hit</pre>
+
+<h2>Part D — Overall report (10 min) <span class="concept-tag">ACCUMULATORS</span></h2>
+<p>After all battles: total hits, total damage, average per hit, biggest hit, smallest hit. Accumulate these <strong>while</strong> reading, and don't ask for input again. What should "biggest" and "smallest" start as?</p>
+<pre aria-label="Expected output for Part D" tabindex="0">=== Overall Report ===
+Total hits: 7
+Total damage: 56
+Average per hit: 8.00
+Biggest hit: 15
+Smallest hit: 0</pre>
+
+<h2>Part E — Hit distribution (10 min) <span class="concept-tag">IF / ELSE IF</span></h2>
+<table>
+<thead><tr><th scope="col">Damage</th><th scope="col">Category</th></tr></thead>
+<tbody><tr><td>15–30</td><td>CRUSHING</td></tr><tr><td>10–14</td><td>STRONG</td></tr><tr><td>5–9</td><td>SOLID</td></tr><tr><td>1–4</td><td>GRAZE</td></tr><tr><td>0</td><td>MISS</td></tr></tbody>
+</table>
+<pre aria-label="Expected output for Part E" tabindex="0">=== Hit Distribution ===
+CRUSHING: 1
+STRONG:   2
+SOLID:    2
+GRAZE:    1
+MISS:     1</pre>
+
+<h2>Bonus — Star histogram</h2>
+<p>Use loops to print one <code>*</code> per hit in each category. Then <strong>scale</strong> it: if any category has more than 20 hits, scale every bar so the longest is exactly 20 stars, and add <code>(scaled)</code> to the title.</p>
+<p class="hint">Find the largest count first, then compute each bar's length.</p>
+<pre aria-label="Expected output for the bonus histogram" tabindex="0">=== Hit Histogram ===
+CRUSHING: *
+STRONG:   **
+SOLID:    **
+GRAZE:    *
+MISS:     *</pre>
+
+<h2>Full test run</h2>
+<p>Inputs: <code>0 7 2 · 8 12 35 12 0 -1 · 15 3 6 -1</code></p>
+<pre aria-label="Complete expected run" tabindex="0">How many battles to analyze (1-5): 0
+Invalid input. Must be between 1 and 5.
+How many battles to analyze (1-5): 7
+Invalid input. Must be between 1 and 5.
+How many battles to analyze (1-5): 2
+Analyzing 2 battle(s).
+
+--- Battle 1 ---
+Damage (-1 to end battle): 8
+Damage (-1 to end battle): 12
+Damage (-1 to end battle): 35
+   Invalid damage (must be 0-30). Skipping.
+Damage (-1 to end battle): 12
+   Echo strike! Same damage twice in a row (12).
+Damage (-1 to end battle): 0
+Damage (-1 to end battle): -1
+Battle 1: 4 hits, 32 damage, average 8.00 per hit
+
+--- Battle 2 ---
+Damage (-1 to end battle): 15
+Damage (-1 to end battle): 3
+Damage (-1 to end battle): 6
+Damage (-1 to end battle): -1
+Battle 2: 3 hits, 24 damage, average 8.00 per hit
+
+=== Overall Report ===
+Total hits: 7
+Total damage: 56
+Average per hit: 8.00
+Biggest hit: 15
+Smallest hit: 0
+
+=== Hit Distribution ===
+CRUSHING: 1
+STRONG:   2
+SOLID:    2
+GRAZE:    1
+MISS:     1
+
+=== Hit Histogram ===
+CRUSHING: *
+STRONG:   **
+SOLID:    **
+GRAZE:    *
+MISS:     *</pre>
+
+<div class="warning"><strong>Notice:</strong> the histogram repeats the same five lines of code, once per category. In Week 4 you'll replace that with a <em>method</em> called five times, and in Week 7 with an array.</div>
+
+</main>
+</body>
+</html>

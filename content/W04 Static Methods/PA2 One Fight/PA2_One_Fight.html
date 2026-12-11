@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 PA2 - One Fight</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Programming Assignment 2</strong>
+  <span>Spring 2027 · Niflheim, part 2</span>
+</header>
+<main>
+
+<h1>PA2 — One Fight</h1>
+
+<div class="student-info">
+  <div><label>Name:</label><span class="line">&nbsp;</span></div>
+  <div><label>Section:</label><span class="line">&nbsp;</span></div>
+</div>
+
+<h2>Scenario</h2>
+<div class="scenario">
+<p>Your hero from PA1 takes the first step into Niflheim, and a <strong>Draugr</strong>, an undead warrior, rises from the snow. This time it fights back.</p>
+<p>You'll write the game's first real fight: turn by turn, the player types <code>attack</code> or <code>drink</code>, the dice roll, and the fight ends when someone reaches 0 HP. Every step of the fight is its own <strong>static method</strong>, so in later PAs you can reuse them for every enemy in the game.</p>
+</div>
+
+<div class="objectives">
+<strong>You will practice (Week 4):</strong>
+<ul>
+<li>writing <code>static</code> methods with parameters and return values, and <code>void</code> methods</li>
+<li>pass-by-value: why <code>heroAttacks</code> must <em>return</em> the enemy's new HP</li>
+<li>stepwise refinement: <code>main</code> reads like an outline and calls small methods</li>
+<li>a game loop with input validation (Week 3)</li>
+</ul>
+</div>
+
+<div class="warning"><strong>Due:</strong> Sunday, February 14, 2027, 11:59 pm ET. Submit <code>OneFight.java</code> on Canvas. Output must match the sample runs <strong>exactly</strong>. The grader also calls your methods directly, so keep every method header exactly as given.</div>
+
+<h2>Files</h2>
+<table>
+<thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+<tbody><tr><td><code>Dice.java</code></td><td><strong>Given. Don't change it.</strong> <code>Dice.setSeed(seed)</code> restarts the dice; <code>Dice.roll(6)</code> returns 1–6. The same seed always gives the same rolls, so every fight can be replayed exactly.</td></tr><tr><td><code>OneFight.java</code></td><td>Your file. The starter has the constants and every method header, with placeholder bodies.</td></tr></tbody>
+</table>
+<p class="hint">If you'd like to start from a working PA1, the PA1 checkpoint solution is posted on Canvas. Nothing from PA1 is required here.</p>
+
+<h2>The rules</h2>
+<table>
+<thead><tr><th scope="col">Rule</th><th scope="col">Value</th></tr></thead>
+<tbody><tr><td>Hero base HP / attack / defense</td><td>30 / 5 / 2, plus 4 training points (attack points chosen; the rest go to defense)</td></tr><tr><td>Draugr HP / attack / defense / gold</td><td>18 / 4 / 3 / 8</td></tr><tr><td>Damage per hit</td><td><code>max(1, attack + roll - defense)</code>, and <strong>doubled</strong> if the roll is 6 (a critical hit)</td></tr><tr><td>Healing Mead</td><td>the hero starts with 1; it heals 10 HP, never above max HP</td></tr><tr><td>Turn order</td><td>the hero acts first; then, if the Draugr is still standing, it attacks</td></tr></tbody>
+</table>
+
+<h2>Part 1 — Combat math <span class="concept-tag">RETURN VALUES</span></h2>
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Returns</th><th scope="col">Example</th></tr></thead>
+<tbody><tr><td><code>int damage(int attack, int roll, int defense)</code></td><td>damage from one hit, using the rule above</td><td><code>damage(5, 4, 3)</code> → 6; <code>damage(7, 6, 3)</code> → 20</td></tr><tr><td><code>int applyDamage(int hp, int damage)</code></td><td>HP left; never below 0</td><td><code>applyDamage(5, 9)</code> → 0</td></tr><tr><td><code>boolean isDefeated(int hp)</code></td><td><code>true</code> when HP has reached 0</td><td><code>isDefeated(0)</code> → true</td></tr><tr><td><code>int heal(int hp, int maxHp, int amount)</code></td><td>HP after healing; never above maxHp</td><td><code>heal(27, 30, 10)</code> → 30</td></tr></tbody>
+</table>
+<p class="hint">Test each method before moving on. A one-line test in <code>main</code> such as <code>System.out.println(damage(7, 6, 3));</code> is enough. Delete it afterwards.</p>
+
+<h2>Part 2 — Display <span class="concept-tag">VOID VS. VALUE</span></h2>
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Does</th></tr></thead>
+<tbody><tr><td><code>String hpBar(int hp, int maxHp)</code></td><td><strong>returns</strong> a bar of 10 characters between brackets: <code>hp * 10 / maxHp</code> <code>#</code> characters, the rest <code>-</code>. <code>hpBar(17, 30)</code> → <code>[#####-----]</code></td></tr><tr><td><code>void printStatus(String name, int hp, int maxHp)</code></td><td><strong>prints</strong> one line with the format <code>"%-8s %s %d/%d%n"</code>, using <code>hpBar</code></td></tr></tbody>
+</table>
+
+<h2>Part 3 — Input <span class="concept-tag">VALIDATION LOOP</span></h2>
+<p><code>String readCommand(Scanner in)</code> prints <code>Your move (attack/drink): </code>, reads one word with <code>in.next()</code>, and accepts <code>attack</code> or <code>drink</code> in any capitalization. For anything else it prints <code>Unknown command.</code> and asks again. It returns the command in lowercase.</p>
+
+<h2>Part 4 — Turns <span class="concept-tag">PASS BY VALUE</span></h2>
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Does</th></tr></thead>
+<tbody><tr><td><code>int heroAttacks(int heroAttack, int enemyHp)</code></td><td>rolls <code>Dice.roll(6)</code>, computes the damage against the Draugr's defense, prints the result, and <strong>returns the enemy's new HP</strong></td></tr><tr><td><code>int enemyAttacks(int heroDefense, int heroHp)</code></td><td>the same for the Draugr's attack on the hero; <strong>returns the hero's new HP</strong></td></tr></tbody>
+</table>
+<p>Printed messages (match exactly):</p>
+<pre aria-label="Messages printed by heroAttacks and enemyAttacks" tabindex="0">You roll 4 and hit the Draugr for 6.
+You roll 6: CRITICAL! You hit the Draugr for 16.
+The Draugr rolls 2 and hits you for 2.
+The Draugr rolls 6: CRITICAL! It hits you for 12.</pre>
+<div class="warning"><strong>Why return the new HP?</strong> Java passes <code>int</code>s <em>by value</em>. Inside <code>heroAttacks</code>, <code>enemyHp</code> is a copy, and changing it can't change <code>main</code>'s variable. So <code>main</code> must store the result: <code>enemyHp = heroAttacks(heroAttack, enemyHp);</code>. Next week, objects solve this more elegantly.</div>
+
+<h2>Part 5 — The fight <span class="concept-tag">STEPWISE REFINEMENT</span></h2>
+<ol>
+<li><strong>Setup.</strong> Print the title. Read the name (whole line), the training points (with the same validation as PA1: out of range → message and 2), and the dice seed. Call <code>Dice.setSeed</code> with it.</li>
+<li>Print a blank line and <code>A Draugr rises from the snow!</code></li>
+<li><strong>Each turn</strong>, while neither side is defeated:
+  <ul>
+  <li>Print a blank line, the turn header, and both status lines.</li>
+  <li>Read a command.</li>
+  <li><code>attack</code> → the hero attacks. <code>drink</code> → if a mead is left, heal and print how much HP was recovered (it can be 0 at full health). With no mead left, print <code>You reach for your mead, but the flask is empty!</code>. The turn is still used up.</li>
+  <li>If the Draugr is still standing, it attacks.</li>
+  </ul></li>
+<li><strong>Ending.</strong> Print a blank line and the victory or defeat line, exactly as in the samples.</li>
+</ol>
+<p><code>main</code> should read like an outline of the fight. If you write the damage formula in <code>main</code>, it belongs in a method.</p>
+
+<h2>Sample runs</h2>
+<p>Text after each prompt is what the player typed.</p>
+<h3>Sample run 1: a win, with a typo</h3>
+<pre aria-label="Sample run 1: a win, with a typo" tabindex="0">=== NIFLHEIM: ONE FIGHT ===
+Your hero's name: Astrid
+Training points for ATTACK (0-4): 2
+Dice seed: 42
+
+A Draugr rises from the snow!
+
+--- Turn 1 ---
+Astrid   [##########] 30/30
+Draugr   [##########] 18/18
+Your move (attack/drink): attack
+You roll 3 and hit the Draugr for 7.
+The Draugr rolls 4 and hits you for 4.
+
+--- Turn 2 ---
+Astrid   [########--] 26/30
+Draugr   [######----] 11/18
+Your move (attack/drink): dance
+Unknown command.
+Your move (attack/drink): attack
+You roll 1 and hit the Draugr for 5.
+The Draugr rolls 3 and hits you for 3.
+
+--- Turn 3 ---
+Astrid   [#######---] 23/30
+Draugr   [###-------] 6/18
+Your move (attack/drink): attack
+You roll 1 and hit the Draugr for 5.
+The Draugr rolls 2 and hits you for 2.
+
+--- Turn 4 ---
+Astrid   [#######---] 21/30
+Draugr   [----------] 1/18
+Your move (attack/drink): attack
+You roll 6: CRITICAL! You hit the Draugr for 20.
+
+*** VICTORY! Astrid defeats the Draugr in 4 turns and loots 8 gold. ***</pre>
+<h3>Sample run 2: drinking the mead</h3>
+<pre aria-label="Sample run 2: drinking the mead" tabindex="0">=== NIFLHEIM: ONE FIGHT ===
+Your hero's name: Liv
+Training points for ATTACK (0-4): 0
+Dice seed: 13
+
+A Draugr rises from the snow!
+
+--- Turn 1 ---
+Liv      [##########] 30/30
+Draugr   [##########] 18/18
+Your move (attack/drink): attack
+You roll 5 and hit the Draugr for 7.
+The Draugr rolls 5 and hits you for 3.
+
+--- Turn 2 ---
+Liv      [#########-] 27/30
+Draugr   [######----] 11/18
+Your move (attack/drink): DRINK
+You drink the Healing Mead and recover 3 HP.
+The Draugr rolls 6: CRITICAL! It hits you for 8.
+
+--- Turn 3 ---
+Liv      [#######---] 22/30
+Draugr   [######----] 11/18
+Your move (attack/drink): attack
+You roll 5 and hit the Draugr for 7.
+The Draugr rolls 2 and hits you for 1.
+
+--- Turn 4 ---
+Liv      [#######---] 21/30
+Draugr   [##--------] 4/18
+Your move (attack/drink): attack
+You roll 3 and hit the Draugr for 5.
+
+*** VICTORY! Liv defeats the Draugr in 4 turns and loots 8 gold. ***</pre>
+<h3>Sample run 3: out-of-range points, an empty flask, and a loss</h3>
+<pre aria-label="Sample run 3: out-of-range points, an empty flask, and a loss" tabindex="0">=== NIFLHEIM: ONE FIGHT ===
+Your hero's name: Sigurd
+Training points for ATTACK (0-4): 9
+Training points must be 0-4. Using 2.
+Dice seed: 13
+
+A Draugr rises from the snow!
+
+--- Turn 1 ---
+Sigurd   [##########] 30/30
+Draugr   [##########] 18/18
+Your move (attack/drink): drink
+You drink the Healing Mead and recover 0 HP.
+The Draugr rolls 5 and hits you for 5.
+
+--- Turn 2 ---
+Sigurd   [########--] 25/30
+Draugr   [##########] 18/18
+Your move (attack/drink): drink
+You reach for your mead, but the flask is empty!
+The Draugr rolls 5 and hits you for 5.
+
+--- Turn 3 ---
+Sigurd   [######----] 20/30
+Draugr   [##########] 18/18
+Your move (attack/drink): drink
+You reach for your mead, but the flask is empty!
+The Draugr rolls 6: CRITICAL! It hits you for 12.
+
+--- Turn 4 ---
+Sigurd   [##--------] 8/30
+Draugr   [##########] 18/18
+Your move (attack/drink): drink
+You reach for your mead, but the flask is empty!
+The Draugr rolls 5 and hits you for 5.
+
+--- Turn 5 ---
+Sigurd   [#---------] 3/30
+Draugr   [##########] 18/18
+Your move (attack/drink): drink
+You reach for your mead, but the flask is empty!
+The Draugr rolls 2 and hits you for 2.
+
+--- Turn 6 ---
+Sigurd   [----------] 1/30
+Draugr   [##########] 18/18
+Your move (attack/drink): drink
+You reach for your mead, but the flask is empty!
+The Draugr rolls 3 and hits you for 3.
+
+*** Sigurd has fallen in Niflheim. ***</pre>
+
+<h2>Grading (100 points)</h2>
+<table>
+<thead><tr><th scope="col">Part</th><th scope="col">Points</th><th scope="col">How it's checked</th></tr></thead>
+<tbody><tr><td>Output matches the 3 sample runs + 2 hidden runs</td><td>45</td><td>autograder (9 points per run)</td></tr><tr><td>Required methods return the right values</td><td>20</td><td>autograder calls <code>damage</code>, <code>applyDamage</code>, <code>isDefeated</code>, <code>heal</code>, <code>hpBar</code>, <code>heroAttacks</code>, <code>enemyAttacks</code> directly</td></tr><tr><td>Code quality: <code>main</code> reads as an outline; no formulas repeated; constants used</td><td>10</td><td>instructor review</td></tr><tr><td>Oral review</td><td>25</td><td>a 5-minute conversation about your code</td></tr></tbody>
+</table>
+
+<h2>Oral review</h2>
+<p><strong>If you can't say it, you don't know it.</strong> Your 5-minute oral review for this PA happens shortly after the due date. Booking it is your job: use <a href="http://bit.ly/3YwI1oD">Book time with Stephan Ralescu</a>, book in advance if you can, and submit early if you can, which makes it easier to get a time. Expect questions like these:</p>
+<ul>
+<li>Why does <code>heroAttacks</code> return the enemy's HP instead of just changing it? What would happen if it were <code>void</code>?</li>
+<li>Walk me through one turn, method by method, from <code>readCommand</code> to the Draugr's attack.</li>
+<li>Why does the same seed always give the same fight? Why is that useful for <em>testing</em>?</li>
+<li>Which of your methods are <code>void</code>, and which return a value? Why did each get its type?</li>
+<li>Suppose a Frost Wolf replaced the Draugr. What would you change, and which methods would stay exactly the same?</li>
+</ul>
+
+<h2>Submission checklist</h2>
+<ul class="checklist">
+<li>The file is named <code>OneFight.java</code>; you did not change <code>Dice.java</code>.</li>
+<li>Every method header is exactly as given in the starter.</li>
+<li>It compiles and runs with <code>Dice.java</code> in the same folder.</li>
+<li>All three sample runs match exactly.</li>
+<li>Your name is in the comment at the top.</li>
+</ul>
+
+</main>
+</body>
+</html>

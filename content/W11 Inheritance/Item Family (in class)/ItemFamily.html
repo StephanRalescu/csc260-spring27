@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 Week 11 In-Class - The Item Family</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Week 11 In-Class Assignment</strong>
+  <span>Spring 2027 · Niflheim</span>
+</header>
+<main>
+
+<h1>In-Class Assignment: The Item Family</h1>
+<p><strong>Topic:</strong> subclasses, <code>super</code>, overriding, polymorphism · <strong>Files:</strong> <code>Item.java</code>, <code>Weapon.java</code>, <code>Armor.java</code>, <code>Potion.java</code>, <code>Rune.java</code>, <code>ItemLab.java</code>, <code>ItemTester.java</code> (given) · <strong>Goes with:</strong> the lecture notebook <em>Inheritance (Characters, Heroes, and Enemies)</em></p>
+
+<div class="scenario">
+<p>Last week your team designed Niflheim's item family on CRC cards. Today you build it. Every item has a name and a value; each kind adds one detail and describes itself its own way. Then one <code>ArrayList&lt;Item&gt;</code> holds them all, and methods work on the whole pack without asking what each item is.</p>
+</div>
+<p><strong>Instructions:</strong> complete each part right after the matching lecture section. Keep every header as given. After each part, run <code>ItemTester</code> and compare every line with its <code>Expected</code> value. Fields are <code>private</code>, always: a subclass reaches <code>Item</code>'s name and value through <code>getName()</code> and <code>getValue()</code>, or <code>super.describe()</code>.</p>
+
+<h2>Part 1 — The superclass and two subclasses</h2>
+<p class="hint">Begin after the lecture section on <code>Enemy extends Character</code>.</p>
+<table>
+<thead><tr><th scope="col">Class</th><th scope="col">Fields</th><th scope="col">Constructor</th><th scope="col">Getters</th></tr></thead>
+<tbody><tr><td><code>Item</code></td><td>name, value</td><td><code>Item(String name, int value)</code></td><td><code>getName()</code>, <code>getValue()</code></td></tr><tr><td><code>Weapon extends Item</code></td><td>attackBonus</td><td><code>Weapon(String name, int value, int attackBonus)</code>: <code>super(name, value)</code> first</td><td><code>getAttackBonus()</code></td></tr><tr><td><code>Armor extends Item</code></td><td>defenseBonus</td><td><code>Armor(String name, int value, int defenseBonus)</code></td><td><code>getDefenseBonus()</code></td></tr></tbody>
+</table>
+<p class="hint">The starter's subclass constructors say <code>super("", 0)</code> only so that they compile. Replace it with the right arguments.</p>
+
+<h2>Part 2 — Overriding</h2>
+<p class="hint">Begin after the lecture section on the rules for overriding.</p>
+<p><strong>2a.</strong> In <code>Item</code>: <code>getKind()</code> returns <code>"Item"</code>, and <code>describe()</code> returns <code>Silver Ring (30 gold)</code>.<br>
+<strong>2b.</strong> Write <code>Potion</code> (field <code>heal</code>, getter <code>getHeal()</code>) and <code>Rune</code> (field <code>effect</code>, a <code>String</code>, getter <code>getEffect()</code>) as in Part 1.<br>
+<strong>2c.</strong> In all four subclasses, override <code>getKind()</code> to return the class's name, and override <code>describe()</code> to return <code>super.describe()</code> plus the detail:</p>
+<table>
+<thead><tr><th scope="col">Kind</th><th scope="col">describe() returns</th></tr></thead>
+<tbody><tr><td>Weapon</td><td><code>Iron Axe (12 gold), +2 attack</code></td></tr><tr><td>Armor</td><td><code>Chainmail (35 gold), +3 defense</code></td></tr><tr><td>Potion</td><td><code>Healing Mead (5 gold), heals 10 HP</code></td></tr><tr><td>Rune</td><td><code>Rune of Fire (20 gold), 8 damage to one enemy</code></td></tr></tbody>
+</table>
+<p class="hint">Write <code>@Override</code> on every override. Then misspell one method name on purpose and read the compiler's message.</p>
+
+<h2>Part 3 — One pack, every kind</h2>
+<p class="hint">Begin after the lecture section on polymorphism. Finish at home if you need to.</p>
+<p>In <code>ItemLab</code>, each method takes an <code>ArrayList&lt;Item&gt;</code>. None of them may check which class an item is: let each item's own <code>getKind()</code> and <code>describe()</code> answer.</p>
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Returns or does</th></tr></thead>
+<tbody><tr><td><code>int totalValue(ArrayList&lt;Item&gt; pack)</code></td><td>the sum of the values</td></tr><tr><td><code>Item mostValuable(ArrayList&lt;Item&gt; pack)</code></td><td>the most valuable item (the first one on a tie), or <code>null</code> for an empty pack</td></tr><tr><td><code>int countKind(ArrayList&lt;Item&gt; pack, String kind)</code></td><td>how many items have that kind</td></tr><tr><td><code>void listPack(ArrayList&lt;Item&gt; pack)</code></td><td>prints <code>1. [Weapon] Iron Axe (12 gold), +2 attack</code>, one line per item, numbered from 1</td></tr></tbody>
+</table>
+
+<h2>Expected output of ItemTester</h2>
+<pre aria-label="Expected output of ItemTester" tabindex="0">==== Part 1 ====
+Silver Ring, 30   Expected: Silver Ring, 30
+Iron Axe, 12, +2   Expected: Iron Axe, 12, +2
+Chainmail, 35, +3   Expected: Chainmail, 35, +3
+==== Part 2 ====
+Item: Silver Ring (30 gold)   Expected: Item: Silver Ring (30 gold)
+Weapon: Iron Axe (12 gold), +2 attack   Expected: Weapon: Iron Axe (12 gold), +2 attack
+Armor: Chainmail (35 gold), +3 defense   Expected: Armor: Chainmail (35 gold), +3 defense
+Potion: Healing Mead (5 gold), heals 10 HP   Expected: Potion: Healing Mead (5 gold), heals 10 HP
+Rune: Rune of Fire (20 gold), 8 damage to one enemy   Expected: Rune: Rune of Fire (20 gold), 8 damage to one enemy
+==== Part 3 ====
+1. [Weapon] Iron Axe (12 gold), +2 attack
+2. [Potion] Healing Mead (5 gold), heals 10 HP
+3. [Potion] Troll Blood (15 gold), heals 20 HP
+4. [Rune] Rune of Warding (20 gold), +2 defense for the fight
+5. [Weapon] Rune Sword (40 gold), +4 attack
+Total value: 92   Expected: 92
+Most valuable: Rune Sword   Expected: Rune Sword
+Potions: 2, armor: 0   Expected: Potions: 2, armor: 0
+Empty pack: 0, null   Expected: Empty pack: 0, null</pre>
+
+<h2>Discussion</h2>
+<ul>
+<li><code>listPack</code> has one call to <code>describe()</code> but prints four different formats. Which line of the lecture explains that?</li>
+<li>Why can't <code>Weapon.describe()</code> just write <code>name + " (" + value + " gold)"</code>?</li>
+<li>Is <code>new Item("Silver Ring", 30)</code> a sensible object in Niflheim? Keep your answer for next week.</li>
+</ul>
+
+</main>
+</body>
+</html>

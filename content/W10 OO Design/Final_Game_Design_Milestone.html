@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 Milestone - Design Your Final Game</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Week 10 Milestone</strong>
+  <span>Spring 2027 · Niflheim, part 10</span>
+</header>
+<main>
+
+<h1>Milestone — Design Your Final Game</h1>
+<div class="student-info">
+  <div><label>Name:</label><span class="line">&nbsp;</span></div>
+  <div><label>Section:</label><span class="line">&nbsp;</span></div>
+</div>
+
+<h2>Scenario</h2>
+<div class="scenario">
+<p>By Week 15 you'll demo a complete Niflheim that <em>you</em> wrote: three depths, a hero with a pack, enemies that fight differently, saving and loading, and a leaderboard. PA6 and PA7 build it. Before you write that much code, you design it, with the 5-step process from this week's lecture: requirements, CRC cards, UML, (then javadoc and code, in later weeks).</p>
+</div>
+
+<div class="warning"><strong>Due:</strong> Tuesday, March 30, 2027, before class. Upload one PDF to Canvas, and bring your cards or a printout to class: we start with 10 minutes of peer review. Photos of handwritten index cards and a hand-drawn diagram are welcome, as long as they're legible.</div>
+
+<h2>What your final game must do</h2>
+<p>These are the requirements PA7 will hold you to. Your design must cover all of them.</p>
+<table>
+<thead><tr><th scope="col">Area</th><th scope="col">Required</th></tr></thead>
+<tbody><tr><td>World</td><td>three depths, each a 5 × 5 grid of rooms read from a layout file; stairs lead down; the Jötunn waits on depth 3</td></tr><tr><td>Hero</td><td>HP, attack, defense, gold, XP and levels; a pack of up to 8 items; one equipped weapon and one equipped armor</td></tr><tr><td>Items</td><td>weapons, armor, potions, and runes, as in the design's item table; potions and runes are used up</td></tr><tr><td>Enemies</td><td>Draugr, Frost Wolf, Troll, Jötunn, each fighting as described (two strikes, regeneration, frost breath)</td></tr><tr><td>Commands</td><td><code>n s e w</code>, <code>look</code>, <code>map</code>, <code>attack</code>, <code>use</code> <em>item</em>, <code>equip</code> <em>item</em>, <code>inv</code>, <code>stats</code>, <code>save</code>, <code>load</code>, <code>help</code>, <code>quit</code></td></tr><tr><td>Files</td><td>save and load the whole game; damaged or missing files never crash it</td></tr><tr><td>Leaderboard</td><td>finished games are recorded and listed in order: deeper first, then more gold, then fewer turns</td></tr><tr><td>Your feature</td><td><strong>one feature of your own</strong>, small enough to finish: a merchant, a new enemy, a new item kind, traps, a map legend, a difficulty setting...</td></tr></tbody>
+</table>
+
+<h2>What to hand in</h2>
+<ol>
+<li><strong>Requirements (half a page).</strong> In your own words: what a game looks like from the player's side, start to finish, including your own feature. Add one short sample of play (5–10 lines of what the screen shows).</li>
+<li><strong>Classes.</strong> Your noun list, your final class list, and at least <strong>four nouns you rejected</strong>, each with the reason (an attribute, a value, an action, the whole program...).</li>
+<li><strong>CRC cards</strong> for every class: at least 10. At most three responsibilities each. Every collaborator on a card must have the matching responsibility on its own card.</li>
+<li><strong>UML class diagram</strong> of all your classes, using all three relationships: inheritance (solid line, closed triangle), aggregation (solid line, diamond on the container), dependency (dashed line, open arrow). Fields and methods inside the boxes are optional.</li>
+<li><strong>One walkthrough.</strong> Pick a scenario that uses your own feature. List, in order, which class does what.</li>
+</ol>
+
+<h2>Grading (20 points, Active Learning)</h2>
+<table>
+<thead><tr><th scope="col">Part</th><th scope="col">Points</th><th scope="col">Full credit when...</th></tr></thead>
+<tbody><tr><td>Requirements</td><td>3</td><td>complete, in your words, with a sample of play and a clear own feature</td></tr><tr><td>Classes</td><td>3</td><td>sensible classes; four rejected nouns with correct reasons</td></tr><tr><td>CRC cards</td><td>6</td><td>every class; responsibilities high-level; collaborations match on both cards</td></tr><tr><td>UML diagram</td><td>6</td><td>every class; all three relationships, each used correctly (is-a, has-a, knows-about)</td></tr><tr><td>Walkthrough</td><td>2</td><td>the steps follow your cards; any gap you found is fixed</td></tr></tbody>
+</table>
+
+<h2>Hints</h2>
+<ul>
+<li>Start from the classes you already have: <code>Hero</code>, <code>Enemy</code>, <code>Dice</code>, <code>Room</code>, <code>Depth</code>, <code>Inventory</code>, <code>Item</code>, and PA5's save code. Which ones need new responsibilities?</li>
+<li>Use the in-class activity's item and enemy families. Don't redraw them from scratch; refine them.</li>
+<li>Something must own the game loop and the three depths. Name it, and give it at most three responsibilities.</li>
+<li>Say the is-a test out loud for every triangle you draw.</li>
+<li>Your design will change during PA6 and PA7. That's expected: the point is to start coding from a plan, not to predict everything.</li>
+</ul>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Line-by-line walkthroughs on week pages. The code is taken from the notebook cells named here at
+# build time (never typed here); the build fails if a cell changes so that a step points at the wrong line.
+# Step notes follow the notebook's own "Visualizing Java's pass-by-value" table.
+4:
+  title: "pass-by-value"
+  intro: "Why drinkMead can't heal the hero. Step one line at a time and watch the two variables."
+  notebook: "W04 Static Methods/2 Introduction to Methods.ipynb"
+  cells: [25, 26]
+  steps:
+    - {line: 7, expect: "int heroHp = 12;", note: "The caller's variable: heroHp is 12."}
+    - {line: 8, expect: "Healing.drinkMead(heroHp);", note: "The call copies the value. Inside the method, hp is 12."}
+    - {line: 2, expect: "hp = hp + 10;", note: "This changes only the copy: hp is 22. heroHp is still 12."}
+    - {line: 4, expect: "}", note: "The method ends and its copy, hp, is discarded."}
+    - {line: 9, expect: "System.out.println(\"After drinking: \" + heroHp);", note: "heroHp was never changed. The fixes: return the new value, or keep HP inside an object (Week 5)."}

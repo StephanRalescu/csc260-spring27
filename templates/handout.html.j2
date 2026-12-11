@@ -1,0 +1,30 @@
+{% extends "base.html.j2" %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <div class="head-row">
+    <div>
+      <p class="eyebrow">{{ eyebrow }}</p>
+      <h1>{{ title }}</h1>
+    </div>
+    {% if due %}<div class="due-box"><span class="k">Due</span><span class="v">{{ fmt_long(due.date) }}, {{ due.time }}</span>{% if due.no_late %}<span>Not accepted late</span>{% endif %}</div>{% endif %}
+  </div>
+  {% if chips %}<nav aria-label="On this page"><ul class="chips">{% for c in chips %}<li><a href="#{{ c.id }}">{{ c.text }}</a></li>{% endfor %}</ul></nav>{% endif %}
+  {% if downloads %}
+  <section aria-labelledby="dl-h" class="no-print">
+    <h2 id="dl-h" class="sr-only">Files</h2>
+    <p class="btns"><a class="btn primary" href="{{ root }}{{ downloads[0].url }}" download="{{ downloads[0].name }}">{{ downloads[0].label }}</a></p>
+    {% if downloads | length > 1 %}
+    <details class="reveal files"><summary>Files one by one ({{ downloads | length - 1 }})</summary>
+      <ul>{% for f in downloads[1:] %}<li><a href="{{ root }}{{ f.url }}" download="{{ f.name }}">{{ f.label }}</a></li>{% endfor %}</ul>
+    </details>
+    {% endif %}
+  </section>
+  {% endif %}
+</div></div>
+<div class="wrap">
+  <article class="handout">
+  {{ body | safe }}
+  </article>
+  {% if back %}<p class="section"><a href="{{ root }}{{ back.url }}">← {{ back.text }}</a></p>{% endif %}
+</div>
+{% endblock %}

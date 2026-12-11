@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 Week 6 - The Armory</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Week 6 In-Class Assignment</strong>
+  <span>Spring 2027 · Niflheim</span>
+</header>
+<main>
+
+<h1>In-Class Assignment: The Armory</h1>
+<p><strong>Topic:</strong> object identity, reuse, and shared behavior · <strong>Files:</strong> <code>Weapon.java</code>, <code>ArmoryUtils.java</code>, <code>WeaponTester.java</code> · <strong>Goes with:</strong> the lecture notebook <em>Objects Continued (Hero)</em></p>
+
+<div class="scenario">
+<p>Every weapon in Niflheim wears down with use. The dwarf smiths Brokk and Sindri keep an <strong>armory</strong>: each weapon has a name, the smith who forged it, and how worn it is. Fights wear weapons down, the blacksmith repairs them (light wear for free), and a weapon worn past its breaking point is useless.</p>
+</div>
+<p><strong>Instructions:</strong> complete each part right after the matching lecture section. The starter files have the details as TODO comments. Part 4's tester checks everything.</p>
+
+<h2>Part 1 — Object identity and reference semantics</h2>
+<p class="hint">Begin after the lecture section on reference variables, aliasing, object independence, and <code>null</code>.</p>
+<p><strong>File:</strong> <code>Weapon.java</code></p>
+<table>
+<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Access</th></tr></thead>
+<tbody><tr><td><code>name</code></td><td>String</td><td>private</td></tr><tr><td><code>forgedBy</code></td><td>String</td><td>private</td></tr><tr><td><code>wear</code></td><td>int</td><td>private</td></tr></tbody>
+</table>
+<p><strong>Constructor:</strong> <code>Weapon(String name, String forgedBy)</code> sets the name and smith; wear starts at 0.</p>
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Behavior</th></tr></thead>
+<tbody><tr><td><code>String getName()</code></td><td>returns the name</td></tr><tr><td><code>String getForgedBy()</code></td><td>returns the smith</td></tr><tr><td><code>int getWear()</code></td><td>returns the wear</td></tr><tr><td><code>void fight()</code></td><td>a full fight: adds 10 wear</td></tr><tr><td><code>void repair()</code></td><td>the blacksmith restores it: wear back to 0</td></tr><tr><td><code>void strike()</code></td><td>one strike: adds 1 wear</td></tr></tbody>
+</table>
+<p class="hint">This mirrors the lecture's <code>Hero</code>: the same pattern, a different piece of the game.</p>
+
+<h2>Part 2 — Constructor refinement and class-wide state</h2>
+<p class="hint">Begin after the lecture section on <code>this</code>, constructor chaining, and static fields.</p>
+<p><strong>Task A, static counter and ID:</strong> add <code>private static int forgedCount</code> (starts at 0) and <code>private int id</code>. In the <strong>two-argument</strong> constructor, increment <code>forgedCount</code> and set <code>this.id = forgedCount</code>. The other constructors chain to it, so counting happens in one place. Add <code>static int getForgedCount()</code> and <code>int getId()</code>.</p>
+<p><strong>Task B, constructor chaining:</strong> add <code>Weapon(String name)</code>, which chains to the two-argument constructor with the smith <code>"Unknown smith"</code>. Add <code>Weapon()</code>, which chains to the one-argument constructor with the name <code>"Rusty Blade"</code>.</p>
+<p class="hint">Use <code>this(...)</code>, as in the lecture's <code>ChainedHero</code>.</p>
+
+<h2>Part 3 — Static constants, utility methods, and overloading</h2>
+<p class="hint">Begin after the lecture section on static constants, utility methods, and method overloading.</p>
+<p><strong>Task A, overloading (in <code>Weapon.java</code>):</strong> add <code>void fight(int strikes)</code>, which adds exactly that many wear points. Keep the original <code>fight()</code>.</p>
+<p><strong>Task B, utility class (<code>ArmoryUtils.java</code>):</strong></p>
+<table>
+<thead><tr><th scope="col">Member</th><th scope="col">Details</th></tr></thead>
+<tbody><tr><td><code>static final int BREAK_POINT</code></td><td>20: a weapon with <strong>more</strong> wear than this is broken</td></tr><tr><td><code>static final int FREE_REPAIR</code></td><td>10: the blacksmith fixes this much wear for free</td></tr><tr><td><code>static final int GOLD_PER_WEAR</code></td><td>2</td></tr><tr><td><code>static int computeRepairCost(int wear)</code></td><td>0 if <code>wear &lt;= FREE_REPAIR</code>; otherwise <code>(wear − FREE_REPAIR) × GOLD_PER_WEAR</code></td></tr></tbody>
+</table>
+<p><strong>Task C, broken check (in <code>Weapon.java</code>):</strong> add <code>boolean isBroken()</code>, true when wear is more than <code>ArmoryUtils.BREAK_POINT</code>.</p>
+<p><strong>Task D, weapon info (in <code>ArmoryUtils.java</code>):</strong> add <code>static void printWeaponInfo(Weapon weapon)</code>. It prints <code>[id] "name" by forgedBy: X wear (BROKEN)</code> or <code>(OK)</code>. If the weapon is <code>null</code>, it prints <code>Unarmed.</code>.</p>
+<pre aria-label="Example output of printWeaponInfo" tabindex="0">[3] "Rune Sword" by Sindri: 21 wear (BROKEN)
+Unarmed.</pre>
+<p class="hint">Task D also uses the null-check pattern from Part 1.</p>
+
+<h2>Part 4 — Unit testing</h2>
+<p class="hint">Begin after the lecture section on testing classes in isolation.</p>
+<p><strong>File:</strong> <code>WeaponTester.java</code>. For each check, print the actual value, then the expected value on the next line.</p>
+<table>
+<thead><tr><th scope="col">#</th><th scope="col">Action</th><th scope="col">Expected</th></tr></thead>
+<tbody><tr><td>1</td><td>Create <code>Weapon("Iron Axe", "Brokk")</code></td><td>—</td></tr><tr><td>2</td><td><code>fight()</code>, then <code>strike()</code> × 3</td><td>—</td></tr><tr><td>3</td><td>Print <code>getWear()</code></td><td>13</td></tr><tr><td>4</td><td>Print <code>ArmoryUtils.computeRepairCost(...)</code></td><td>6 gold</td></tr><tr><td>5</td><td><code>repair()</code>, print <code>getWear()</code></td><td>0</td></tr><tr><td>6</td><td>Create <code>Weapon()</code>; print the name and smith</td><td>Rusty Blade, Unknown smith</td></tr><tr><td>7</td><td><code>Weapon("Rune Sword", "Sindri")</code>: test <code>isBroken()</code> at 20 wear, then 21</td><td>false, true</td></tr><tr><td>8</td><td><code>printWeaponInfo()</code> with the Rune Sword, then with <code>null</code></td><td>see Task D</td></tr><tr><td>9</td><td>Print <code>Weapon.getForgedCount()</code></td><td>3</td></tr><tr><td>10</td><td>Aliasing: <code>Weapon borrowed = axe; borrowed.strike();</code> Print the axe's wear and <code>borrowed == axe</code></td><td>1, true</td></tr></tbody>
+</table>
+<p><strong>Complete expected output of the tester:</strong></p>
+<pre aria-label="Expected output of WeaponTester" tabindex="0">==== PART 4 Tests ====
+Wear: 13
+Expected: 13
+Repair cost: 6 gold
+Expected: 6 gold
+Wear after repair: 0
+Expected: 0
+Default name: Rusty Blade
+Expected: Rusty Blade
+Default smith: Unknown smith
+Expected: Unknown smith
+Broken at 20 wear: false
+Expected: false
+Broken at 21 wear: true
+Expected: true
+Weapon info: [3] "Rune Sword" by Sindri: 21 wear (BROKEN)
+Expected: [3] "Rune Sword" by Sindri: 21 wear (BROKEN)
+Null info: Unarmed.
+Expected: Unarmed.
+Weapons forged: 3
+Expected: 3
+Axe wear after the borrower's strike: 1
+Expected: 1 (same object)
+Same weapon? true
+Expected: true</pre>
+<p><strong>Discussion:</strong> in check 10, the borrower struck once, so why did the <em>axe</em> wear down? How would you give the borrower their <em>own</em> axe instead?</p>
+
+</main>
+</body>
+</html>

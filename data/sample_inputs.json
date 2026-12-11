@@ -1,0 +1,203 @@
+{
+ "PA1": {
+  "Sample run 1": [
+   "astrid",
+   "birka",
+   "3"
+  ],
+  "Sample run 2": [
+   "BJORN",
+   "uppsala",
+   "0"
+  ],
+  "Sample run 3": [
+   "liv ek",
+   "hedeby",
+   "7"
+  ]
+ },
+ "PA2": {
+  "Sample run 1": [
+   "Astrid",
+   "2",
+   "42",
+   "attack",
+   "dance",
+   "attack",
+   "attack",
+   "attack"
+  ],
+  "Sample run 2": [
+   "Liv",
+   "0",
+   "13",
+   "attack",
+   "DRINK",
+   "attack",
+   "attack"
+  ],
+  "Sample run 3": [
+   "Sigurd",
+   "9",
+   "13",
+   "drink",
+   "drink",
+   "drink",
+   "drink",
+   "drink",
+   "drink"
+  ]
+ },
+ "PA3": {
+  "Sample run 1": [
+   "Astrid",
+   "2",
+   "7",
+   "Troll",
+   "attack",
+   "attack",
+   "drink",
+   "attack",
+   "attack"
+  ],
+  "Sample run 2": [
+   "Sigrun",
+   "1",
+   "3",
+   "dragon",
+   "frost wolf",
+   "attack",
+   "attack"
+  ],
+  "Sample run 3": [
+   "Bjorn",
+   "4",
+   "2",
+   "jotunn",
+   "attack",
+   "attack",
+   "attack",
+   "drink",
+   "attack",
+   "attack"
+  ]
+ },
+ "PA4": {
+  "Sample run 1": [
+   "Astrid",
+   "2",
+   "42",
+   "e",
+   "e",
+   "s",
+   "map",
+   "look",
+   "fly",
+   "n",
+   "n",
+   "e",
+   "e",
+   "s",
+   "s",
+   "s",
+   "s"
+  ],
+  "Sample run 2": [
+   "Bjorn",
+   "3",
+   "4",
+   "e",
+   "e",
+   "s",
+   "w",
+   "s",
+   "e",
+   "s",
+   "e",
+   "e",
+   "s",
+   "quit"
+  ],
+  "Sample run 3": [
+   "Sigrun",
+   "9",
+   "5",
+   "w",
+   "s",
+   "s",
+   "s",
+   "map",
+   "quit"
+  ]
+ },
+ "PA5": {
+  "Sample run 1": [
+   "new",
+   "Astrid",
+   "2",
+   "42",
+   "e",
+   "e",
+   "s",
+   "save",
+   "quit"
+  ],
+  "Sample run 2": [
+   "load",
+   "7",
+   "map",
+   "e",
+   "e",
+   "s",
+   "s",
+   "s"
+  ],
+  "Sample run 3": [
+   "load",
+   "",
+   "2",
+   "Bjorn",
+   "9",
+   "Bjorn",
+   "two",
+   "Bjorn",
+   "1",
+   "5",
+   "quit"
+  ],
+  "Sample run 4": []
+ },
+ "PA6": {
+  "Sample run 1": [
+   "Astrid",
+   "2",
+   "8",
+   "hunt.txt"
+  ],
+  "Sample run 2": [
+   "Sigrun",
+   "3",
+   "1",
+   "troll.txt"
+  ],
+  "Sample run 3": [
+   "Bjorn",
+   "4",
+   "2",
+   "bridge.txt"
+  ],
+  "Sample run 4": [
+   "Liv",
+   "2",
+   "5",
+   "ambush.txt"
+  ],
+  "Sample run 5": [
+   "Ulf",
+   "2",
+   "5",
+   "lair.txt"
+  ]
+ },
+ "PA7": {}
+}

@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 PA7 - The Final Descent</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · PA7</strong>
+  <span>Spring 2027 · Niflheim, part 15</span>
+</header>
+<main>
+
+<h1>PA7: The Final Descent</h1>
+<p><strong>Assigned:</strong> Monday, April 12, 2027 · <strong>Due:</strong> Sunday, April 25, 2027, 11:59 pm (no late submissions) · <strong>Oral review:</strong> 5 minutes, booked by you for shortly after the due date · <strong>Points:</strong> 100 (50 fixed core, graded by a grader; 50 game and demo: 30 checked before your oral review, 20 at it)</p>
+
+<div class="scenario">
+<p>Three depths of ice lie between you and the Jötunn's hall. Since Week 1 you've built Niflheim one piece at a time: the hero, the dice, the fight, the enemies, the depth, the save file, the enemy families. PA7 puts them together into <strong>the game you designed for the Week 10 milestone</strong>: three depths, a hero who levels up, a pack of gear and potions, runes, saving and loading, and the Hall of Heroes. After it's due, your instructor plays it; then, at your 5-minute oral review, you show us your own feature and walk us through your code. Booking it is your job: use <a href="http://bit.ly/3YwI1oD">Book time with Stephan Ralescu</a>, book in advance if you can, and submit early if you can, which makes it easier to get a time.</p>
+</div>
+
+<p><strong>Two halves.</strong> Parts 1–3 are the <strong>fixed core</strong>: classes whose names and method headers are given exactly, so a grader can test them (50 points). Part 4 is <strong>your game</strong>: the game loop, the commands, and your own feature, designed your way from your milestone (50 points: your instructor plays your game before your oral review, then you show your feature and answer two questions). Work in IntelliJ, VS Code, or the terminal.</p>
+
+<h2>The kit</h2>
+<p>Download the PA7 kit. <strong>Given</strong> files are posted checkpoints and lecture code; don't change them. <strong>Starter</strong> files are yours to finish. Everything compiles from the first day: the starter's methods are stubs.</p>
+<table>
+<thead><tr><th scope="col">File</th><th scope="col">Given or yours</th><th scope="col">What it is</th></tr></thead>
+<tbody><tr><td><code>Dice</code>, <code>Character</code></td><td>given</td><td>Week 12 versions; <code>Character</code> adds <code>protected void raiseMaxHp(int amount)</code> for leveling up</td></tr><tr><td><code>Enemy</code>, <code>Draugr</code>, <code>FrostWolf</code>, <code>Troll</code>, <code>Jotunn</code>, <code>EnemyFactory</code></td><td>given</td><td>the abstract <code>Enemy</code> (Week 12), PA6's checkpoint enemies (each now writes its own <code>takeTurn</code>), the lecture's Jötunn, and PA6's factory, which now knows <code>"Jotunn"</code></td></tr><tr><td><code>Item</code>, <code>Weapon</code>, <code>Armor</code></td><td>given</td><td>the Week 11 Item Family key</td></tr><tr><td><code>Usable</code>, <code>Shrine</code></td><td>given</td><td>the Week 13 lecture's interface and shrine</td></tr><tr><td><code>Items</code></td><td>given</td><td>makes any of the 8 items from its name (<code>Items.create("Rune of Fire")</code>), and says what each chest holds</td></tr><tr><td><code>Room</code>, <code>Depth</code>, <code>DepthFiles</code></td><td>given</td><td>PA5's versions plus the Jötunn (<code>J</code>), a <code>Shrine</code> object per shrine room, chest loot (<code>peekItem</code>, <code>takeItem</code>), and <code>new Depth(layout, number)</code></td></tr><tr><td><code>GameFiles</code></td><td>given</td><td>saves and loads the whole game (see <em>Saving: given</em> below). It uses your <code>Hero</code>'s save lines and your <code>Pack</code>.</td></tr><tr><td><code>SavedGame</code>, <code>Combat</code>, <code>Command</code></td><td>given</td><td>a whole game in progress (with turns); the hero's blow; the Week 10 <code>Command</code> class</td></tr><tr><td><code>depth1.txt</code>, <code>depth2.txt</code>, <code>depth3.txt</code></td><td>given</td><td>the three depths. Depth 1 is PA5's; depth 3 holds the Jötunn's hall.</td></tr><tr><td><code>CoreTester</code></td><td>given</td><td>checks some of Parts 1–3. The grader checks more.</td></tr><tr><td><code>Pack</code>, <code>Hero</code>, <code>Potion</code>, <code>Rune</code>, <code>FireRune</code>, <code>WardingRune</code></td><td><strong>starter: yours</strong></td><td>Parts 1–3</td></tr><tr><td><code>Score</code>, <code>Leaderboard</code></td><td><strong>yours</strong></td><td>your Week 13 in-class Hall of Heroes, or the key posted after class on Thursday, April 15</td></tr><tr><td>your game's classes, and <code>Niflheim</code></td><td><strong>yours</strong></td><td>Part 4. The game must start with <code>java Niflheim</code>.</td></tr></tbody>
+</table>
+
+<h2>Part 1 — The Pack</h2>
+<p class="hint">You can start this on April 12: it's an <code>ArrayList</code> with rules.</p>
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Returns or does</th></tr></thead>
+<tbody><tr><td><code>public static final int CAPACITY = 8</code></td><td>given</td></tr><tr><td><code>int size()</code>, <code>boolean isEmpty()</code>, <code>boolean isFull()</code></td><td>as the names say</td></tr><tr><td><code>boolean add(Item item)</code></td><td>adds it and returns <code>true</code>; returns <code>false</code> and changes nothing if the pack is full or <code>item</code> is <code>null</code></td></tr><tr><td><code>Item find(String name)</code></td><td>the first item with that name, ignoring capitals and spaces around it; <code>null</code> if none</td></tr><tr><td><code>boolean remove(Item item)</code></td><td>removes <strong>that very object</strong> (compare with <code>==</code>) and returns <code>true</code>; <code>false</code> if it isn't there</td></tr><tr><td><code>ArrayList&lt;Item&gt; getItems()</code></td><td>the items in the order they were added, in a <strong>new</strong> list</td></tr><tr><td><code>int totalValue()</code></td><td>the total value in gold</td></tr><tr><td><code>String describe()</code></td><td>one line per item, numbered from 1: <code>1. [Weapon] Iron Axe (12 gold), +2 attack</code>; <code>(empty)</code> for an empty pack; no newline after the last line</td></tr></tbody>
+</table>
+
+<h2>Part 2 — The Hero</h2>
+<p>The starter's <code>Hero</code> is Week 11's, with the mead counter gone (a Healing Mead is an item now) and a stub for every new method. A new hero has level 1, no XP, 10 gold, a pack holding one Healing Mead, and nothing equipped: the constructor already does that.</p>
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Returns or does</th></tr></thead>
+<tbody><tr><td><code>int gainXp(int amount)</code></td><td>ignores amounts below 1. Adds the XP, then levels up while the level is below <code>MAX_LEVEL</code> (5) and the XP reaches <code>XP_TABLE[level]</code> (<code>{0, 100, 250, 450, 700}</code>). Each level: <code>raiseMaxHp(LEVEL_HP)</code> (+5 max HP and HP). Returns the number of levels gained.</td></tr><tr><td><code>int getLevel()</code>, <code>int getXp()</code></td><td>as the names say</td></tr><tr><td><code>Weapon equip(Weapon w)</code><br><code>Armor equip(Armor a)</code></td><td>equips it and returns what it replaces (or <code>null</code>). Throws <code>IllegalArgumentException</code> for <code>null</code>. The pack is the game's business, not the hero's.</td></tr><tr><td><code>Weapon getWeapon()</code>, <code>Armor getArmor()</code></td><td>what's equipped, or <code>null</code></td></tr><tr><td><code>int getAttack()</code> <em>(override)</em></td><td>the base attack, <strong>+1 for each level above 1</strong>, + the weapon's bonus</td></tr><tr><td><code>int getDefense()</code> <em>(override)</em></td><td>the base defense + the armor's bonus + the ward</td></tr><tr><td><code>void ward(int amount)</code>, <code>int getWard()</code>, <code>void endFight()</code></td><td>a ward adds to defense (positive amounts only) until <code>endFight</code> sets it back to 0</td></tr><tr><td><code>boolean spendGold(int amount)</code></td><td>pays and returns <code>true</code>; returns <code>false</code> and pays nothing if the hero is short or the amount is negative (for merchants and other features)</td></tr><tr><td><code>Pack getPack()</code></td><td>given</td></tr><tr><td><code>String toSaveLine()</code></td><td><code>HERO,name,hp,maxHp,attack,defense,gold,level,xp</code> with the <strong>base</strong> attack and defense: <code>super.getAttack()</code>, not your override</td></tr><tr><td><code>static Hero fromSaveLine(String line)</code></td><td>the reverse, through the private constructor. Throws <code>IllegalArgumentException</code> for a damaged line, and (in the constructor) for a level outside 1–5 or one that doesn't match the XP</td></tr></tbody>
+</table>
+<p class="hint">Why must <code>toSaveLine</code> save <code>super.getAttack()</code>? Load a level-3 hero with an axe whose save line held <code>getAttack()</code>, then call <code>getAttack()</code> on the loaded hero, and count the bonuses.</p>
+
+<h2>Part 3 — Things you can use</h2>
+<p class="hint">Begin after Tuesday's lecture, <em>Interfaces: Things You Can Use</em>.</p>
+<p>Every potion and rune implements the given <code>Usable</code>: <code>boolean use(Hero hero, Enemy foe)</code>, where <code>foe</code> is the enemy being fought or <code>null</code>, and the result says whether the item was used up. Print what happens.</p>
+<table>
+<thead><tr><th scope="col">Class</th><th scope="col">What to do</th></tr></thead>
+<tbody><tr><td><code>Potion</code></td><td>add <code>implements Usable</code>. At full health nothing happens and the potion is kept (<code>false</code>). Otherwise heal the hero by the potion's amount, print <code>You drink the Healing Mead and recover N HP.</code> (N is what <code>heal</code> returns), and return <code>true</code>. Works in a fight or not.</td></tr><tr><td><code>Rune</code></td><td>make it <code>abstract</code> and have it <code>implements Usable</code>, <strong>without</strong> writing <code>use</code>: each kind of rune writes its own</td></tr><tr><td><code>FireRune</code></td><td>with no foe or a defeated one, nothing happens (<code>false</code>). Otherwise the foe takes <code>DAMAGE</code> (8) and the rune is used up.</td></tr><tr><td><code>WardingRune</code></td><td>outside a fight (no foe, or a defeated one), nothing happens. Otherwise <code>hero.ward(WARD)</code> (+2) and the rune is used up.</td></tr></tbody>
+</table>
+<p>In your game, <code>use &lt;item&gt;</code> finds the item in the pack, asks <code>if (item instanceof Usable u)</code>, calls <code>u.use(hero, foe)</code>, and removes the item when it returns <code>true</code>. That's the one <code>instanceof</code> you need: it asks what an item <em>can do</em>, not what it <em>is</em>.</p>
+
+<h2>Saving: given</h2>
+<p><code>GameFiles</code> is in the kit: it's PA5's save code with more kinds of lines. You don't write it, but your game calls it, and it only works once your <code>Hero</code>'s <code>toSaveLine</code>, <code>fromSaveLine</code>, and <code>equip</code>, and your <code>Pack</code>, are right.</p>
+<pre aria-label="Example save file, version 2" tabindex="0">NIFLHEIM-SAVE v2
+HERO,Astrid,25,35,7,4,58,2,120
+WEAPON,Iron Axe
+ITEM,Healing Mead
+ITEM,Rune of Fire
+DEPTH,1,0,2,2
+TURNS,7
+VISITED,vvv??
+VISITED,?????
+VISITED,?????
+VISITED,?????
+VISITED,?????</pre>
+<table>
+<thead><tr><th scope="col">Line</th><th scope="col">Means</th></tr></thead>
+<tbody><tr><td><code>HERO,...</code></td><td>your <code>Hero.toSaveLine</code>; loading calls your <code>Hero.fromSaveLine</code></td></tr><tr><td><code>WEAPON,name</code>, <code>ARMOR,name</code></td><td>only if something is equipped; loading calls your <code>equip</code></td></tr><tr><td><code>ITEM,name</code></td><td>one per pack item, in pack order; loading adds each to your <code>Pack</code></td></tr><tr><td><code>DEPTH,number,row,col,moves</code>, <code>TURNS,turns</code></td><td>where the hero is, and the turns taken in the whole game</td></tr><tr><td><code>VISITED,v????</code> ×5</td><td>as in PA5</td></tr></tbody>
+</table>
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Does</th></tr></thead>
+<tbody><tr><td><code>static void save(String filename, SavedGame game)</code></td><td>writes the file; throws <code>FileNotFoundException</code> if it can't</td></tr><tr><td><code>static SavedGame load(String filename)</code></td><td>reads it back and rebuilds the depth from <code>layoutFile(number)</code>. Throws <code>FileNotFoundException</code> if there's no save and <code>IllegalArgumentException</code> (with a message for the player) if the save is damaged. Your game catches both.</td></tr><tr><td><code>static String layoutFile(int depthNumber)</code></td><td><code>depth2.txt</code> for 2: use it for the stairs too</td></tr></tbody>
+</table>
+<p class="hint">Loading clears every visited room, as in PA5: enemies stay dead, chests stay empty, and shrines go dark, <em>even a shrine you walked past unhurt</em>. Pray before you save. (Remembering shrines in the save file would make a fine own feature.)</p>
+
+<h2>Check the core</h2>
+<p>Run <code>CoreTester</code> after each part. With Parts 1–3 done, it prints:</p>
+<pre aria-label="Expected output of CoreTester" tabindex="0">==== Pack ====
+  ok    add, find, size
+  ok    a full pack
+  ok    describe
+==== Hero ====
+  ok    100 XP: level 2
+  ok    equip an axe, then a sword
+  ok    a ward lasts until the fight ends
+  ok    toSaveLine
+==== Usable items ====
+  ok    a Healing Mead heals 10
+  ok    Rune of Fire burns a Troll
+  ok    Rune of Warding needs a fight
+==== The given GameFiles, with your Hero and Pack ====
+  ok    save, then load
+Every check matches. (The grader runs more.)</pre>
+
+<h2>Part 4 — Your game</h2>
+<p>Write the game you designed for the milestone: your classes, your names, your structure. Change your design where you need to; at the demo, tell us what changed and why. The game must:</p>
+<table>
+<thead><tr><th scope="col">Area</th><th scope="col">Required</th></tr></thead>
+<tbody><tr><td>Start</td><td><code>java Niflheim</code> asks for a new game or a load, then a name and training points (0–4) for a new hero. Bad input never crashes it.</td></tr><tr><td>Depths</td><td>start on depth 1; entering the stairs (<code>&gt;</code>) opens the next depth from <code>GameFiles.layoutFile</code>; the Jötunn waits in depth 3's <code>J</code> room. A missing or damaged layout file gives a message, not a crash.</td></tr><tr><td>Commands</td><td><code>n s e w look map attack use &lt;item&gt; equip &lt;item&gt; inv stats save load help quit</code>, through the given <code>Command</code> class; an invalid command costs no turn and says what's wrong; every valid one counts as a turn</td></tr><tr><td>Rooms</td><td>chests give their gold and their item (if the pack has room); a lit shrine heals a hurt hero; an enemy blocks the room</td></tr><tr><td>Fights</td><td>while an enemy stands, the hero can't leave. <code>attack</code> uses <code>Combat.heroAttacks</code>; <code>use</code> works on potions and runes; after either, a living enemy takes its turn (<code>takeTurn</code>). A defeated enemy gives its gold and XP, announces any level-up, and ends the fight (<code>endFight</code>).</td></tr><tr><td>Gear</td><td><code>equip</code> moves a weapon or armor from the pack to the hero and puts what it replaces back in the pack; <code>inv</code> and <code>stats</code> show it all</td></tr><tr><td>Files</td><td><code>save</code> and <code>load</code> through the given <code>GameFiles</code>, any time outside a fight; a missing or damaged save gives a message, never a crash</td></tr><tr><td>The end</td><td>defeating the Jötunn wins; HP 0 loses. Either way the game is recorded in the Hall of Heroes (<code>scores.csv</code>; a victory has depth <code>Score.VICTORY</code>) and the top 5 are shown. Quitting records nothing.</td></tr><tr><td>Your feature</td><td>the one from your milestone, small enough to finish, and visible in a demo: a merchant (<code>spendGold</code>), a new enemy or item, traps, a difficulty setting, shrines in the save file, ...</td></tr></tbody>
+</table>
+<p class="hint">Build order: a loop that only moves (PA5's <code>Niflheim</code> is a good model), then rooms, then fights, then items, then the stairs, then saving, then the end, then your feature. Keep a version that runs at every step.</p>
+<p class="hint">Rushing for the stairs is a bad idea: the reference bot that runs straight for them wins about 2 games in 100. A hero who clears each depth, takes the gear, and saves the potions for the Jötunn wins about 3 in 4.</p>
+
+<h2>Sample runs (from one reference game)</h2>
+<p>Your game's words may differ; what must match is what happens. Each run sets a dice seed, so the reference game prints exactly this.</p>
+<h3>Sample 1: the first steps on depth 1</h3>
+<pre aria-label="Sample 1" tabindex="0">=== NIFLHEIM ===
+New game or load? (new/load): new
+Your hero's name: Astrid
+Training points for ATTACK (0-4): 2
+Dice seed (Enter for a random game): 260
+
+Depth 1. Ice and silence.
+
+Astrid     [##########] 30/30  Gold 10  &gt; help
+Move: n s e w   Look around: look, map   Fight: attack, use &lt;item&gt;
+Gear: equip &lt;item&gt;, inv, stats   Game: save, load, help, quit
+
+Astrid     [##########] 30/30  Gold 10  &gt; e
+Ice and silence.
+
+Astrid     [##########] 30/30  Gold 10  &gt; e
+A Draugr blocks your path!
+
+Astrid     [##########] 30/30  Gold 10  vs Draugr     [##########] 18/18  &gt; w
+The Draugr won't let you pass.
+
+Astrid     [##########] 30/30  Gold 10  vs Draugr     [##########] 18/18  &gt; attack
+You roll 6: CRITICAL! You hit the Draugr for 20.
+The Draugr falls. You take 8 gold and 30 XP.
+
+Astrid     [##########] 30/30  Gold 18  &gt; attack
+There's nothing here to fight.
+
+Astrid     [##########] 30/30  Gold 18  &gt; e
+Ice and silence.
+
+Astrid     [##########] 30/30  Gold 18  &gt; e
+A chest glints in the ice.
+You take 12 gold.
+You find: Iron Axe (12 gold), +2 attack.
+
+Astrid     [##########] 30/30  Gold 30  &gt; equip iron axe
+You wield the Iron Axe. (attack 9)
+
+Astrid     [##########] 30/30  Gold 30  &gt; inv
+Weapon: Iron Axe (12 gold), +2 attack
+Armor:  none
+Pack (1/8):
+1. [Potion] Healing Mead (5 gold), heals 10 HP
+
+Astrid     [##########] 30/30  Gold 30  &gt; s
+A shrine to Eir glows softly.
+You're unhurt. The shrine will wait for you.
+
+Astrid     [##########] 30/30  Gold 30  &gt; stats
+Astrid, level 1 (30 XP, next level at 100)
+HP 30/30, attack 9, defense 4, gold 30
+Depth 1, 12 turns so far.
+
+Astrid     [##########] 30/30  Gold 30  &gt; dance
+I don't know how to "dance". (help lists the commands.)
+
+Astrid     [##########] 30/30  Gold 30  &gt; save
+Game saved.
+
+Astrid     [##########] 30/30  Gold 30  &gt; quit
+You leave Niflheim for now.</pre>
+<h3>Sample 2: loading that save and meeting the Troll</h3>
+<pre aria-label="Sample 2" tabindex="0">=== NIFLHEIM ===
+New game or load? (new/load): load
+Welcome back, Astrid. Depth 1, 13 turns.
+. . . . $
+? ? ? ? @
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+Dice seed (Enter for a random game): 261
+
+Depth 1. The shrine is dark.
+
+Astrid     [##########] 30/30  Gold 30  &gt; look
+The shrine is dark.
+Depth 1. Enemies left here: 4.
+
+Astrid     [##########] 30/30  Gold 30  &gt; w
+Ice and silence.
+
+Astrid     [##########] 30/30  Gold 30  &gt; w
+Ice and silence.
+
+Astrid     [##########] 30/30  Gold 30  &gt; s
+A Troll blocks your path!
+
+Astrid     [##########] 30/30  Gold 30  vs Troll      [##########] 30/30  &gt; s
+The Troll won't let you pass.
+
+Astrid     [##########] 30/30  Gold 30  vs Troll      [##########] 30/30  &gt; attack
+You roll 3 and hit the Troll for 10.
+The Troll regenerates 2 HP.
+The Troll rolls 2 and hits you for 4.
+
+Astrid     [########--] 26/30  Gold 30  vs Troll      [#######---] 22/30  &gt; n
+The Troll won't let you pass.
+
+Astrid     [########--] 26/30  Gold 30  vs Troll      [#######---] 22/30  &gt; attack
+You roll 5 and hit the Troll for 12.
+The Troll regenerates 2 HP.
+The Troll rolls 4 and hits you for 6.
+
+Astrid     [######----] 20/30  Gold 30  vs Troll      [####------] 12/30  &gt; attack
+You roll 2 and hit the Troll for 9.
+The Troll regenerates 2 HP.
+The Troll rolls 6: CRITICAL! It hits you for 16.
+
+Astrid     [#---------] 4/30  Gold 30  vs Troll      [#---------] 5/30  &gt; attack
+You roll 6: CRITICAL! You hit the Troll for 26.
+The Troll falls. You take 15 gold and 60 XP.
+
+Astrid     [#---------] 4/30  Gold 45  &gt; quit
+You leave Niflheim for now.</pre>
+<h3>Sample 3: a damaged save</h3>
+<pre aria-label="Sample 3" tabindex="0">=== NIFLHEIM ===
+New game or load? (new/load): load
+Your save is damaged: Damaged HERO line: HERO,Astrid,x30,30,7,4,30,1,30
+Your hero's name: Bjorn
+Training points for ATTACK (0-4): 1
+Dice seed (Enter for a random game): 5
+
+Depth 1. Ice and silence.
+
+Bjorn      [##########] 30/30  Gold 10  &gt; quit
+You leave Niflheim for now.</pre>
+<h3>Sample 4: at the Jötunn's door, 179 turns in</h3>
+<pre aria-label="Sample 4" tabindex="0">=== NIFLHEIM ===
+New game or load? (new/load): load
+Welcome back, Astrid. Depth 3, 179 turns.
+. . . . $
+. . . . .
++ . . . .
+$ . . . .
+. . . @ ?
+Dice seed (Enter for a random game): 2
+
+Depth 3. Ice and silence.
+
+Astrid     [#####-----] 24/45  Gold 245  &gt; stats
+Astrid, level 4 (655 XP, next level at 700)
+HP 24/45, attack 14, defense 7, gold 245
+Depth 3, 180 turns so far.
+
+Astrid     [#####-----] 24/45  Gold 245  &gt; inv
+Weapon: Rune Sword (40 gold), +4 attack
+Armor:  Chainmail (35 gold), +3 defense
+Pack (5/8):
+1. [Potion] Healing Mead (5 gold), heals 10 HP
+2. [Potion] Troll Blood (15 gold), heals 20 HP
+3. [Armor] Leather Jerkin (10 gold), +1 defense
+4. [Rune] Rune of Warding (20 gold), +2 defense for the rest of the fight
+5. [Weapon] Iron Axe (12 gold), +2 attack
+
+Astrid     [#####-----] 24/45  Gold 245  &gt; e
+The Jotunn rises from its throne of ice. The floor shakes.
+
+Astrid     [#####-----] 24/45  Gold 245  vs Jotunn     [##########] 60/60  &gt; use rune of warding
+Runes of warding circle you: +2 defense for this fight.
+The Jotunn rolls 5 and hits you for 4.
+
+Astrid     [####------] 20/45  Gold 245  vs Jotunn     [##########] 60/60  &gt; attack
+You roll 1 and hit the Jotunn for 11.
+The Jotunn rolls 3 and hits you for 2.
+
+Astrid     [####------] 18/45  Gold 245  vs Jotunn     [########--] 49/60  &gt; attack
+You roll 2 and hit the Jotunn for 12.
+The Jotunn draws a freezing breath...
+The Jotunn rolls 4 and hits you for 12, through your armor.
+
+Astrid     [#---------] 6/45  Gold 245  vs Jotunn     [######----] 37/60  &gt; attack
+You roll 1 and hit the Jotunn for 11.
+The Jotunn rolls 1 and hits you for 1.
+
+Astrid     [#---------] 5/45  Gold 245  vs Jotunn     [####------] 26/60  &gt; use troll blood
+You drink the Troll Blood and recover 20 HP.
+The Jotunn rolls 4 and hits you for 3.
+
+Astrid     [####------] 22/45  Gold 245  vs Jotunn     [####------] 26/60  &gt; attack
+You roll 2 and hit the Jotunn for 12.
+The Jotunn draws a freezing breath...
+The Jotunn rolls 1 and hits you for 9, through your armor.
+
+Astrid     [##--------] 13/45  Gold 245  vs Jotunn     [##--------] 14/60  &gt; attack
+You roll 3 and hit the Jotunn for 13.
+The Jotunn rolls 3 and hits you for 2.
+
+Astrid     [##--------] 11/45  Gold 245  vs Jotunn     [----------] 1/60  &gt; attack
+You roll 5 and hit the Jotunn for 15.
+The Jotunn falls. You take 100 gold and 300 XP.
+*** You reach level 5! (16/50 HP, attack 15) ***
+
+*** The Jotunn falls. Astrid walks out of Niflheim! ***
+Your saga ranks #1 in the Hall of Heroes:
+ 1. Astrid       VICTORY     345 gold  190 turns
+ 2. Sigrun       VICTORY     180 gold  230 turns
+ 3. Ulf          depth 3     130 gold  150 turns
+ 4. Halla        depth 3      95 gold  120 turns
+ 5. Bjorn        depth 2      40 gold   61 turns</pre>
+
+<h2>Grading</h2>
+<h3>Fixed core: 50 points (the grader)</h3>
+<table>
+<thead><tr><th scope="col">Part</th><th scope="col">Points</th><th scope="col">The grader checks</th></tr></thead>
+<tbody><tr><td>1 Pack</td><td>15</td><td>every method, the capacity, removing the right object, the copy, <code>describe</code></td></tr><tr><td>2 Hero</td><td>20</td><td>levels and XP, equipment, wards, <code>spendGold</code>, save lines (and damaged ones), and the given <code>GameFiles</code> saving and loading your hero and pack</td></tr><tr><td>3 Usable items</td><td>15</td><td>every potion and rune, in and out of fights</td></tr></tbody>
+</table>
+<h3>Game and demo: 50 points</h3>
+<p>The first four rows are checked <strong>before your oral review</strong>: your instructor runs your game with a new hero and with the playtest kit's saves (<code>depth2_start.sav</code>, <code>jotunn_door.sav</code>, damaged saves). The last two are your <strong>5-minute oral review</strong>, which you book for shortly after the due date.</p>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Points</th><th scope="col">Full credit when...</th></tr></thead>
+<tbody><tr><td>Plays through (before)</td><td>10</td><td>a new game starts and plays without crashing, and a game loaded from <code>jotunn_door.sav</code> runs to a victory or a death</td></tr><tr><td>Fights and gear (before)</td><td>10</td><td>every command in the table works as described; levels, potions, both runes, and equipping all show up in play</td></tr><tr><td>Files (before)</td><td>6</td><td>save, quit, load, and continue; a damaged save and a missing one each give a message</td></tr><tr><td>Hall of Heroes (before)</td><td>4</td><td>a finished game is recorded and the top 5 shown, best first</td></tr><tr><td>Your feature (live)</td><td>8</td><td>you show it running in the first minute; it works, it's finished, and you can say where it lives in your code</td></tr><tr><td>Walkthrough (live)</td><td>12</td><td>two questions, 6 points each: one about a concept in your code (for example, where a fight's polymorphism happens, why <code>Rune</code> is abstract, or how <code>use</code> decides what to do), and one about a method of yours we pick when we read your code. You find the code and explain what it does and why.</td></tr></tbody>
+</table>
+<p><strong>Submit</strong> one zip of all your <code>.java</code> files and the three layout files, plus <code>README.txt</code>: how to run it, your feature, what you changed from your milestone design, and any known bugs. Code that doesn't compile can't be graded by the grader; before your oral review, we play what runs.</p>
+<p class="hint">There's no checkpoint after PA7: it's the last one. Your game is your own work; the kit is the course's.</p>
+
+</main>
+</body>
+</html>

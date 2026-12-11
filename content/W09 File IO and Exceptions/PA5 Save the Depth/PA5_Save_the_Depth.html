@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 PA5 - Save the Depth</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Programming Assignment 5</strong>
+  <span>Spring 2027 · Niflheim, part 5</span>
+</header>
+<main>
+
+<h1>PA5 — Save the Depth</h1>
+<div class="student-info">
+  <div><label>Name:</label><span class="line">&nbsp;</span></div>
+  <div><label>Section:</label><span class="line">&nbsp;</span></div>
+</div>
+
+<h2>Scenario</h2>
+<div class="scenario">
+<p>In PA4 the hero could walk the first depth from the start to the stairs, but every game began from nothing. Two things change in PA5:</p>
+<ul>
+<li>the depth's layout moves out of the code into a file, <code>depth1.txt</code>, so new depths can be drawn without recompiling;</li>
+<li>the player can type <code>save</code>, quit, and come back later with <code>load</code>.</li>
+</ul>
+<p>Files go wrong: they go missing, get edited by hand, get cut short. The game must never crash on a bad file. It says exactly what's wrong and carries on.</p>
+</div>
+
+<div class="objectives">
+<strong>You will practice (Week 9):</strong>
+<ul>
+<li>reading a file line by line with <code>Scanner</code>, and writing one with <code>PrintWriter</code></li>
+<li>parsing comma-separated lines with a second <code>Scanner</code></li>
+<li>detecting bad data and <code>throw</code>ing <code>IllegalArgumentException</code> with a precise message</li>
+<li>declaring a checked exception (<code>throws FileNotFoundException</code>) and translating low-level exceptions into meaningful ones</li>
+<li>try-with-resources for every file you open</li>
+</ul>
+</div>
+
+<div class="warning"><strong>Due:</strong> Sunday, March 28, 2027, 11:59 pm ET. Submit <code>DepthFiles.java</code> on Canvas. Keep every header and constant exactly as in the starter, and every exception message exactly as below: <code>Niflheim</code> prints them, and the grader checks them. Work in IntelliJ, VS Code, or the terminal; run the programs from the folder that holds <code>depth1.txt</code>.</div>
+
+<h2>Files</h2>
+<table>
+<thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+<tbody><tr><td><code>Dice.java</code>, <code>Enemy.java</code></td><td><strong>Given.</strong> As in PA4.</td></tr><tr><td><code>Hero.java</code></td><td><strong>Given:</strong> the Week 9 lecture hero, with validation, <code>toSaveLine()</code>, and <code>static Hero fromSaveLine(String line)</code>, which throws <code>IllegalArgumentException</code> for a damaged line.</td></tr><tr><td><code>Room.java</code>, <code>Depth.java</code></td><td><strong>Given:</strong> the PA4 checkpoint plus <code>Room.clear()</code> and <code>Depth.restore(row, col, moves, visited)</code>, which loading needs. Read <code>restore</code>: it throws for an impossible position.</td></tr><tr><td><code>SavedGame.java</code></td><td><strong>Given.</strong> Holds what <code>loadGame</code> returns: a hero, a depth, and the depth's number.</td></tr><tr><td><code>Niflheim.java</code></td><td><strong>Given. Don't change it.</strong> The game, now with <code>new</code>/<code>load</code> at the start and a <code>save</code> command. Read its <code>try</code>/<code>catch</code> blocks: they decide what each of your exceptions means to the player.</td></tr><tr><td><code>depth1.txt</code></td><td><strong>Given.</strong> The first depth's layout.</td></tr><tr><td><code>DepthFilesTester.java</code></td><td><strong>Given.</strong> Writes good and damaged test files and checks your methods against them.</td></tr><tr><td><code>DepthFiles.java</code></td><td>Yours. The starter has the three headers and the constants.</td></tr></tbody>
+</table>
+
+<h2>Part A — <code>readLayout</code> <span class="concept-tag">READ + VALIDATE</span></h2>
+<p><code>public static String[] readLayout(String filename) throws FileNotFoundException</code> reads a layout file: exactly <code>Depth.SIZE</code> (5) lines, each exactly 5 characters from <code>SYMBOLS</code>, with exactly one <code>@</code>. It returns the 5 lines as a <code>String[]</code>.</p>
+<p>A missing file throws <code>FileNotFoundException</code> (let <code>Scanner</code> throw it). For anything else wrong, throw <code>IllegalArgumentException</code> with the <strong>first</strong> problem found, reading top to bottom. Line numbers start at 1:</p>
+<table>
+<thead><tr><th scope="col">Problem</th><th scope="col">Message</th></tr></thead>
+<tbody><tr><td>a line isn't 5 characters</td><td><code>depth1.txt line 3: expected 5 symbols, found 4</code></td></tr><tr><td>a character isn't in <code>SYMBOLS</code></td><td><code>depth1.txt line 2: unknown symbol 'X'</code></td></tr><tr><td>a 6th line</td><td><code>depth1.txt: more than 5 rows</code></td></tr><tr><td>fewer than 5 lines</td><td><code>depth1.txt: expected 5 rows, found 4</code></td></tr><tr><td>not exactly one <code>@</code></td><td><code>depth1.txt: expected exactly one start '@', found 2</code></td></tr></tbody>
+</table>
+<p class="hint">Check each line's length before looking at its characters. The row and start counts can only be checked after the loop.</p>
+
+<h2>Part B — <code>saveGame</code> <span class="concept-tag">WRITE</span></h2>
+<p><code>public static void saveGame(String filename, Hero hero, Depth depth, int depthNumber) throws FileNotFoundException</code> writes, with a <code>PrintWriter</code> in try-with-resources:</p>
+<pre aria-label="A save file after sample run 1" tabindex="0">NIFLHEIM-SAVE v1
+HERO,Astrid,21,30,7,4,18,1
+DEPTH,1,1,2,3
+VISITED,vvv??
+VISITED,??v??
+VISITED,?????
+VISITED,?????
+VISITED,?????</pre>
+<table>
+<thead><tr><th scope="col">Line</th><th scope="col">Contents</th></tr></thead>
+<tbody><tr><td>1</td><td><code>HEADER</code></td></tr><tr><td>2</td><td><code>hero.toSaveLine()</code></td></tr><tr><td>3</td><td><code>DEPTH,</code> depth number, the hero's row, column, and the number of moves, separated by commas</td></tr><tr><td>4–8</td><td>one per row: <code>VISITED,</code> then 5 characters, <code>v</code> for a visited room and <code>?</code> for one never visited</td></tr></tbody>
+</table>
+<p class="hint">Why save only <em>visited</em>? A visited room is always cleared: its enemy was defeated (you can't save after losing), its gold taken, its shrine used. <code>Depth.restore</code> uses that.</p>
+
+<h2>Part C — <code>loadGame</code> <span class="concept-tag">PARSE + TRANSLATE</span></h2>
+<p><code>public static SavedGame loadGame(String filename, String[] layout) throws FileNotFoundException</code> reads a save written by <code>saveGame</code>, builds <code>new Depth(layout)</code>, calls <code>depth.restore(row, col, moves, visited)</code>, and returns <code>new SavedGame(hero, depth, depthNumber)</code>.</p>
+<p>A missing file throws <code>FileNotFoundException</code>. Everything else throws <code>IllegalArgumentException</code>:</p>
+<table>
+<thead><tr><th scope="col">Problem</th><th scope="col">Message</th></tr></thead>
+<tbody><tr><td>the file is empty, or line 1 isn't <code>HEADER</code></td><td><code>not a Niflheim save file</code></td></tr><tr><td>no line 2</td><td><code>the HERO line is missing</code></td></tr><tr><td>a damaged or impossible HERO line</td><td>whatever <code>Hero.fromSaveLine</code> throws: don't catch it</td></tr><tr><td>no line 3</td><td><code>the DEPTH line is missing</code></td></tr><tr><td>line 3 doesn't start with the word <code>DEPTH</code></td><td><code>expected a DEPTH line, found: </code> + the line</td></tr><tr><td>line 3 has missing or non-number fields</td><td><code>damaged DEPTH line: </code> + the line</td></tr><tr><td>fewer than 5 VISITED lines</td><td><code>expected 5 VISITED lines, found 4</code></td></tr><tr><td>a VISITED line doesn't start with <code>VISITED,</code>, isn't followed by exactly 5 marks, or has a mark other than <code>v</code> or <code>?</code></td><td><code>damaged VISITED line: </code> + the line</td></tr><tr><td>an impossible position</td><td>whatever <code>Depth.restore</code> throws: don't catch it</td></tr></tbody>
+</table>
+<p class="hint">For the DEPTH line, read the fields with a <code>Scanner</code> and <code>useDelimiter(",")</code>, as <code>Hero.fromSaveLine</code> does. A missing field throws <code>NoSuchElementException</code>, a non-number <code>InputMismatchException</code> (its child). Catch <code>NoSuchElementException</code> and throw the <code>damaged DEPTH line</code> exception instead.</p>
+
+<h2>Expected output of DepthFilesTester</h2>
+<pre aria-label="Expected output of DepthFilesTester" tabindex="0">==== readLayout ====
+[@.D.$, .W..+, ..T.., $...D, +.W.&gt;]
+Expected: [@.D.$, .W..+, ..T.., $...D, +.W.&gt;]
+bad_short.txt line 3: expected 5 symbols, found 4   Expected: bad_short.txt line 3: expected 5 symbols, found 4
+bad_symbol.txt line 2: unknown symbol 'X'   Expected: bad_symbol.txt line 2: unknown symbol 'X'
+bad_rows.txt: expected 5 rows, found 4   Expected: bad_rows.txt: expected 5 rows, found 4
+bad_extra.txt: more than 5 rows   Expected: bad_extra.txt: more than 5 rows
+bad_starts.txt: expected exactly one start '@', found 2   Expected: bad_starts.txt: expected exactly one start '@', found 2
+no_such_layout.txt: FileNotFoundException   Expected: FileNotFoundException
+==== saveGame ====
+NIFLHEIM-SAVE v1
+HERO,Astrid,26,30,8,3,10,1
+DEPTH,1,3,0,3
+VISITED,v????
+VISITED,v????
+VISITED,v????
+VISITED,v????
+VISITED,?????
+Expected:
+NIFLHEIM-SAVE v1
+HERO,Astrid,26,30,8,3,10,1
+DEPTH,1,3,0,3
+VISITED,v????
+VISITED,v????
+VISITED,v????
+VISITED,v????
+VISITED,?????
+==== loadGame ====
+HERO,Astrid,26,30,8,3,10,1   Expected: HERO,Astrid,26,30,8,3,10,1
+Position 3,0, moves 3, depth 1   Expected: Position 3,0, moves 3, depth 1
+Treasure at (3,0) left: 0   Expected: 0
+Living enemies: 5   Expected: 5
+. ? ? ? ?
+. ? ? ? ?
+. ? ? ? ?
+@ ? ? ? ?
+? ? ? ? ?
+Expected:
+. ? ? ? ?
+. ? ? ? ?
+. ? ? ? ?
+@ ? ? ? ?
+? ? ? ? ?
+==== damaged saves ====
+not a Niflheim save file   Expected: not a Niflheim save file
+Damaged HERO line: HERO,Astrid,lots,30,8,3,10,1   Expected: Damaged HERO line: HERO,Astrid,lots,30,8,3,10,1
+damaged DEPTH line: DEPTH,1,one,0,1   Expected: damaged DEPTH line: DEPTH,1,one,0,1
+expected 5 VISITED lines, found 4   Expected: expected 5 VISITED lines, found 4
+damaged VISITED line: VISITED,vx???   Expected: damaged VISITED line: VISITED,vx???
+the hero stands in a room that was never visited   Expected: the hero stands in a room that was never visited
+no_such_save.sav: FileNotFoundException   Expected: FileNotFoundException</pre>
+
+<h2>Sample runs of Niflheim</h2>
+<p>Text after each prompt is what the player typed. The runs happen one after another in the same folder: run 2 loads the save from run 1.</p>
+<h3>Sample run 1: a new game, saved after three moves</h3>
+<pre aria-label="Sample run 1" tabindex="0">=== NIFLHEIM ===
+New game or load? (new/load): new
+Your hero's name: Astrid
+Training points for ATTACK (0-4): 2
+Dice seed: 42
+
+@ ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+
+Astrid     [##########] 30/30  Gold: 10  &gt; e
+Ice and silence.
+
+Astrid     [##########] 30/30  Gold: 10  &gt; e
+A Draugr blocks your path!
+  You roll 3 and hit the Draugr for 7.
+  The Draugr rolls 4 and hits you for 4.
+  You roll 1 and hit the Draugr for 5.
+  The Draugr rolls 3 and hits you for 3.
+  You roll 1 and hit the Draugr for 5.
+  The Draugr rolls 2 and hits you for 2.
+  You roll 6: CRITICAL! You hit the Draugr for 20.
+You defeat the Draugr and take 8 gold.
+
+Astrid     [#######---] 21/30  Gold: 18  &gt; s
+Ice and silence.
+
+Astrid     [#######---] 21/30  Gold: 18  &gt; save
+Game saved.
+
+Astrid     [#######---] 21/30  Gold: 18  &gt; quit
+
+You leave Niflheim for now.
+. . . ? ?
+? ? @ ? ?
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?</pre>
+<h3>Sample run 2: loading that save and reaching the stairs</h3>
+<p>The Draugr from run 1 stays defeated, and the move count continues from 3.</p>
+<pre aria-label="Sample run 2" tabindex="0">=== NIFLHEIM ===
+New game or load? (new/load): load
+Welcome back, Astrid.
+Dice seed: 7
+
+. . . ? ?
+? ? @ ? ?
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+
+Astrid     [#######---] 21/30  Gold: 18  &gt; map
+. . . ? ?
+? ? @ ? ?
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+
+Astrid     [#######---] 21/30  Gold: 18  &gt; e
+Ice and silence.
+
+Astrid     [#######---] 21/30  Gold: 18  &gt; e
+A shrine to Eir glows softly.
+Warmth returns to your limbs. (30/30 HP)
+
+Astrid     [##########] 30/30  Gold: 18  &gt; s
+Ice and silence.
+
+Astrid     [##########] 30/30  Gold: 18  &gt; s
+A Draugr blocks your path!
+  You roll 5 and hit the Draugr for 9.
+  The Draugr rolls 3 and hits you for 3.
+  You roll 4 and hit the Draugr for 8.
+  The Draugr rolls 5 and hits you for 5.
+  You roll 5 and hit the Draugr for 9.
+You defeat the Draugr and take 8 gold.
+
+Astrid     [#######---] 22/30  Gold: 26  &gt; s
+Stairs lead down into the dark.
+
+*** Astrid descends to depth 2 after 8 moves, with 26 gold. ***
+. . . ? ?
+? ? . . +
+? ? ? ? .
+? ? ? ? .
+? ? ? ? @</pre>
+<h3>Sample run 3: a hand-edited save, and a careless new hero</h3>
+<p>Before this run, line 2 of <code>niflheim.sav</code> was edited to read <code>HERO,Astrid,99,30,...</code>.</p>
+<pre aria-label="Sample run 3" tabindex="0">=== NIFLHEIM ===
+New game or load? (new/load): load
+Your save is damaged: Saved HP 99/30 is impossible.
+Starting a new game.
+Your hero's name: 
+Training points for ATTACK (0-4): 2
+That hero can't be made: A hero needs a name. Try again.
+Your hero's name: Bjorn
+Training points for ATTACK (0-4): 9
+That hero can't be made: Training points must be 0-4, not 9. Try again.
+Your hero's name: Bjorn
+Training points for ATTACK (0-4): two
+Training points must be a number. Try again.
+Your hero's name: Bjorn
+Training points for ATTACK (0-4): 1
+Dice seed: 5
+
+@ ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+
+Bjorn      [##########] 30/30  Gold: 10  &gt; quit
+
+You leave Niflheim for now.
+@ ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?
+? ? ? ? ?</pre>
+<h3>Sample run 4: a damaged layout</h3>
+<p>Line 4 of <code>depth1.txt</code> lost a character: <code>$..D</code>.</p>
+<pre aria-label="Sample run 4" tabindex="0">=== NIFLHEIM ===
+The layout is damaged: depth1.txt line 4: expected 5 symbols, found 4</pre>
+
+<h2>Grading (100 points)</h2>
+<table>
+<thead><tr><th scope="col">Part</th><th scope="col">Points</th><th scope="col">How it's checked</th></tr></thead>
+<tbody><tr><td>Unit tests</td><td>45</td><td>autograder: 21 checks, including layouts, a save-and-load round trip, and damaged saves not in the tester</td></tr><tr><td>Niflheim output matches the 4 sample runs + 1 hidden run</td><td>20</td><td>autograder (4 points per run)</td></tr><tr><td>Code quality</td><td>10</td><td>try-with-resources for every file; constants used (<code>HEADER</code>, <code>SYMBOLS</code>, <code>Depth.SIZE</code>); no exception swallowed silently</td></tr><tr><td>Oral review</td><td>25</td><td>a 5-minute conversation about your code</td></tr></tbody>
+</table>
+
+<h2>Oral review</h2>
+<p><strong>If you can't say it, you don't know it.</strong> Your 5-minute oral review for this PA happens shortly after the due date. Booking it is your job: use <a href="http://bit.ly/3YwI1oD">Book time with Stephan Ralescu</a>, book in advance if you can, and submit early if you can, which makes it easier to get a time. Expect questions like these:</p>
+<ul>
+<li>Why do your methods declare <code>throws FileNotFoundException</code> instead of catching it? Who catches it, and what does it mean there?</li>
+<li>Point to the place where a <code>NoSuchElementException</code> becomes an <code>IllegalArgumentException</code>. Why translate it?</li>
+<li><code>loadGame</code> doesn't catch what <code>Hero.fromSaveLine</code> throws. Where does that exception go?</li>
+<li>What happens to an open file if <code>loadGame</code> throws halfway through? Show me the line that guarantees it.</li>
+<li>Why does the save file record only visited rooms, not which enemies are dead?</li>
+</ul>
+
+<h2>Submission checklist</h2>
+<ul class="checklist">
+<li>You submitted <code>DepthFiles.java</code> only; you didn't change the given files.</li>
+<li>Every header, constant, and message is exactly as above.</li>
+<li>DepthFilesTester's actual and expected values all agree.</li>
+<li>All four sample runs match.</li>
+<li>Your name is in the comment at the top of the file.</li>
+</ul>
+
+</main>
+</body>
+</html>

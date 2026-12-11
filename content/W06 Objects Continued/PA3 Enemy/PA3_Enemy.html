@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 PA3 - The Enemy Class</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Programming Assignment 3</strong>
+  <span>Spring 2027 · Niflheim, part 3</span>
+</header>
+<main>
+
+<h1>PA3 — The Enemy Class</h1>
+
+<div class="student-info">
+  <div><label>Name:</label><span class="line">&nbsp;</span></div>
+  <div><label>Section:</label><span class="line">&nbsp;</span></div>
+</div>
+
+<h2>Scenario</h2>
+<div class="scenario">
+<p>In PA2 the Draugr was a handful of loose variables in <code>main</code>: <code>ENEMY_HP</code>, <code>ENEMY_ATTACK</code>, an <code>enemyHp</code> you had to pass around and return. That works for one enemy. Niflheim has four kinds, and later PAs put whole lists of them in a dungeon.</p>
+<p>This week you write <strong><code>Enemy</code></strong>, the first class of the game that is entirely yours. An <code>Enemy</code> object keeps its own HP, knows how to take damage, and strikes the hero by itself. The given <code>Encounter</code> program is PA2's fight rewritten with objects, and it runs as soon as your class is complete.</p>
+</div>
+
+<div class="objectives">
+<strong>You will practice (Weeks 5–6):</strong>
+<ul>
+<li>private instance variables, accessors, and mutators that protect the object's state</li>
+<li>two constructors, one calling the other with <code>this(...)</code></li>
+<li><code>static</code> vs. instance: a class-wide counter and a static factory method, <code>spawn</code></li>
+<li>objects as parameters: <code>strike(Hero hero)</code> changes the hero it is given</li>
+<li><code>null</code> as "no object", and writing a tester class before running the game</li>
+</ul>
+</div>
+
+<div class="warning"><strong>Due:</strong> Sunday, February 28, 2027, 11:59 pm ET. Submit <code>Enemy.java</code> and <code>EnemyTester.java</code> on Canvas. Encounter's output must match the sample runs <strong>exactly</strong>, and the grader calls your methods directly, so keep every header exactly as given in the starter.</div>
+
+<h2>Files</h2>
+<table>
+<thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+<tbody><tr><td><code>Dice.java</code></td><td><strong>Given. Don't change it.</strong> The same dice as PA2.</td></tr><tr><td><code>Hero.java</code></td><td><strong>Given. Don't change it.</strong> The hero from the Week 5–6 lectures: <code>getDefense()</code>, <code>takeDamage(int)</code>, <code>drinkMead()</code>, <code>describe()</code>, and more. Read it: your <code>Enemy</code> follows the same pattern.</td></tr><tr><td><code>Encounter.java</code></td><td><strong>Given. Don't change it.</strong> One fight, using a <code>Hero</code> and your <code>Enemy</code>. It won't compile until every <code>Enemy</code> header exists, and the starter already has them all.</td></tr><tr><td><code>Enemy.java</code></td><td>Your class. The starter has every header with a placeholder body.</td></tr><tr><td><code>EnemyTester.java</code></td><td>Your tests. Section 1 is written as a model; you write sections 2–7.</td></tr></tbody>
+</table>
+
+<h2>Niflheim's enemies</h2>
+<table>
+<thead><tr><th scope="col">Type</th><th scope="col">HP</th><th scope="col">Attack</th><th scope="col">Defense</th><th scope="col">Gold</th><th scope="col">XP</th></tr></thead>
+<tbody><tr><td>Draugr</td><td>18</td><td>4</td><td>3</td><td>8</td><td>30</td></tr><tr><td>Frost Wolf</td><td>12</td><td>5</td><td>1</td><td>4</td><td>25</td></tr><tr><td>Troll</td><td>30</td><td>6</td><td>2</td><td>15</td><td>60</td></tr><tr><td>Jotunn</td><td>60</td><td>8</td><td>4</td><td>100</td><td>300</td></tr></tbody>
+</table>
+<p class="hint">XP isn't used yet. It arrives when the hero levels up later in the game, so store it now.</p>
+
+<h2>Part 1 — State <span class="concept-tag">ENCAPSULATION</span></h2>
+<ul>
+<li>Seven <code>private</code> instance variables: <code>name</code>, <code>hp</code>, <code>maxHp</code>, <code>attack</code>, <code>defense</code>, <code>gold</code>, <code>xp</code>.</li>
+<li>One <code>private static int</code> that counts how many <code>Enemy</code> objects have ever been constructed.</li>
+<li>Accessors for all seven, plus <code>static int getEnemyCount()</code>. There is no <code>setHp</code>: the only way to change an enemy's HP is to damage it.</li>
+</ul>
+
+<h2>Part 2 — Constructors <span class="concept-tag">THIS(...)</span></h2>
+<table>
+<thead><tr><th scope="col">Header</th><th scope="col">Does</th></tr></thead>
+<tbody><tr><td><code>Enemy(String name, int maxHp, int attack, int defense, int gold, int xp)</code></td><td>stores every value, starts the enemy at full health (<code>hp</code> = <code>maxHp</code>), and adds 1 to the enemy count</td></tr><tr><td><code>Enemy(String name, int maxHp, int attack, int defense)</code></td><td>an enemy with 0 gold and 0 XP. Its body is <strong>one line</strong> that calls the other constructor with <code>this(...)</code>. Why must the counter still go up exactly once?</td></tr></tbody>
+</table>
+
+<h2>Part 3 — The factory <span class="concept-tag">STATIC METHOD</span></h2>
+<p><code>static Enemy spawn(String type)</code> returns a <strong>new</strong> enemy built from the table above when <code>type</code> names one of the four types, in any capitalization (<code>"troll"</code>, <code>"TROLL"</code> and <code>"Troll"</code> all work), and the name stored is always written as in the table. For any other text it returns <code>null</code> and constructs nothing, so the count doesn't change.</p>
+<div class="warning"><strong>Why static?</strong> You call <code>spawn</code> <em>before</em> there is any enemy to call it on: <code>Enemy troll = Enemy.spawn("troll");</code>. Compare it with <code>troll.takeDamage(5)</code>, which needs a particular troll.</div>
+
+<h2>Part 4 — Behavior <span class="concept-tag">OBJECTS AS PARAMETERS</span></h2>
+<table>
+<thead><tr><th scope="col">Header</th><th scope="col">Does</th></tr></thead>
+<tbody><tr><td><code>void takeDamage(int amount)</code></td><td>lowers HP by <code>amount</code>, never below 0; a negative amount changes nothing</td></tr><tr><td><code>boolean isDefeated()</code></td><td><code>true</code> when HP is 0</td></tr><tr><td><code>int strike(Hero hero)</code></td><td>rolls <code>Dice.roll(6)</code>; damage is <code>max(1, attack + roll - hero's defense)</code>, doubled on a 6; calls <code>hero.takeDamage</code>; prints the message below; <strong>returns</strong> the damage</td></tr></tbody>
+</table>
+<pre aria-label="Messages printed by strike" tabindex="0">The Troll rolls 3 and hits you for 5.
+The Troll rolls 6: CRITICAL! It hits you for 16.</pre>
+<p>Compare <code>strike</code> with PA2's <code>enemyAttacks(int heroDefense, int heroHp)</code>, which had to <em>return</em> the hero's new HP because an <code>int</code> is passed by value. <code>strike</code> receives a <em>reference</em> to the hero, so it can change the hero directly.</p>
+
+<h2>Part 5 — Display</h2>
+<table>
+<thead><tr><th scope="col">Header</th><th scope="col">Returns</th></tr></thead>
+<tbody><tr><td><code>String hpBar()</code></td><td>the PA2 bar: <code>hp * 10 / maxHp</code> <code>#</code> characters, the rest <code>-</code>, inside brackets</td></tr><tr><td><code>String describe()</code></td><td><code>String.format("%-10s %s %d/%d", ...)</code> with the name, the bar, HP and max HP; for example <code>Draugr     [##########] 18/18</code></td></tr></tbody>
+</table>
+<p class="hint">In sample run 1 the Troll ends turn 4 at 1/30 HP and its bar is <em>empty</em>. That is correct: <code>1 * 10 / 30</code> is 0 in integer division. Be ready to explain it.</p>
+
+<h2>Part 6 — EnemyTester <span class="concept-tag">TEST FIRST</span></h2>
+<p>Write sections 2–7 of <code>EnemyTester</code> following the comments in the starter, printing each actual value followed by <code>Expected: ...</code>. Run it before you touch <code>Encounter</code>: a wrong <code>takeDamage</code> is much easier to find in a tester than in the middle of a fight. With a correct <code>Enemy</code>, your tester's output should look like this:</p>
+<pre aria-label="Expected EnemyTester output" tabindex="0">Name: Draugr Captain
+Expected: Draugr Captain
+HP: 25/25
+Expected: 25/25
+Gold: 12, XP: 45
+Expected: 12, 45
+Dummy gold and XP: 0, 0
+Expected: 0, 0
+After 10 damage: 15
+Expected: 15
+After -5 damage: 15
+Expected: 15 (negative damage ignored)
+Defeated? false
+Expected: false
+After 100 damage: 0
+Expected: 0 (never below 0)
+Defeated? true
+Expected: true
+Spawned:  Troll      [##########] 30/30
+Expected: Troll      [##########] 30/30
+Spawn a dragon: null
+Expected: null
+Troll bar: [#####-----]
+Expected: [#####-----]
+The Troll rolls 3 and hits you for 5.
+Damage dealt: 5, Astrid HP: 25
+Expected: 5, 25
+Enemies created: 3
+Expected: 3</pre>
+
+<h2>Sample runs of Encounter</h2>
+<p>Text after each prompt is what the player typed.</p>
+<h3>Sample run 1: a win against a Troll, with the mead</h3>
+<pre aria-label="Sample run 1" tabindex="0">=== NIFLHEIM: ENCOUNTER ===
+Your hero's name: Astrid
+Training points for ATTACK (0-4): 2
+Dice seed: 7
+Enemy (Draugr, Frost Wolf, Troll, Jotunn): Troll
+
+A Troll blocks your path!
+
+--- Turn 1 ---
+Astrid     [##########] 30/30
+Troll      [##########] 30/30
+Your move (attack/drink): attack
+You roll 5 and hit the Troll for 10.
+The Troll rolls 3 and hits you for 5.
+
+--- Turn 2 ---
+Astrid     [########--] 25/30
+Troll      [######----] 20/30
+Your move (attack/drink): attack
+You roll 4 and hit the Troll for 9.
+The Troll rolls 5 and hits you for 7.
+
+--- Turn 3 ---
+Astrid     [######----] 18/30
+Troll      [###-------] 11/30
+Your move (attack/drink): drink
+You drink the Healing Mead and recover 10 HP.
+The Troll rolls 5 and hits you for 7.
+
+--- Turn 4 ---
+Astrid     [#######---] 21/30
+Troll      [###-------] 11/30
+Your move (attack/drink): attack
+You roll 5 and hit the Troll for 10.
+The Troll rolls 5 and hits you for 7.
+
+--- Turn 5 ---
+Astrid     [####------] 14/30
+Troll      [----------] 1/30
+Your move (attack/drink): attack
+You roll 6: CRITICAL! You hit the Troll for 22.
+
+*** VICTORY! Astrid defeats the Troll in 5 turns and loots 15 gold (25 total). ***
+Enemies spawned this game: 1</pre>
+<h3>Sample run 2: an unknown enemy, then a Frost Wolf</h3>
+<pre aria-label="Sample run 2" tabindex="0">=== NIFLHEIM: ENCOUNTER ===
+Your hero's name: Sigrun
+Training points for ATTACK (0-4): 1
+Dice seed: 3
+Enemy (Draugr, Frost Wolf, Troll, Jotunn): dragon
+No such enemy.
+Enemy (Draugr, Frost Wolf, Troll, Jotunn): frost wolf
+
+A Frost Wolf blocks your path!
+
+--- Turn 1 ---
+Sigrun     [##########] 30/30
+Frost Wolf [##########] 12/12
+Your move (attack/drink): attack
+You roll 3 and hit the Frost Wolf for 8.
+The Frost Wolf rolls 3 and hits you for 3.
+
+--- Turn 2 ---
+Sigrun     [#########-] 27/30
+Frost Wolf [###-------] 4/12
+Your move (attack/drink): attack
+You roll 1 and hit the Frost Wolf for 6.
+
+*** VICTORY! Sigrun defeats the Frost Wolf in 2 turns and loots 4 gold (14 total). ***
+Enemies spawned this game: 1</pre>
+<h3>Sample run 3: a Jotunn is too strong</h3>
+<pre aria-label="Sample run 3" tabindex="0">=== NIFLHEIM: ENCOUNTER ===
+Your hero's name: Bjorn
+Training points for ATTACK (0-4): 4
+Dice seed: 2
+Enemy (Draugr, Frost Wolf, Troll, Jotunn): jotunn
+
+A Jotunn blocks your path!
+
+--- Turn 1 ---
+Bjorn      [##########] 30/30
+Jotunn     [##########] 60/60
+Your move (attack/drink): attack
+You roll 5 and hit the Jotunn for 10.
+The Jotunn rolls 1 and hits you for 7.
+
+--- Turn 2 ---
+Bjorn      [#######---] 23/30
+Jotunn     [########--] 50/60
+Your move (attack/drink): attack
+You roll 3 and hit the Jotunn for 8.
+The Jotunn rolls 2 and hits you for 8.
+
+--- Turn 3 ---
+Bjorn      [#####-----] 15/30
+Jotunn     [#######---] 42/60
+Your move (attack/drink): attack
+You roll 4 and hit the Jotunn for 9.
+The Jotunn rolls 1 and hits you for 7.
+
+--- Turn 4 ---
+Bjorn      [##--------] 8/30
+Jotunn     [#####-----] 33/60
+Your move (attack/drink): drink
+You drink the Healing Mead and recover 10 HP.
+The Jotunn rolls 1 and hits you for 7.
+
+--- Turn 5 ---
+Bjorn      [###-------] 11/30
+Jotunn     [#####-----] 33/60
+Your move (attack/drink): attack
+You roll 4 and hit the Jotunn for 9.
+The Jotunn rolls 2 and hits you for 8.
+
+--- Turn 6 ---
+Bjorn      [#---------] 3/30
+Jotunn     [####------] 24/60
+Your move (attack/drink): attack
+You roll 1 and hit the Jotunn for 6.
+The Jotunn rolls 3 and hits you for 9.
+
+*** Bjorn has fallen in Niflheim. ***
+Enemies spawned this game: 1</pre>
+<p>In run 2, <code>spawn("dragon")</code> returned <code>null</code>, and the count still says 1. Why?</p>
+
+<h2>Grading (100 points)</h2>
+<table>
+<thead><tr><th scope="col">Part</th><th scope="col">Points</th><th scope="col">How it's checked</th></tr></thead>
+<tbody><tr><td>Encounter output matches the 3 sample runs + 2 hidden runs</td><td>30</td><td>autograder (6 points per run)</td></tr><tr><td>Enemy unit tests</td><td>30</td><td>autograder calls every constructor and method directly, including the edge cases</td></tr><tr><td>EnemyTester sections 2–7</td><td>10</td><td>instructor review: each check prints an actual and an expected value</td></tr><tr><td>Code quality: fields private; the 4-argument constructor uses <code>this(...)</code>; no duplicated formulas</td><td>5</td><td>instructor review</td></tr><tr><td>Oral review</td><td>25</td><td>a 5-minute conversation about your code</td></tr></tbody>
+</table>
+
+<h2>Oral review</h2>
+<p><strong>If you can't say it, you don't know it.</strong> Your 5-minute oral review for this PA happens shortly after the due date. Booking it is your job: use <a href="http://bit.ly/3YwI1oD">Book time with Stephan Ralescu</a>, book in advance if you can, and submit early if you can, which makes it easier to get a time. Expect questions like these:</p>
+<ul>
+<li>Why is <code>enemyCount</code> static while <code>hp</code> is not? What would happen if <code>hp</code> were static and two enemies fought at once?</li>
+<li>Why is <code>spawn</code> static? Could <code>takeDamage</code> be static? What would it need?</li>
+<li><code>strike</code> changes the hero's HP, but PA2's <code>enemyAttacks</code> couldn't. Explain the difference.</li>
+<li>Walk me through what your two constructors do when Encounter runs <code>Enemy.spawn("troll")</code>.</li>
+<li>What happens if Encounter calls <code>enemy.getName()</code> when <code>spawn</code> returned <code>null</code>? How does Encounter avoid it?</li>
+<li>Why is there no <code>setHp</code> method?</li>
+</ul>
+
+<h2>Submission checklist</h2>
+<ul class="checklist">
+<li>You submitted <code>Enemy.java</code> and <code>EnemyTester.java</code>; you did not change the given files.</li>
+<li>Every header is exactly as given in the starter.</li>
+<li>EnemyTester's actual and expected values all agree.</li>
+<li>Encounter compiles and all three sample runs match exactly.</li>
+<li>Your name is in the comment at the top of both files.</li>
+</ul>
+
+</main>
+</body>
+</html>

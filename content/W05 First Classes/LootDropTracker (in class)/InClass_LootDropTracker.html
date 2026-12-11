@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 Week 5 - LootDropTracker</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Week 5 In-Class Assignment</strong>
+  <span>Spring 2027 · Niflheim</span>
+</header>
+<main>
+
+<h1>In-Class Assignment: LootDropTracker</h1>
+<p><strong>Topic:</strong> modeling a system with objects · <strong>File:</strong> <code>LootDropTracker.java</code> · <strong>Goes with:</strong> the lecture notebook <em>3 Modeling the Hero</em></p>
+
+<h2>Instructions</h2>
+<div class="scenario">
+<p>In Niflheim, every defeated enemy drops loot worth some gold. You're building the <strong>LootDropTracker</strong> the game uses during a descent: it records each drop, counts the drops, totals the gold, and computes the average drop value. It's reset at the start of each new descent.</p>
+<p>Gold coins are whole numbers, so gold is an <code>int</code>. The average is a <code>double</code>. Watch out for Week 1's integer-division trap.</p>
+</div>
+<p>Complete each part right after the matching lecture section. Parts 1–4 are in class; Part 5 is independent. Open <code>LootDropTracker.java</code> and follow the TODOs.</p>
+
+<h2>Part 1 — Public interface</h2>
+<p class="hint">Begin after lecture sections 1–2 (Discovery and Specification).</p>
+<table>
+<thead><tr><th scope="col">Method header</th><th scope="col">Description</th><th scope="col">Type</th></tr></thead>
+<tbody><tr><td><code>void collectLoot(int gold)</code></td><td>Records a loot drop</td><td>?</td></tr><tr><td><code>int getTotalGold()</code></td><td>Returns the total gold earned</td><td>?</td></tr><tr><td><code>int getDropCount()</code></td><td>Returns the number of drops</td><td>?</td></tr><tr><td><code>double getAverageValue()</code></td><td>Returns the average gold per drop</td><td>?</td></tr><tr><td><code>void reset()</code></td><td>Resets for a new descent</td><td>?</td></tr></tbody>
+</table>
+<p><strong>Task:</strong> write each method header with a stub body. Fill in the Type column: Accessor or Mutator.</p>
+
+<h2>Part 2 — Implementation</h2>
+<p class="hint">Begin after lecture section 3 (Implementation and encapsulation).</p>
+<ol>
+<li>Declare private instance variables <code>dropCount</code> (<code>int</code>) and <code>totalGold</code> (<code>int</code>) at the top of the class.</li>
+<li>Write a no-argument constructor. Use <code>this.</code> to set both variables.</li>
+<li>Implement all five method bodies from Part 1.</li>
+</ol>
+<p class="hint">In the average method, check whether the count is 0 before dividing. And remember that <code>int / int</code> throws away the fraction.</p>
+
+<h2>Part 3 — Using objects</h2>
+<p class="hint">Begin after lecture section 4 (Use).</p>
+<ol>
+<li>Create a <code>LootDropTracker</code> called <code>soloRun</code>. Collect loot 150, 275, and 80. Print the count, the total, and the average (2 decimals).</li>
+<li>Call <code>reset()</code>, then print the count and total to check it.</li>
+<li>Create a second tracker <code>squadRun</code>. Collect 500 and 320. Print both trackers' counts to show the objects are independent.</li>
+</ol>
+<p><strong>Expected output:</strong></p>
+<pre aria-label="Expected output for Part 3" tabindex="0">--- Solo Run Loot ---
+Drops: 3
+Total gold: 505
+Average value: 168.33
+--- After Reset ---
+Drops: 0
+Total gold: 0
+--- Object Independence ---
+Solo drops: 0
+Squad drops: 2</pre>
+
+<h2>Part 4 — Extensions</h2>
+<p class="hint">Begin after lecture section 5 (Extension).</p>
+<p><strong>4a.</strong> Add <code>public void salvageWorst()</code>. It removes the lowest-value drop from the total and decrements the drop count. You'll need a new private instance variable to track the worst drop so far; update it in <code>collectLoot()</code>. If there are no drops, do nothing.</p>
+<p class="hint">Initialize <code>worstDrop</code> to <code>Integer.MAX_VALUE</code> in the constructor: larger than any real drop.</p>
+<p><strong>4b.</strong> Add <code>public void applyMultiplier(int factor)</code>. Odin's blessing multiplies the total gold by the factor. It doesn't change the drop count. Example: <code>applyMultiplier(2)</code> on a total of 650 makes it 1300.</p>
+<p><strong>Expected output</strong> (uncomment the Part 4 tests in <code>main</code>):</p>
+<pre aria-label="Expected output for Part 4" tabindex="0">Before salvage: Avg = 226.67
+After salvage:  Avg = 325.00
+After 2x multiplier: Total = 1300</pre>
+
+<h2>Part 5 — Independent work (outside class)</h2>
+<p><strong>5a.</strong> Add <code>public String getRarityTier()</code>, an accessor:</p>
+<table>
+<thead><tr><th scope="col">Average gold</th><th scope="col">Returns</th></tr></thead>
+<tbody><tr><td>400 and above</td><td><code>"Legendary"</code></td></tr><tr><td>250–399</td><td><code>"Epic"</code></td></tr><tr><td>100–249</td><td><code>"Rare"</code></td></tr><tr><td>below 100</td><td><code>"Common"</code></td></tr><tr><td>no drops yet</td><td><code>"N/A"</code></td></tr></tbody>
+</table>
+<p><strong>5b.</strong> Add <code>public void addBonusDrop(int gold)</code>, a mutator. It adds the Jarl's quest reward to the total <strong>without</strong> counting it as a drop.</p>
+<p><strong>Expected output</strong> (uncomment the Part 5 tests):</p>
+<pre aria-label="Expected output for Part 5" tabindex="0">Average: 316.67
+Rarity:  Epic
+After bonus - Average: 333.33
+After bonus - Rarity:  Epic</pre>
+<p><strong>Think about it:</strong> after <code>addBonusDrop</code>, the "average per drop" goes up even though no new drop happened. Is that what a player would expect? What would you change?</p>
+
+</main>
+</body>
+</html>

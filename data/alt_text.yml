@@ -1,0 +1,2 @@
+# Alt text for images inside notebooks (the notebooks name them only by file name).
+image-2.png: "A 3D array drawn as one cube of 2 by 2 by 2 cells, and a 4D array drawn as several such cubes grouped together."

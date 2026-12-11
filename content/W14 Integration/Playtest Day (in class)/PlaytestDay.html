@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 Week 14 In-Class - Playtest Day</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Week 14 In-Class Activity</strong>
+  <span>Spring 2027 · Niflheim</span>
+</header>
+<main>
+
+<h1>In-Class Activity: Playtest Day</h1>
+<p><strong>When:</strong> Tuesday, April 20, 2027, after the SLO instrument (about 50 minutes) · <strong>Bring:</strong> your PA7 game, running · <strong>Work:</strong> in pairs, then a second partner · <strong>Due:</strong> your reports in class; your triage by Wednesday, April 21, 11:59 pm</p>
+
+<div class="scenario">
+<p>Every saga gets told to a hall full of listeners before it's written down. Today someone else plays your game, and you play theirs. You'll find bugs in your own code that you'd never find alone, five days before PA7 is due.</p>
+</div>
+
+<h2>How it runs</h2>
+<table>
+<thead><tr><th scope="col">Time</th><th scope="col">What happens</th></tr></thead>
+<tbody><tr><td>5 min</td><td>Pair up. Write on a sticky note: how to run your game, its save file's name, and your own feature. Copy the playtest kit into your partner's game folder (ask first).</td></tr><tr><td>20 min</td><td><strong>Round 1.</strong> You play your partner's game on <em>their</em> laptop, working down the checklist. The author watches and stays quiet: no hints, no fixes, no "oh, it does that because...". You write a report for every bug.</td></tr><tr><td>20 min</td><td><strong>Round 2.</strong> Switch roles. If your round 1 partner's game crashed at the start, join another pair.</td></tr><tr><td>5 min</td><td>Hand each other the reports. Read yours before you leave.</td></tr><tr><td>after class</td><td><strong>Triage</strong>: pick the three bugs you'll fix before Sunday and say why. Fill in the bottom of the report you received and upload it to Canvas.</td></tr></tbody>
+</table>
+<p class="hint">You won't finish the whole checklist in 20 minutes. Do the rows in order, and use the kit's saves to jump ahead: rows 11 and 12 take two minutes with them.</p>
+
+<h2>The checklist</h2>
+<p>Each row is a requirement from the PA7 page. Anything that differs from "should happen" is a bug.</p>
+<table>
+<thead><tr><th scope="col">#</th><th scope="col">Area</th><th scope="col">Try this</th><th scope="col">Should happen</th></tr></thead>
+<tbody><tr><td>1</td><td>Start</td><td>Type <code>five</code> for training points, then <code>9</code>, then a blank name.</td><td>a message each time, then a working hero; no crash</td></tr><tr><td>2</td><td>Start</td><td>Choose <code>load</code> when no save file exists.</td><td>a message, then a new game</td></tr><tr><td>3</td><td>Commands</td><td>Type <code>dance</code>, <code>use</code> with nothing after it, and <code>E</code> in capitals.</td><td>a message for the first two (no turn counted); <code>E</code> moves east</td></tr><tr><td>4</td><td>Rooms</td><td>Walk into a wall; open a chest; walk past a shrine at full HP, then come back hurt.</td><td>the wall stops you; the chest's gold and item reach you; the shrine heals once</td></tr><tr><td>5</td><td>Fights</td><td>Walk into an enemy, then try <code>w</code> to leave.</td><td>you can't leave while it stands</td></tr><tr><td>6</td><td>Fights</td><td>Fight a Frost Wolf and a Troll to the end. Watch the messages.</td><td>the wolf strikes twice; the troll regenerates; gold, XP, and any level-up are announced</td></tr><tr><td>7</td><td>Items</td><td>Load <code>depth2_start.sav</code> (full HP, no enemy here). <code>use healing mead</code>, <code>use rune of fire</code>, <code>use chainmail</code>.</td><td>the mead and the rune are kept; chainmail can't be used</td></tr><tr><td>8</td><td>Gear</td><td>Still in <code>depth2_start.sav</code>: <code>equip chainmail</code>, then <code>inv</code> and <code>stats</code>.</td><td>defense goes up by 2 (Chainmail +3 replaces the Jerkin's +1); the Leather Jerkin goes back into the pack</td></tr><tr><td>9</td><td>Files</td><td><code>save</code> in the middle of a fight; then <code>save</code> outside one, <code>quit</code>, restart, <code>load</code>.</td><td>no save in a fight; after loading, everything is where it was</td></tr><tr><td>10</td><td>Files</td><td>Copy each <code>damaged_*.sav</code> from the kit over the game's save file and load it.</td><td>a message for each of the five; never a crash</td></tr><tr><td>11</td><td>Stairs</td><td>Load <code>depth2_start.sav</code>; find the stairs.</td><td>depth 2 plays from its start; the stairs open depth 3</td></tr><tr><td>12</td><td>The end</td><td>Load <code>jotunn_door.sav</code>, walk east into the Jötunn, and finish the fight.</td><td>victory or death, then the Hall of Heroes with this game in it</td></tr><tr><td>13</td><td>Their feature</td><td>Ask the author what it is, then try to break it.</td><td>it does what they say</td></tr></tbody>
+</table>
+
+<h2>The playtest kit</h2>
+<p>Every PA7 game saves through the same given <code>GameFiles</code>, so these files work in anyone's game. To use one, copy it over the game's save file (same name as theirs) and choose <code>load</code>.</p>
+<table>
+<thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+<tbody><tr><td><code>depth2_start.sav</code></td><td>a level 2 hero at full HP at the start of depth 2, wielding an Iron Axe and wearing a Leather Jerkin, with a Healing Mead, a Rune of Fire, and Chainmail in the pack</td></tr><tr><td><code>jotunn_door.sav</code></td><td>a level 4 hero on depth 3, one step west of the Jötunn</td></tr><tr><td><code>damaged_header.sav</code></td><td>an old version-1 header</td></tr><tr><td><code>damaged_hero.sav</code></td><td>attack is the word <code>seven</code></td></tr><tr><td><code>damaged_item.sav</code></td><td>an item that doesn't exist</td></tr><tr><td><code>damaged_missing_turns.sav</code></td><td>no <code>TURNS</code> line</td></tr><tr><td><code>damaged_level.sav</code></td><td>level 4 with only 170 XP: an impossible hero</td></tr></tbody>
+</table>
+<p class="hint">The last one is refused by the author's own <code>Hero</code> (its private constructor checks level against XP). If it loads, that's a bug in their Part 2.</p>
+
+<h2>Writing a good bug report</h2>
+<p>Use <code>Playtest_Report_Template.txt</code>, one block per bug. A report is good when someone else could make the bug happen again from it alone:</p>
+<ul>
+<li><strong>Steps</strong> from the very first prompt, with the seed if the game asks for one, or the kit file you loaded;</li>
+<li><strong>Expected</strong>: what the PA7 page says should happen, not what you'd like;</li>
+<li><strong>Actual</strong>: paste what the game printed. For a crash, paste the first three lines of the error.</li>
+</ul>
+<pre aria-label="An example bug report" tabindex="0">=== BUG 1 ===
+Area:        items
+Severity:    WRONG
+Steps:       1. Start a new game, name Liv, points 2, seed 260
+             2. use healing mead
+Expected:    "You're already at full health." and the mead stays in the pack
+Actual:      You drink the Healing Mead and recover 0 HP.
+             (inv shows the pack is now empty)</pre>
+
+<h2>Credit</h2>
+<p>Active Learning credit, like every in-class activity, for:</p>
+<ul>
+<li>your reports on the games you tested: each bug written up as above, and the checklist rows you tried that worked;</li>
+<li>your triage of the bugs found in <em>your</em> game, uploaded by Wednesday, April 21, 11:59 pm.</li>
+</ul>
+<p class="hint">Finding bugs in someone's game doesn't cost them points. The more you find today, the fewer the grader and the demo will.</p>
+
+</main>
+</body>
+</html>

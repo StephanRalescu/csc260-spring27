@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 Week 8 In-Class - The Frozen Lake</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Week 8 In-Class Assignment</strong>
+  <span>Spring 2027 · Niflheim</span>
+</header>
+<main>
+
+<h1>In-Class Assignment: The Frozen Lake</h1>
+<p><strong>Topic:</strong> two-dimensional, ragged, and three-dimensional arrays · <strong>Files:</strong> <code>FrozenLake.java</code>, <code>LakeTester.java</code> (given) · <strong>Goes with:</strong> the lecture notebook <em>Multidimensional Arrays (Grids of Niflheim)</em></p>
+
+<div class="scenario">
+<p>Between the first and second depths lies a frozen lake. Before the hero crosses, the scouts measure the ice: how thick it is, in hand-widths, at every point of a grid. Ice at least <strong>3</strong> hand-widths thick (<code>SAFE</code>) holds a warrior in mail.</p>
+</div>
+<p><strong>Instructions:</strong> complete each part right after the matching lecture section. Every method is <code>static</code> and takes the array as a parameter. Don't change any header. After each part, run <code>LakeTester</code> and compare each line with its <code>Expected</code> value. <strong>Never hard-code a size:</strong> use <code>.length</code> at every level.</p>
+
+<h2>Part 1 — Creating and printing a 2D array</h2>
+<p class="hint">Begin after the lecture section on visiting every element with nested loops.</p>
+<table>
+<thead><tr><th scope="col"></th><th scope="col">Col 0</th><th scope="col">Col 1</th><th scope="col">Col 2</th><th scope="col">Col 3</th><th scope="col">Col 4</th></tr></thead>
+<tbody><tr><td>Row 0</td><td>5</td><td>3</td><td>0</td><td>2</td><td>6</td></tr><tr><td>Row 1</td><td>4</td><td>1</td><td>2</td><td>5</td><td>7</td></tr><tr><td>Row 2</td><td>6</td><td>0</td><td>3</td><td>4</td><td>2</td></tr><tr><td>Row 3</td><td>8</td><td>5</td><td>6</td><td>1</td><td>3</td></tr></tbody>
+</table>
+<p><strong>1a.</strong> <code>createLake()</code> returns this grid, written with curly braces.<br>
+<strong>1b.</strong> <code>printLake(int[][] lake)</code> prints <code>Row r:</code> and then each value with <code>printf("%3d", ...)</code>, one row per line.</p>
+
+<h2>Part 2 — Dimensions, rows, columns, and staying on the ice</h2>
+<p class="hint">Begin after the lecture section on neighbors and staying inside the grid.</p>
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Returns</th></tr></thead>
+<tbody><tr><td><code>int rowCount(int[][] lake)</code></td><td>the number of rows</td></tr><tr><td><code>int colCount(int[][] lake, int row)</code></td><td>the number of columns in that row</td></tr><tr><td><code>double rowAverage(int[][] lake, int row)</code></td><td>the average thickness along one row</td></tr><tr><td><code>int colTotal(int[][] lake, int col)</code></td><td>the total thickness down one column</td></tr><tr><td><code>boolean isSafe(int[][] lake, int row, int col)</code></td><td><code>true</code> if <code>(row, col)</code> is on the lake <strong>and</strong> the ice there is at least <code>SAFE</code>. Off the lake is <code>false</code>, never an exception.</td></tr><tr><td><code>int countSafe(int[][] lake)</code></td><td>how many places are safe. Reuse <code>isSafe</code>.</td></tr></tbody>
+</table>
+
+<h2>Part 3 — Ragged arrays</h2>
+<p class="hint">Begin after the lecture section on ragged arrays.</p>
+<p>Under the lake run ice tunnels of different lengths. Each row is one tunnel:</p>
+<table>
+<thead><tr><th scope="col">Tunnel</th><th scope="col">Ice in each stretch</th></tr></thead>
+<tbody><tr><td>0</td><td>4, 2</td></tr><tr><td>1</td><td>3, 3, 5, 1</td></tr><tr><td>2</td><td>6</td></tr><tr><td>3</td><td>2, 2, 2</td></tr></tbody>
+</table>
+<p><strong>3a.</strong> <code>createTunnels()</code> returns this ragged array.<br>
+<strong>3b.</strong> <code>printTunnels(int[][] tunnels)</code> prints <code>Tunnel r (length n):</code> and then each value with <code>%3d</code>.<br>
+<strong>3c.</strong> <code>tunnelAverages(int[][] tunnels)</code> returns a <code>double[]</code> with one average per tunnel.</p>
+<p class="hint">In a ragged array, the inner loop must use <code>tunnels[r].length</code>. <code>tunnels[0].length</code> is wrong for every other row.</p>
+
+<h2>Part 4 — Three dimensions</h2>
+<p class="hint">Begin after the lecture section on three-dimensional arrays. Finish at home if you need to.</p>
+<p>The scouts measured one corner of the lake (2 rows × 3 columns) on two days. A thaw came on day 1:</p>
+<table>
+<thead><tr><th scope="col">Day</th><th scope="col">Row 0</th><th scope="col">Row 1</th></tr></thead>
+<tbody><tr><td>0</td><td>5, 3, 0</td><td>4, 1, 2</td></tr><tr><td>1</td><td>4, 2, 0</td><td>3, 0, 2</td></tr></tbody>
+</table>
+<p><strong>4a.</strong> <code>createDays()</code> returns this as <code>int[2][2][3]</code>: <code>[day][row][col]</code>.<br>
+<strong>4b.</strong> <code>printDays(int[][][] days)</code> prints <code>Day d:</code> and then that day's grid with <code>%3d</code>. Three loops, <code>.length</code> at every level.<br>
+<strong>4c.</strong> <code>cellAverage(int[][][] days, int row, int col)</code> returns the average thickness of one spot across all days.</p>
+
+<h2>Expected output of LakeTester</h2>
+<pre aria-label="Expected output of LakeTester" tabindex="0">==== Part 1 ====
+Row 0:  5  3  0  2  6
+Row 1:  4  1  2  5  7
+Row 2:  6  0  3  4  2
+Row 3:  8  5  6  1  3
+==== Part 2 ====
+Rows: 4, columns in row 0: 5   Expected: Rows: 4, columns in row 0: 5
+Row 1 average: 3.80   Expected: 3.80
+Column 1 total: 9   Expected: 9
+Safe at (0,0), (0,2), (3,4), (4,0), (0,-1): true false true false false   Expected: true false true false false
+Safe places: 13   Expected: 13
+==== Part 3 ====
+Tunnel 0 (length 2):  4  2
+Tunnel 1 (length 4):  3  3  5  1
+Tunnel 2 (length 1):  6
+Tunnel 3 (length 3):  2  2  2
+Averages: [3.0, 3.0, 6.0, 2.0]   Expected: [3.0, 3.0, 6.0, 2.0]
+==== Part 4 ====
+Day 0:
+  5  3  0
+  4  1  2
+Day 1:
+  4  2  0
+  3  0  2
+Average at (0,0): 4.5   Expected: 4.5
+Average at (1,1): 0.5   Expected: 0.5</pre>
+
+<h2>Discussion</h2>
+<ul>
+<li>In <code>isSafe</code>, why must you check the row before <code>lake[row].length</code>? What does <code>&amp;&amp;</code> or an early <code>return</code> have to do with it?</li>
+<li>Which of your methods would break on a ragged lake? Which would still work?</li>
+<li>In PA4, which <code>Depth</code> method does the job of <code>isSafe</code>'s bounds check?</li>
+</ul>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-root="{{ root }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}{% if title != site.short %} · {{ site.short }}{% endif %} · {{ site.term }}</title>
+<meta name="description" content="{{ description | default(site.title ~ ', ' ~ site.term ~ ', Northern Kentucky University') }}">
+<link rel="icon" href="{{ root }}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}assets/site.css?v={{ version }}">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
+{% if noindex %}<meta name="robots" content="noindex">{% endif %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="{{ root }}"><img src="{{ root }}assets/nku-logo.jpg" alt="Northern Kentucky University" width="120" height="40"><span>{{ site.short }}</span></a>
+    <nav class="nav" aria-label="Site">
+      {% for label, href, key in nav %}<a href="{{ root }}{{ href }}"{% if key == section %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <button type="button" class="search-btn" data-open-palette aria-haspopup="dialog">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      Search<span class="sr-only"> weeks, assignments and topics</span> <kbd>Ctrl K</kbd>
+    </button>
+  </div>
+</header>
+{% block strip %}{% endblock %}
+<main id="main" tabindex="-1">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Office hours: {{ course.meta.office_hours }}</span>
+    <a href="{{ site.booking_url }}">Book time with {{ course.meta.instructor }}</a>
+    <a href="mailto:{{ course.meta.email }}">{{ course.meta.email }}</a>
+    <span>Canvas is the authoritative source for deadlines.</span>
+  </div>
+</footer>
+<dialog id="palette" class="palette" aria-labelledby="pal-label">
+  <form method="dialog">
+    <label id="pal-label" for="pal-input">Jump to a week, assignment or topic</label>
+    <input id="pal-input" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <ul id="pal-list" role="listbox" aria-label="Results"></ul>
+    <p class="hint-line"><span class="count" role="status"></span> · Arrow keys move, Enter opens, Esc closes</p>
+  </form>
+</dialog>
+<script src="{{ root }}assets/site.js?v={{ version }}" defer></script>
+</body>
+</html>

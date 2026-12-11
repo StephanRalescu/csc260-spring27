@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 Week 9 In-Class - The Bestiary Loader</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Week 9 In-Class Assignment</strong>
+  <span>Spring 2027 · Niflheim</span>
+</header>
+<main>
+
+<h1>In-Class Assignment: The Bestiary Loader</h1>
+<p><strong>Topic:</strong> file input and output · <strong>File:</strong> <code>BestiaryLoader.java</code> · <strong>Goes with:</strong> the lecture notebook <em>File IO (Saga Log and Save File)</em></p>
+
+<div class="scenario">
+<p>The skalds keep Niflheim's bestiary, the list of every known enemy, on a scroll. The game needs it as a file it can read, so that later in the semester enemies can come from <code>bestiary.csv</code> instead of being typed into the code.</p>
+</div>
+<p><strong>Instructions:</strong> complete Parts 1–4 in class, each right after the matching lecture section. <strong>Parts 5 and 6 are independent work, due before next class.</strong> <code>main</code> is given and runs every part; a part you haven't written yet prints nothing. Each method that opens a file is declared <code>throws FileNotFoundException</code>: leave that as it is (handling exceptions comes next lecture). Run the program from the folder where you want the files to appear.</p>
+
+<h2>Part 1 — Writing and reading a file</h2>
+<p class="hint">Begin after the lecture section on <code>File</code>, <code>Scanner</code>, and <code>PrintWriter</code>.</p>
+<p><strong>1a.</strong> <code>createBestiaryFile()</code> writes <code>bestiary.csv</code> with <code>PrintWriter</code>: this header line, then one enemy per line. Don't forget <code>close()</code>.</p>
+<pre aria-label="Contents of bestiary.csv" tabindex="0">name,hp,attack,defense,gold,xp
+Draugr,18,4,3,8,30
+Frost Wolf,12,5,1,4,25
+Troll,30,6,2,15,60
+Jotunn,60,8,4,100,300</pre>
+<p><strong>1b.</strong> <code>readAndPrint()</code> opens <code>bestiary.csv</code> with a <code>File</code> and a <code>Scanner</code> and prints every line.</p>
+
+<h2>Part 2 — Words and characters</h2>
+<p class="hint">Begin after the lecture section on characters, one at a time.</p>
+<p><strong>2a.</strong> <code>extractWords()</code>: a rune stone reads <code>"3 Draugr, 2 frost-wolves!! 1 TROLL... (the Jotunn sleeps)"</code>. Scan the string with <code>useDelimiter("[^A-Za-z]+")</code> and print each word on its own line.<br>
+<strong>2b.</strong> <code>countCharacterTypes()</code>: read <code>"Odin: 9 Worlds, 1 Tree"</code> one character at a time (<code>useDelimiter("")</code>) and count uppercase letters, lowercase letters, digits, and whitespace with the <code>Character</code> methods.</p>
+
+<h2>Part 3 — Lines and numbers</h2>
+<p class="hint">Begin after the lecture section on comma-separated values.</p>
+<p><code>parseBestiary()</code> reads <code>bestiary.csv</code>, <strong>skips the header line</strong>, and takes each line apart with a second <code>Scanner</code> using <code>useDelimiter(",")</code>. Print each enemy as in the expected output, then the total gold and total XP.</p>
+<p class="hint">"Frost Wolf" has a space in it. Why is that no problem with a comma delimiter?</p>
+
+<h2>Part 4 — Mixing <code>nextInt()</code> and <code>nextLine()</code></h2>
+<p class="hint">Begin after the lecture section on mixing <code>nextInt()</code> and <code>nextLine()</code>.</p>
+<p><strong>4a.</strong> <code>createKillsFile()</code> writes <code>kills.txt</code>: an enemy's name on one line and how many were slain on the next (Draugr 3, Frost Wolf 5, Troll 1).<br>
+<strong>4b.</strong> <code>readKills()</code> reads names with <code>nextLine()</code> and counts with <code>nextInt()</code>, and prints <code>Draugr: 3 slain</code>. Finish each number's line with an extra <code>nextLine()</code>.</p>
+
+<h2>Part 5 — Two scanners (independent work)</h2>
+<p><strong>5a.</strong> <code>createRaidsFile()</code> writes <code>raids.txt</code>:</p>
+<pre aria-label="Contents of raids.txt" tabindex="0">Astrid 12 5 20
+Sigrun the Bold 8
+Ulf Ironhand 3 3 9</pre>
+<p><strong>5b.</strong> <code>parseRaids()</code> reads each line with an outer scanner and tokenizes it with an inner one. Build the name from tokens until <code>hasNextInt()</code> is true, then add up the gold. Print <code>Astrid: 37 gold</code>.</p>
+
+<h2>Part 6 — A formatted report (independent work)</h2>
+<p><code>writeReport()</code> reads <code>bestiary.csv</code> and writes <code>bestiary_report.txt</code>: the table below, using <code>out.printf("%-12s%6d%6d%6d%n", ...)</code> for each enemy and <code>out.println</code> for the rule lines. Then it reads the report back and prints it, to check it.</p>
+
+<h2>Expected output</h2>
+<pre aria-label="Expected output of BestiaryLoader" tabindex="0">==== Part 1 ====
+name,hp,attack,defense,gold,xp
+Draugr,18,4,3,8,30
+Frost Wolf,12,5,1,4,25
+Troll,30,6,2,15,60
+Jotunn,60,8,4,100,300
+==== Part 2 ====
+Draugr
+frost
+wolves
+TROLL
+the
+Jotunn
+sleeps
+Uppercase: 3  Lowercase: 11  Digits: 2  Whitespace: 4
+==== Part 3 ====
+Draugr: 18 HP, attack 4, defense 3, 8 gold, 30 XP
+Frost Wolf: 12 HP, attack 5, defense 1, 4 gold, 25 XP
+Troll: 30 HP, attack 6, defense 2, 15 gold, 60 XP
+Jotunn: 60 HP, attack 8, defense 4, 100 gold, 300 XP
+Total gold: 127, total XP: 415
+==== Part 4 ====
+Draugr: 3 slain
+Frost Wolf: 5 slain
+Troll: 1 slain
+==== Part 5 ====
+Astrid: 37 gold
+Sigrun the Bold: 8 gold
+Ulf Ironhand: 15 gold
+==== Part 6 ====
+==============================
+Enemy           HP  Gold    XP
+==============================
+Draugr          18     8    30
+Frost Wolf      12     4    25
+Troll           30    15    60
+Jotunn          60   100   300
+------------------------------
+TOTAL                127   415</pre>
+
+<h2>Discussion</h2>
+<ul>
+<li>Run the program twice. Why is <code>bestiary.csv</code> the same after the second run, not twice as long?</li>
+<li>Delete <code>bestiary.csv</code>, comment out the call to <code>createBestiaryFile()</code>, and run again. What happens, and where? (Next lecture fixes this.)</li>
+<li>In Part 3, what would go wrong if an enemy's name contained a comma?</li>
+</ul>
+
+</main>
+</body>
+</html>

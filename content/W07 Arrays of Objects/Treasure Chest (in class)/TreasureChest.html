@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC260 Week 7 In-Class - The Treasure Chest</title>
+<style>
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1a1a1a;
+    max-width: 7.5in;
+    margin: 0 auto;
+    padding: 0.5in;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 600;
+    margin-bottom: 0.15in;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14pt;
+    font-weight: 600;
+    margin-top: 0.35in;
+    margin-bottom: 0.12in;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 0.05in;
+  }
+
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 0.25in;
+    margin-bottom: 0.08in;
+  }
+
+  .course-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.1in;
+  }
+
+  .course-header span {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  .student-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in 0.3in;
+    margin-bottom: 0.25in;
+    font-size: 10pt;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info > div {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .student-info label {
+    font-weight: 600;
+  }
+
+  .student-info .line {
+    border-bottom: 1px solid #595959;
+    flex: 1;
+    min-width: 0;
+    margin-left: 0.1in;
+  }
+
+  .scenario {
+    background: #f0f4f8;
+    border-left: 3px solid #3a7bd5;
+    padding: 0.15in 0.2in;
+    margin: 0.15in 0;
+    font-size: 10.5pt;
+  }
+
+  .fill-box {
+    border: 1.5px dashed #595959;
+    background: #fafbfc;
+    min-height: 1in;
+    padding: 0.15in;
+    margin: 0.1in 0 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .fill-box.tall {
+    min-height: 1.6in;
+  }
+
+  .fill-box.short {
+    min-height: 0.6in;
+  }
+
+  .fill-box-label {
+    font-size: 9pt;
+    color: #595959;
+    font-style: italic;
+    margin-bottom: 0.05in;
+  }
+
+  .hint {
+    font-size: 9.5pt;
+    color: #555;
+    margin: 0.05in 0;
+    padding-left: 0.15in;
+    border-left: 2px solid #ddd;
+  }
+
+  .concept-tag {
+    display: inline-block;
+    background: #e8eef5;
+    color: #2c5282;
+    font-size: 8.5pt;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 0.08in;
+    vertical-align: middle;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.06in 0.12in;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f0f0;
+    font-weight: 600;
+  }
+
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f0f0f0;
+    padding: 1px 4px;
+    border-radius: 2px;
+  }
+
+  pre {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 10pt;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.12in;
+    margin: 0.08in 0;
+    line-height: 1.5;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  ol, ul {
+    margin: 0.05in 0;
+    padding-left: 0.3in;
+  }
+
+  li {
+    margin-bottom: 0.04in;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .objectives {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    padding: 0.12in 0.18in;
+    margin: 0.1in 0;
+    font-size: 10.5pt;
+  }
+
+  .checklist {
+    list-style: none;
+    padding-left: 0.15in;
+  }
+
+  .checklist li::before {
+    content: "\2610  ";
+    font-size: 12pt;
+  }
+
+  .warning {
+    background: #fff8e6;
+    border-left: 3px solid #d4a017;
+    padding: 0.1in 0.15in;
+    margin: 0.1in 0;
+    font-size: 10pt;
+  }
+
+  .section-intro {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 0.1in;
+  }
+
+  /* ===== UML CLASS DIAGRAM STYLES ===== */
+
+  .uml-diagram {
+    width: 100%;
+    margin: 0.15in 0;
+    page-break-inside: avoid;
+  }
+
+  .uml-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .uml-row.children {
+    justify-content: space-evenly;
+  }
+
+  .uml-class {
+    border: 2px solid #333;
+    background: #fff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    min-width: 200px;
+    page-break-inside: avoid;
+  }
+
+  .uml-class.wide {
+    min-width: 280px;
+  }
+
+  .uml-class .uml-name {
+    border-bottom: 1.5px solid #333;
+    padding: 5px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #f5f5f5;
+  }
+
+  .uml-class .uml-name .uml-stereotype {
+    font-size: 8.5pt;
+    font-weight: 400;
+    font-style: normal;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .uml-class .uml-name.abstract-name {
+    font-style: italic;
+  }
+
+  .uml-class .uml-attrs {
+    border-bottom: 1.5px solid #333;
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods {
+    padding: 4px 10px;
+    min-height: 24px;
+  }
+
+  .uml-class .uml-methods .abstract-method {
+    font-style: italic;
+  }
+
+  .uml-connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    line-height: 0;
+  }
+
+  .uml-connector svg {
+    display: block;
+  }
+
+  /* Blank UML boxes for student fill-in */
+  .uml-class.blank-box {
+    min-width: 190px;
+  }
+
+  .uml-class.blank-box.wide {
+    min-width: 300px;
+  }
+
+  .uml-class .uml-attrs.writable,
+  .uml-class .uml-methods.writable {
+    min-height: 60px;
+  }
+
+  .uml-class .uml-attrs.writable-tall,
+  .uml-class .uml-methods.writable-tall {
+    min-height: 90px;
+  }
+
+  .uml-write-line {
+    border-bottom: 1px dotted #bbb;
+    height: 1.35em;
+    margin: 0;
+  }
+
+  /* UML Notation Reference Box */
+  .uml-ref {
+    border: 1px solid #ccc;
+    background: #f9fafb;
+    padding: 0.12in 0.18in;
+    margin: 0.12in 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .uml-ref h4 {
+    margin: 0 0 0.06in 0;
+    font-size: 11pt;
+  }
+
+  .uml-ref table {
+    font-size: 10pt;
+    margin: 0.06in 0;
+  }
+
+  .uml-ref td:first-child {
+    font-family: "Courier New", Courier, monospace;
+    white-space: nowrap;
+  }
+
+  .uml-mini {
+    border: 2px solid #333;
+    display: inline-block;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    line-height: 1.4;
+    vertical-align: top;
+    background: #fff;
+  }
+
+  .uml-mini div {
+    padding: 2px 8px;
+  }
+
+  .uml-mini div + div {
+    border-top: 1.5px solid #333;
+  }
+
+  @media print {
+    body {
+      padding: 0;
+    }
+    .fill-box, .uml-diagram, .uml-class, .uml-ref {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="course-header">
+  <strong>CSC 260 · Week 7 In-Class Assignment</strong>
+  <span>Spring 2027 · Niflheim</span>
+</header>
+<main>
+
+<h1>In-Class Assignment: The Treasure Chest</h1>
+<p><strong>Topic:</strong> common array algorithms on a partially filled array · <strong>Files:</strong> <code>TreasureChest.java</code>, <code>ChestTester.java</code> (given) · <strong>Goes with:</strong> the lecture notebook <em>Common Array Algorithms (Treasure Chest)</em></p>
+
+<div class="scenario">
+<p>Deep in the first depth, the hero finds a dwarf's treasure chest. It holds up to 10 gems, each worth some gold. Before the dwarf Andvari will buy it back, he wants to know what's inside, he'll pick out the worthless stones, and he takes a fee.</p>
+</div>
+<p><strong>Instructions:</strong> complete each part right after the matching lecture section. <code>addGem</code>, <code>getSize</code>, and <code>contents</code> are written for you. Don't change any header. After each part, run <code>ChestTester</code>: every actual value should equal its <code>Expected</code> value.</p>
+<p>The gems live in <code>int[] gems</code> (capacity 10), and <code>size</code> counts how many slots are in use. <strong>Every loop stops at <code>size</code>, never at <code>gems.length</code>.</strong></p>
+
+<h2>Part 1 — Sum, minimum, maximum, average</h2>
+<p class="hint">Begin after the lecture section on sum, minimum, and the most valuable item.</p>
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Returns</th></tr></thead>
+<tbody><tr><td><code>int total()</code></td><td>the sum of the gems</td></tr><tr><td><code>int smallest()</code></td><td>the smallest gem, or 0 if the chest is empty</td></tr><tr><td><code>int largest()</code></td><td>the largest gem, or 0 if the chest is empty</td></tr><tr><td><code>double average()</code></td><td>the average gem value, or 0.0 if the chest is empty</td></tr></tbody>
+</table>
+<p class="hint">Start the minimum and maximum with <code>gems[0]</code>, not 0. Reuse <code>total()</code> in <code>average()</code>, and watch out for integer division.</p>
+
+<h2>Part 2 — Removing</h2>
+<p class="hint">Begin after the lecture section on removing elements and filtering.</p>
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Does</th></tr></thead>
+<tbody><tr><td><code>boolean removeAt(int pos)</code></td><td>removes the gem at <code>pos</code> (0-based) by moving the <strong>last</strong> gem into its place (a chest has no order). Returns <code>false</code> and changes nothing if <code>pos</code> isn't a used slot.</td></tr><tr><td><code>int removeAllBelow(int threshold)</code></td><td>removes every gem worth <strong>less than</strong> <code>threshold</code>, keeping the others in their order. Returns how many it removed. One pass, two indexes, as in the lecture's <code>removeKind</code>.</td></tr></tbody>
+</table>
+
+<h2>Part 3 — Combining building blocks</h2>
+<p class="hint">Begin after the lecture section on the jarl's arena.</p>
+<p><code>int appraise()</code> returns Andvari's offer: the total <strong>minus the smallest gem</strong>, which he keeps as his fee. An empty chest is worth 0. This is one line if you reuse Part 1.</p>
+
+<h2>Part 4 — Discovering an algorithm</h2>
+<p class="hint">Begin after the lecture section on changing the watch. Finish at home if you need to.</p>
+<p><code>void swapHalves()</code> swaps the first and second halves of the chest. With an <strong>odd</strong> size, the middle gem stays where it is:</p>
+<pre aria-label="swapHalves examples" tabindex="0">[1, 2, 3, 4, 5, 6]     becomes  [4, 5, 6, 1, 2, 3]
+[1, 2, 3, 4, 5, 6, 7]  becomes  [5, 6, 7, 4, 1, 2, 3]</pre>
+<p class="hint">Act it out with 7 coins. How many swaps are there? At which index does the second half start when there is a middle gem? Write that index in terms of <code>size</code>.</p>
+
+<h2>Expected output of ChestTester</h2>
+<pre aria-label="Expected output of ChestTester" tabindex="0">==== Part 1 ====
+Chest: [30, 12, 45, 7, 20, 12, 50]
+Total: 176   Expected: 176
+Smallest: 7   Expected: 7
+Largest: 50   Expected: 50
+Average: 25.14   Expected: 25.14
+Empty chest: 0, 0, 0.0   Expected: 0, 0, 0.0
+==== Part 2 ====
+removeAt(1): true -&gt; [30, 50, 45, 7, 20, 12]   Expected: true -&gt; [30, 50, 45, 7, 20, 12]
+removeAt(6): false   Expected: false
+removeAllBelow(15): 2 -&gt; [30, 50, 45, 20]   Expected: 2 -&gt; [30, 50, 45, 20]
+==== Part 3 ====
+Appraise: 125   Expected: 125
+Appraise empty: 0   Expected: 0
+==== Part 4 ====
+Even: [4, 5, 6, 1, 2, 3]   Expected: [4, 5, 6, 1, 2, 3]
+Odd: [5, 6, 7, 4, 1, 2, 3]   Expected: [5, 6, 7, 4, 1, 2, 3]
+One gem: [9]   Expected: [9]</pre>
+
+<h2>Discussion</h2>
+<ul>
+<li>Why does <code>removeAt</code> move the last gem instead of shifting everything left? When would shifting be the right choice?</li>
+<li>After <code>removeAllBelow(15)</code>, the array still has 10 slots. What changed, and what's in slots 4 to 9?</li>
+<li>Your <code>swapHalves</code> works for 6 and 7 gems. Does it work for 0 and 1? Why?</li>
+</ul>
+
+</main>
+</body>
+</html>

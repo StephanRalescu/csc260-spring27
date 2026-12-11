@@ -1,0 +1,13 @@
+{% extends "base.html.j2" %}
+{% block main %}
+<div class="page-head"><div class="wrap">
+  <p class="eyebrow">Week {{ week.n }} · {{ kind }} · read-only view</p>
+  <h1>{{ title }}</h1>
+  <p class="lede">Predict what each cell prints, then run it yourself: outputs are not shown here. Open the notebook in Jupyter with the Java kernel to run the code.</p>
+  {% if stripped %}<p class="tile gold"><strong>The answer keys are not in this copy.</strong> Where the notebook says you can open an answer key, your instructor shares it in class or on Canvas.</p>{% endif %}
+  <p class="btns no-print"><a class="btn primary" href="{{ root }}{{ file.url }}" download="{{ file.name }}">Download {{ file.name }} ({{ file.size }})</a> <a class="btn" href="{{ root }}weeks/{{ '%02d' % week.n }}/">Week {{ week.n }} page</a></p>
+</div></div>
+<div class="wrap"><article class="nb">
+{{ body | safe }}
+</article></div>
+{% endblock %}
