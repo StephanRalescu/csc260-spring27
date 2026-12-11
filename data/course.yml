@@ -196,7 +196,7 @@ weeks:
     zybook: "Ch 9 (polymorphism)"
     activities:
       - "Add a Monster"
-    due_text: "PA6 due Sun. Apr. 11"
+    due_text: "PA6 due Sun. Apr. 11 (no late submissions)"
   - n: 13
     kind: "week"
     start: "2027-04-12"
@@ -320,8 +320,9 @@ events:
     what: "PA6"
     date: "2027-04-11"
     week: 12
-    text: "PA6 due Sun. Apr. 11"
+    text: "PA6 due Sun. Apr. 11 (no late submissions)"
     time: "11:59 p.m. ET"
+    no_late: true
   - kind: "release"
     what: "PA7"
     date: "2027-04-12"
