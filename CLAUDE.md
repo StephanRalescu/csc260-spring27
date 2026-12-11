@@ -6,9 +6,15 @@ https://stephanralescu.github.io/csc260-spring27/. Anyone can read everything in
 The course files live in `~/Liminal/Teaching/Courses/CSC260/Spring27/`. That folder is the
 master copy. This repo holds only public copies of some of those files, made by `tools/sync.py`.
 
+Claude Code makes Stephan's changes to the course files. Do that work from the parent folder
+`~/Liminal/Teaching/Courses/CSC260/`, whose `CLAUDE.md` has the rules for editing course files.
+That file's master copy is `tools/claude/CSC260_CLAUDE.md` in this repo. This file covers only
+the site.
+
 ## Hard rules
 
-- **Never edit, move or delete anything in `Spring27/`.** Only read it, and only through `tools/sync.py`.
+- **From inside this repo, never edit, move or delete anything in `Spring27/`.** Course-file changes
+  follow the parent folder's `CLAUDE.md`. The site reads `Spring27/` only through `tools/sync.py`.
 - **Never copy course files into this repo by hand.** Only `tools/sync.py` puts files in `content/`,
   because it applies the deny-list in `tools/denylist.py`.
 - **Never weaken the deny-list to make something publish.** Never commit any of the following:
