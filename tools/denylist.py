@@ -10,6 +10,7 @@ import re
 
 DENY = [
     (r"(^|/)_superseded(/|$)", "superseded files"),
+    (r"(^|/)_canvas_upload(/|$)", "Canvas upload copies"),
     (r"(^|/)CSC299(/|$)", "CSC 299 independent study"),
     (r"(^|/)grading(/|$)", "grader and hidden-run inputs"),
     (r"(^|/)instructor[^/]*(/|$)", "instructor folders"),
