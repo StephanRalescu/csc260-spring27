@@ -1,0 +1,30 @@
+# Kit files held off the public site until their release date (12:00 a.m. America/New_York).
+# The files live in the private repo StephanRalescu/csc260-spring27-holdback, at these paths.
+# tools/sync.py copies them there instead of into content/; tools/build.py publishes each one
+# from its release date on, and fails if one shows up early. Keep the format exactly:
+# a "- path:" line in double quotes, then a "  release:" line with a YYYY-MM-DD date.
+
+- path: "W06 Objects Continued/PA3 Enemy/given/Encounter.java"
+  release: 2027-02-18
+- path: "W07 Arrays of Objects/PA4 The First Depth/given/Enemy.java"
+  release: 2027-03-04
+- path: "W09 File IO and Exceptions/PA5 Save the Depth/given/Enemy.java"
+  release: 2027-03-04
+- path: "W09 File IO and Exceptions/PA5 Save the Depth/given/Room.java"
+  release: 2027-03-18
+- path: "W09 File IO and Exceptions/PA5 Save the Depth/given/Depth.java"
+  release: 2027-03-18
+- path: "W13 Interfaces/PA7 The Final Descent/given/Room.java"
+  release: 2027-03-18
+- path: "W13 Interfaces/PA7 The Final Descent/given/Depth.java"
+  release: 2027-03-18
+- path: "W13 Interfaces/PA7 The Final Descent/given/DepthFiles.java"
+  release: 2027-04-01
+- path: "W13 Interfaces/PA7 The Final Descent/given/Draugr.java"
+  release: 2027-04-12
+- path: "W13 Interfaces/PA7 The Final Descent/given/FrostWolf.java"
+  release: 2027-04-12
+- path: "W13 Interfaces/PA7 The Final Descent/given/Troll.java"
+  release: 2027-04-12
+- path: "W13 Interfaces/PA7 The Final Descent/given/EnemyFactory.java"
+  release: 2027-04-12

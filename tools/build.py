@@ -26,6 +26,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import holdback  # noqa: E402
 from denylist import denied, denied_text  # noqa: E402
 from render import add_replays, code_block, convert_handout, render_notebook  # noqa: E402
 
@@ -43,6 +44,27 @@ walkthroughs = yaml.safe_load(open(os.path.join(DATA, "walkthroughs.yml"))) or {
 # Notebooks that sync.py published without their answer-key cells (it lists them in data/stripped.txt).
 _sp = os.path.join(REPO, "data", "stripped.txt")
 STRIPPED = set(open(_sp).read().split("\n")) - {""} if os.path.exists(_sp) else set()
+
+# Kit files held off the site until their release date (data/holdback.yml; see tools/holdback.py).
+# RELEASED ones are read from the private holdback repo; PENDING ones are left out and listed as
+# "Available <date>".
+NOW = holdback.now()
+RELEASED, PENDING = holdback.split(holdback.load(), NOW)
+HOLD_DIR = holdback.directory()
+if RELEASED:
+    if not HOLD_DIR:
+        raise SystemExit(f"{len(RELEASED)} held files are released as of {NOW:%Y-%m-%d %H:%M %Z}, but the holdback "
+                         "repo isn't here. Set HOLDBACK_DIR or clone it beside this repo.")
+    _missing = [p for p in RELEASED if not os.path.isfile(os.path.join(HOLD_DIR, p))]
+    if _missing:
+        raise SystemExit("Released files missing from the holdback repo:\n  " + "\n  ".join(_missing))
+
+
+def source(rel):
+    """Where a content path's bytes come from: content/, or the holdback repo once released."""
+    if rel in PENDING:
+        raise SystemExit(f"Refusing to publish {rel}: held until {PENDING[rel]}")
+    return os.path.join(HOLD_DIR, rel) if rel in RELEASED else os.path.join(CONTENT, rel)
 
 NAV = [("Schedule", "schedule/", "schedule"), ("Assignments", "assignments/", "assignments"),
        ("Syllabus", "syllabus/", "syllabus"), ("Grading", "grading/", "grading"),
@@ -139,7 +161,7 @@ def publish_file(src_rel, dest_dir):
     why = denied(src_rel)
     if why:
         raise SystemExit(f"Refusing to publish {src_rel}: {why}")
-    src = os.path.join(CONTENT, src_rel)
+    src = source(src_rel)
     name = os.path.basename(src_rel)
     rel = f"files/{dest_dir}/{name}"
     data = open(src, "rb").read()
@@ -160,7 +182,7 @@ def publish_zip(members, dest_dir, zip_name, folder):
             seen.add(arc)
             info = zipfile.ZipInfo(f"{folder}/{arc}", date_time=(2027, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
-            z.writestr(info, open(os.path.join(CONTENT, src_rel), "rb").read())
+            z.writestr(info, open(source(src_rel), "rb").read())
     rel = f"files/{dest_dir}/{zip_name}"
     write(rel, buf.getvalue())
     return dict(url=url_quote(rel), name=zip_name, size=size_label(len(buf.getvalue())))
@@ -204,6 +226,8 @@ def folder_files(rel, sub):
             for f in sorted(files):
                 full = os.path.join(root, f)
                 out.append(os.path.relpath(full, CONTENT).replace(os.sep, "/"))
+    prefix = f"{rel}/{sub}/" if sub else f"{rel}/"
+    out += [p for p in RELEASED if p.startswith(prefix)]
     return sorted(out)
 
 
@@ -383,12 +407,19 @@ def main():
             page = next(f for f in os.listdir(os.path.join(CONTENT, folder)) if f.endswith(".html"))
             url = f"assignments/{code.lower()}/"
             members = [(r, r.split("/starter/", 1)[1]) for r in folder_files(folder, "starter")]
-            members += [(r, r.split("/given/", 1)[1]) for r in folder_files(folder, "given")]
+            waiting = [r for r in PENDING if r.startswith(f"{folder}/given/")]
+            members += [(r, r.split("/given/", 1)[1]) for r in sorted(folder_files(folder, "given") + waiting)]
             pslug = code.lower()
-            zi = publish_zip(members, pslug, f"{code}-files.zip", f"{code}-{slugify(os.path.basename(folder)[4:])}")
-            downloads = [dict(url=zi["url"], name=zi["name"], label=f"All {code} files (zip, {zi['size']})")]
+            zi = publish_zip([m for m in members if m[0] not in PENDING], pslug, f"{code}-files.zip",
+                             f"{code}-{slugify(os.path.basename(folder)[4:])}")
+            later = f"; {len(waiting)} given file{'s' if len(waiting) > 1 else ''} not available yet" if waiting else ""
+            downloads = [dict(url=zi["url"], name=zi["name"], label=f"All {code} files (zip, {zi['size']}{later})")]
             for src_rel, arc in members:
                 where = "starter" if "/starter/" in src_rel else "given"
+                if src_rel in PENDING:
+                    downloads.append(dict(url=None, name=os.path.basename(arc),
+                                          label=f"Given: {arc}. Available {fmt_long(PENDING[src_rel])}"))
+                    continue
                 f = publish_file(src_rel, f"{pslug}/{where}/{os.path.dirname(arc)}".rstrip("/"))
                 downloads.append(dict(url=f["url"], name=f["name"],
                                       label=f"{'Starter' if where == 'starter' else 'Given'}: {arc} ({f['size']})"))
@@ -687,6 +718,7 @@ def main():
             hit = denied_text(open(p, encoding="utf-8", errors="replace").read())
             if hit:
                 problems.append((rel, hit))
+    problems += held_problems()
     # date audit: every "Weekday, Month D" written in a published page must name the right weekday in 2027
     date_rx = re.compile(r"\b(" + "|".join(DAYS_LONG) + r"),? (" + "|".join(MONTHS_LONG) + r") (\d{1,2})\b")
     known = {e["date"] for e in events} | {u["date"] for u in course["university_dates"]}
@@ -714,6 +746,52 @@ def main():
     print(f"Built {len(written)} files into _site/ ({len([w for w in written if w.endswith('.html')])} pages).")
     print(f"Replays: {len(replay_report)} (details in reports/replays.txt).")
     print("Deny-list check over _site/: passed.")
+    print(f"Held files as of {NOW:%Y-%m-%d %H:%M %Z}: {len(RELEASED)} released, {len(PENDING)} still held; "
+          f"none of the held ones is in _site/ or in the repo"
+          + (" (checked by path and SHA-256)." if HOLD_DIR else " (checked by path only: no holdback repo)."))
+
+
+def held_problems():
+    """Held files that appear before their release time: in _site/ (as a file or inside a zip) or
+    among this repo's tracked files. Matched by path, and by the SHA-256 of the holdback repo's copy,
+    so a copy under another name is caught too."""
+    problems = []
+    tracked = [t for t in subprocess.run(["git", "-C", REPO, "ls-files", "-z"], capture_output=True, text=True,
+                                         check=True).stdout.split("\0") if t]
+    for rel, day in PENDING.items():
+        if f"content/{rel}" in tracked or os.path.exists(os.path.join(CONTENT, rel)):
+            problems.append((f"content/{rel}", f"held until {day}"))
+        m = re.search(r"/(PA\d) [^/]+/given/(.+)$", rel)
+        if m and os.path.exists(os.path.join(OUT, "files", m.group(1).lower(), "given", m.group(2))):
+            problems.append((f"files/{m.group(1).lower()}/given/{m.group(2)}", f"held until {day}"))
+    if not HOLD_DIR:
+        print("WARNING: the holdback repo isn't here, so held files were checked by path only, not by content.")
+        return problems
+    hashes = {}
+    for rel, day in PENDING.items():
+        p = os.path.join(HOLD_DIR, rel)
+        if not os.path.isfile(p):
+            problems.append((rel, "missing from the holdback repo"))
+            continue
+        hashes[holdback.sha256(open(p, "rb").read())] = (rel, day)
+
+    def look(where, data):
+        hit = hashes.get(holdback.sha256(data))
+        if hit:
+            problems.append((where, f"is a copy of {hit[0]}, held until {hit[1]}"))
+
+    for rel in sorted(set(written)):
+        data = open(os.path.join(OUT, rel), "rb").read()
+        look(f"_site/{rel}", data)
+        if rel.endswith(".zip"):
+            with zipfile.ZipFile(io.BytesIO(data)) as z:
+                for name in z.namelist():
+                    look(f"_site/{rel} > {name}", z.read(name))
+    for t in tracked:
+        p = os.path.join(REPO, t)
+        if os.path.isfile(p):
+            look(t, open(p, "rb").read())
+    return problems
 
 
 def build_canvas_kit(render, pages, weeks, pas):

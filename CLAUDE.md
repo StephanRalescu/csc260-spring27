@@ -37,6 +37,11 @@ the site.
 2. `python3 tools/sync.py`. Read its summary: files copied, excluded by reason, events found.
    - If it stops with a date error, report the error word for word. It means the syllabus has a
      wrong weekday or a misplaced event, and the fix belongs in the syllabus, not here.
+   - The kit files in `data/holdback.yml` go to the private repo's clone,
+     `../csc260-spring27-holdback`, not to `content/`. If sync says that clone has changes, list
+     them for Stephan. After his OK, commit and push it along with this repo. The daily
+     `release.yml` workflow publishes each held file on its release date; never put one in
+     `content/` or anywhere else in this repo.
 3. Review the changes with `git status` and `git diff --stat`. Then show Stephan a short summary:
    - files added, changed and removed under `content/`, by week;
    - every change in `data/course.yml`, shown as old value → new value;
@@ -67,6 +72,8 @@ day, or `?embed=1` to see a page as Canvas shows it.
 ## Where things are
 
 - `data/site.yml`: booking link, site address, the three depths on the home page (no dates)
+- `data/holdback.yml`: the kit files held off the site and their release dates. Dry run:
+  `SITE_NOW=2027-02-18T00:01 python3 tools/holdback.py`
 - `data/replays.yml`: prompt patterns used to highlight typed input in PA7 and the Battle Log
   Analyzer runs
 - `data/walkthroughs.yml`: the Week 4 step-through. It points at notebook cells, and the build

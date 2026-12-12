@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:  # release.yml runs this same build every day, to publish held files on their dates
 
 permissions:
   contents: read
@@ -17,10 +18,25 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HOLDBACK_TOKEN: ${{ secrets.HOLDBACK_TOKEN }}
+      HOLDBACK_DIR: holdback
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      # The held kit files (data/holdback.yml) live in a private repo. The build publishes each one
+      # from its release date and fails if one would appear earlier. Without the token, the build
+      # still works until the first release date, checking held files by path only.
+      - name: Get the held files (private repo)
+        if: env.HOLDBACK_TOKEN != ''
+        uses: actions/checkout@v7
+        with:
+          repository: StephanRalescu/csc260-spring27-holdback
+          token: ${{ secrets.HOLDBACK_TOKEN }}
+          path: holdback
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -52,12 +68,12 @@ jobs:
 
       - name: Keep the reports with the run
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: reports
           path: reports/
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -69,4 +85,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

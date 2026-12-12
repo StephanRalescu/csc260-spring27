@@ -7,7 +7,8 @@ Run it on the Mac after changing a course file:
     python3 tools/sync.py /path/to/Spring27    # or another copy of the folder
 
 It never writes to the course folder. It
-  1. copies every file that the deny-list allows and the site uses into content/,
+  1. copies every file that the deny-list allows and the site uses into content/, except the
+     files in data/holdback.yml, which go to the private holdback repo's clone instead,
   2. removes answer-key cells from notebooks (the W10 design notebook has four),
   3. writes data/course.yml (every date, deadline and weight) from the syllabus .docx,
   4. writes data/sample_inputs.json: the typed input of each PA's *sample* runs, read from
@@ -23,6 +24,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import zipfile
 import xml.etree.ElementTree as ET
@@ -30,6 +32,7 @@ import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import holdback  # noqa: E402
 from denylist import denied, denied_text  # noqa: E402
 
 DEFAULT_SRC = os.path.expanduser("~/Liminal/Teaching/Courses/CSC260/Spring27")
@@ -64,7 +67,8 @@ def strip_answer_cells(nb_text):
     return json.dumps(nb, ensure_ascii=False, indent=1) + "\n", removed
 
 
-def copy_public(src, dst):
+def copy_public(src, dst, held, hold_dir):
+    """held: {path: release date}. Those files go to hold_dir (the private holdback repo), not dst."""
     published, excluded, notes = [], [], []
     if os.path.isdir(dst):
         shutil.rmtree(dst)
@@ -82,6 +86,12 @@ def copy_public(src, dst):
                 why = "not used by the site"
             if why:
                 excluded.append((rel, why))
+                continue
+            if rel in held:
+                out = os.path.join(hold_dir, rel)
+                os.makedirs(os.path.dirname(out), exist_ok=True)
+                shutil.copy2(full, out)
+                excluded.append((rel, f"held until {held[rel].isoformat()}"))
                 continue
             out = os.path.join(dst, rel)
             os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -355,7 +365,15 @@ def main():
     if not os.path.isfile(os.path.join(src, "CSC260_Spring27_Syllabus_Ralescu.docx")):
         raise SystemExit(f"Not the course folder: {src}")
     content = os.path.join(REPO, "content")
-    published, excluded, notes = copy_public(src, content)
+    held = holdback.load()
+    hold_dir = holdback.directory()
+    if not hold_dir:
+        raise SystemExit("The holdback repo isn't cloned. Run, beside this repo:\n"
+                         "  git clone https://github.com/StephanRalescu/csc260-spring27-holdback.git")
+    missing = [p for p in held if not os.path.isfile(os.path.join(src, p))]
+    if missing:
+        raise SystemExit("data/holdback.yml lists files that aren't in the course folder:\n  " + "\n  ".join(missing))
+    published, excluded, notes = copy_public(src, content, held, hold_dir)
 
     course = parse_syllabus(os.path.join(src, "CSC260_Spring27_Syllabus_Ralescu.docx"))
     os.makedirs(os.path.join(REPO, "data"), exist_ok=True)
@@ -382,9 +400,18 @@ def main():
     print(f"Copied {len(published)} files into content/.")
     for n in notes:
         print("  " + n)
-    print(f"Excluded {len(excluded)} files (full list in reports/excluded.txt, not committed):")
+    print(f"Excluded {len(excluded) - len(held)} files (full list in reports/excluded.txt, not committed):")
     for why, n in sorted(by_reason.items(), key=lambda x: -x[1]):
-        print(f"  {n:4d}  {why}")
+        if not why.startswith("held until"):
+            print(f"  {n:4d}  {why}")
+    print(f"Held {len(held)} files until their release date (copied to {hold_dir}, not content/):")
+    for rel, why in excluded:
+        if why.startswith("held until"):
+            print(f"  {why}  {rel}")
+    changed = subprocess.run(["git", "-C", hold_dir, "status", "--porcelain"], capture_output=True, text=True).stdout
+    if changed.strip():
+        print("  The holdback repo has changes. Commit and push it before the site's next build:")
+        print(f"    git -C {hold_dir!r} add -A && git -C {hold_dir!r} commit -m 'Sync held files' && git -C {hold_dir!r} push")
     print(f"Wrote data/course.yml: {len([w for w in course['weeks'] if w['kind'] == 'week'])} weeks, "
           f"{len(course['events'])} dated events, weights {course['weights']}.")
     print(f"Wrote data/sample_inputs.json: sample runs for {', '.join(sorted(inputs))} (hidden runs not read).")

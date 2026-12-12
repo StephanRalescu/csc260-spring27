@@ -1,0 +1,33 @@
+name: Release held files on their dates
+
+# Every day at 05:15 UTC (00:15 New York time in winter, 01:15 after DST starts), rebuild and
+# redeploy the site with the same build as a push (pages.yml). Each held file in data/holdback.yml
+# goes live on the first run after 12:00 a.m. on its release date. It commits nothing, so running
+# it again gives the same site.
+on:
+  schedule:
+    - cron: "15 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keepalive:
+    # GitHub turns off a public repo's scheduled workflows after 60 days without repository
+    # activity. Re-enabling this workflow on every run keeps the schedule on.
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  publish:
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    secrets: inherit
