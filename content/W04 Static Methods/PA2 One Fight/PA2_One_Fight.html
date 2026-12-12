@@ -374,6 +374,7 @@
       break-inside: avoid;
     }
   }
+  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 .35em; }
 </style>
 </head>
 <body>
@@ -409,27 +410,27 @@
 <div class="warning"><strong>Due:</strong> Sunday, February 14, 2027, 11:59 pm ET. Submit <code>OneFight.java</code> on Canvas. Output must match the sample runs <strong>exactly</strong>. The grader also calls your methods directly, so keep every method header exactly as given.</div>
 
 <h2>Files</h2>
-<table>
+<table><caption>Files</caption>
 <thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
 <tbody><tr><td><code>Dice.java</code></td><td><strong>Given. Don't change it.</strong> <code>Dice.setSeed(seed)</code> restarts the dice; <code>Dice.roll(6)</code> returns 1–6. The same seed always gives the same rolls, so every fight can be replayed exactly.</td></tr><tr><td><code>OneFight.java</code></td><td>Your file. The starter has the constants and every method header, with placeholder bodies.</td></tr></tbody>
 </table>
 <p class="hint">If you'd like to start from a working PA1, the PA1 checkpoint solution is posted on Canvas. Nothing from PA1 is required here.</p>
 
 <h2>The rules</h2>
-<table>
+<table><caption>The rules</caption>
 <thead><tr><th scope="col">Rule</th><th scope="col">Value</th></tr></thead>
 <tbody><tr><td>Hero base HP / attack / defense</td><td>30 / 5 / 2, plus 4 training points (attack points chosen; the rest go to defense)</td></tr><tr><td>Draugr HP / attack / defense / gold</td><td>18 / 4 / 3 / 8</td></tr><tr><td>Damage per hit</td><td><code>max(1, attack + roll - defense)</code>, and <strong>doubled</strong> if the roll is 6 (a critical hit)</td></tr><tr><td>Healing Mead</td><td>the hero starts with 1; it heals 10 HP, never above max HP</td></tr><tr><td>Turn order</td><td>the hero acts first; then, if the Draugr is still standing, it attacks</td></tr></tbody>
 </table>
 
 <h2>Part 1 — Combat math <span class="concept-tag">RETURN VALUES</span></h2>
-<table>
+<table><caption>Part 1 — Combat math</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Returns</th><th scope="col">Example</th></tr></thead>
 <tbody><tr><td><code>int damage(int attack, int roll, int defense)</code></td><td>damage from one hit, using the rule above</td><td><code>damage(5, 4, 3)</code> → 6; <code>damage(7, 6, 3)</code> → 20</td></tr><tr><td><code>int applyDamage(int hp, int damage)</code></td><td>HP left; never below 0</td><td><code>applyDamage(5, 9)</code> → 0</td></tr><tr><td><code>boolean isDefeated(int hp)</code></td><td><code>true</code> when HP has reached 0</td><td><code>isDefeated(0)</code> → true</td></tr><tr><td><code>int heal(int hp, int maxHp, int amount)</code></td><td>HP after healing; never above maxHp</td><td><code>heal(27, 30, 10)</code> → 30</td></tr></tbody>
 </table>
 <p class="hint">Test each method before moving on. A one-line test in <code>main</code> such as <code>System.out.println(damage(7, 6, 3));</code> is enough. Delete it afterwards.</p>
 
 <h2>Part 2 — Display <span class="concept-tag">VOID VS. VALUE</span></h2>
-<table>
+<table><caption>Part 2 — Display</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Does</th></tr></thead>
 <tbody><tr><td><code>String hpBar(int hp, int maxHp)</code></td><td><strong>returns</strong> a bar of 10 characters between brackets: <code>hp * 10 / maxHp</code> <code>#</code> characters, the rest <code>-</code>. <code>hpBar(17, 30)</code> → <code>[#####-----]</code></td></tr><tr><td><code>void printStatus(String name, int hp, int maxHp)</code></td><td><strong>prints</strong> one line with the format <code>"%-8s %s %d/%d%n"</code>, using <code>hpBar</code></td></tr></tbody>
 </table>
@@ -438,7 +439,7 @@
 <p><code>String readCommand(Scanner in)</code> prints <code>Your move (attack/drink): </code>, reads one word with <code>in.next()</code>, and accepts <code>attack</code> or <code>drink</code> in any capitalization. For anything else it prints <code>Unknown command.</code> and asks again. It returns the command in lowercase.</p>
 
 <h2>Part 4 — Turns <span class="concept-tag">PASS BY VALUE</span></h2>
-<table>
+<table><caption>Part 4 — Turns</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Does</th></tr></thead>
 <tbody><tr><td><code>int heroAttacks(int heroAttack, int enemyHp)</code></td><td>rolls <code>Dice.roll(6)</code>, computes the damage against the Draugr's defense, prints the result, and <strong>returns the enemy's new HP</strong></td></tr><tr><td><code>int enemyAttacks(int heroDefense, int heroHp)</code></td><td>the same for the Draugr's attack on the hero; <strong>returns the hero's new HP</strong></td></tr></tbody>
 </table>
@@ -594,7 +595,7 @@ The Draugr rolls 3 and hits you for 3.
 *** Sigurd has fallen in Niflheim. ***</pre>
 
 <h2>Grading (100 points)</h2>
-<table>
+<table><caption>Grading (100 points)</caption>
 <thead><tr><th scope="col">Part</th><th scope="col">Points</th><th scope="col">How it's checked</th></tr></thead>
 <tbody><tr><td>Output matches the 3 sample runs + 2 hidden runs</td><td>45</td><td>autograder (9 points per run)</td></tr><tr><td>Required methods return the right values</td><td>20</td><td>autograder calls <code>damage</code>, <code>applyDamage</code>, <code>isDefeated</code>, <code>heal</code>, <code>hpBar</code>, <code>heroAttacks</code>, <code>enemyAttacks</code> directly</td></tr><tr><td>Code quality: <code>main</code> reads as an outline; no formulas repeated; constants used</td><td>10</td><td>instructor review</td></tr><tr><td>Oral review</td><td>25</td><td>a 5-minute conversation about your code</td></tr></tbody>
 </table>

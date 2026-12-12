@@ -379,6 +379,7 @@
       break-inside: avoid;
     }
   }
+  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 .35em; }
 </style>
 </head>
 <body>
@@ -398,7 +399,7 @@
 
 <h2>Part 1 — Creating and printing a 2D array</h2>
 <p class="hint">Begin after the lecture section on visiting every element with nested loops.</p>
-<table>
+<table><caption>Part 1 — Creating and printing a 2D array</caption>
 <thead><tr><th scope="col"></th><th scope="col">Col 0</th><th scope="col">Col 1</th><th scope="col">Col 2</th><th scope="col">Col 3</th><th scope="col">Col 4</th></tr></thead>
 <tbody><tr><td>Row 0</td><td>5</td><td>3</td><td>0</td><td>2</td><td>6</td></tr><tr><td>Row 1</td><td>4</td><td>1</td><td>2</td><td>5</td><td>7</td></tr><tr><td>Row 2</td><td>6</td><td>0</td><td>3</td><td>4</td><td>2</td></tr><tr><td>Row 3</td><td>8</td><td>5</td><td>6</td><td>1</td><td>3</td></tr></tbody>
 </table>
@@ -407,7 +408,7 @@
 
 <h2>Part 2 — Dimensions, rows, columns, and staying on the ice</h2>
 <p class="hint">Begin after the lecture section on neighbors and staying inside the grid.</p>
-<table>
+<table><caption>Part 2 — Dimensions, rows, columns, and staying on the ice</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Returns</th></tr></thead>
 <tbody><tr><td><code>int rowCount(int[][] lake)</code></td><td>the number of rows</td></tr><tr><td><code>int colCount(int[][] lake, int row)</code></td><td>the number of columns in that row</td></tr><tr><td><code>double rowAverage(int[][] lake, int row)</code></td><td>the average thickness along one row</td></tr><tr><td><code>int colTotal(int[][] lake, int col)</code></td><td>the total thickness down one column</td></tr><tr><td><code>boolean isSafe(int[][] lake, int row, int col)</code></td><td><code>true</code> if <code>(row, col)</code> is on the lake <strong>and</strong> the ice there is at least <code>SAFE</code>. Off the lake is <code>false</code>, never an exception.</td></tr><tr><td><code>int countSafe(int[][] lake)</code></td><td>how many places are safe. Reuse <code>isSafe</code>.</td></tr></tbody>
 </table>
@@ -415,7 +416,7 @@
 <h2>Part 3 — Ragged arrays</h2>
 <p class="hint">Begin after the lecture section on ragged arrays.</p>
 <p>Under the lake run ice tunnels of different lengths. Each row is one tunnel:</p>
-<table>
+<table><caption>Part 3 — Ragged arrays</caption>
 <thead><tr><th scope="col">Tunnel</th><th scope="col">Ice in each stretch</th></tr></thead>
 <tbody><tr><td>0</td><td>4, 2</td></tr><tr><td>1</td><td>3, 3, 5, 1</td></tr><tr><td>2</td><td>6</td></tr><tr><td>3</td><td>2, 2, 2</td></tr></tbody>
 </table>
@@ -427,7 +428,7 @@
 <h2>Part 4 — Three dimensions</h2>
 <p class="hint">Begin after the lecture section on three-dimensional arrays. Finish at home if you need to.</p>
 <p>The scouts measured one corner of the lake (2 rows × 3 columns) on two days. A thaw came on day 1:</p>
-<table>
+<table><caption>Part 4 — Three dimensions</caption>
 <thead><tr><th scope="col">Day</th><th scope="col">Row 0</th><th scope="col">Row 1</th></tr></thead>
 <tbody><tr><td>0</td><td>5, 3, 0</td><td>4, 1, 2</td></tr><tr><td>1</td><td>4, 2, 0</td><td>3, 0, 2</td></tr></tbody>
 </table>

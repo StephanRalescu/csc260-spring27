@@ -379,6 +379,7 @@
       break-inside: avoid;
     }
   }
+  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 .35em; }
 </style>
 </head>
 <body>
@@ -398,7 +399,7 @@
 
 <h2>Part 1 — The superclass and two subclasses</h2>
 <p class="hint">Begin after the lecture section on <code>Enemy extends Character</code>.</p>
-<table>
+<table><caption>Part 1 — The superclass and two subclasses</caption>
 <thead><tr><th scope="col">Class</th><th scope="col">Fields</th><th scope="col">Constructor</th><th scope="col">Getters</th></tr></thead>
 <tbody><tr><td><code>Item</code></td><td>name, value</td><td><code>Item(String name, int value)</code></td><td><code>getName()</code>, <code>getValue()</code></td></tr><tr><td><code>Weapon extends Item</code></td><td>attackBonus</td><td><code>Weapon(String name, int value, int attackBonus)</code>: <code>super(name, value)</code> first</td><td><code>getAttackBonus()</code></td></tr><tr><td><code>Armor extends Item</code></td><td>defenseBonus</td><td><code>Armor(String name, int value, int defenseBonus)</code></td><td><code>getDefenseBonus()</code></td></tr></tbody>
 </table>
@@ -409,7 +410,7 @@
 <p><strong>2a.</strong> In <code>Item</code>: <code>getKind()</code> returns <code>"Item"</code>, and <code>describe()</code> returns <code>Silver Ring (30 gold)</code>.<br>
 <strong>2b.</strong> Write <code>Potion</code> (field <code>heal</code>, getter <code>getHeal()</code>) and <code>Rune</code> (field <code>effect</code>, a <code>String</code>, getter <code>getEffect()</code>) as in Part 1.<br>
 <strong>2c.</strong> In all four subclasses, override <code>getKind()</code> to return the class's name, and override <code>describe()</code> to return <code>super.describe()</code> plus the detail:</p>
-<table>
+<table><caption>Part 2 — Overriding</caption>
 <thead><tr><th scope="col">Kind</th><th scope="col">describe() returns</th></tr></thead>
 <tbody><tr><td>Weapon</td><td><code>Iron Axe (12 gold), +2 attack</code></td></tr><tr><td>Armor</td><td><code>Chainmail (35 gold), +3 defense</code></td></tr><tr><td>Potion</td><td><code>Healing Mead (5 gold), heals 10 HP</code></td></tr><tr><td>Rune</td><td><code>Rune of Fire (20 gold), 8 damage to one enemy</code></td></tr></tbody>
 </table>
@@ -418,7 +419,7 @@
 <h2>Part 3 — One pack, every kind</h2>
 <p class="hint">Begin after the lecture section on polymorphism. Finish at home if you need to.</p>
 <p>In <code>ItemLab</code>, each method takes an <code>ArrayList&lt;Item&gt;</code>. None of them may check which class an item is: let each item's own <code>getKind()</code> and <code>describe()</code> answer.</p>
-<table>
+<table><caption>Part 3 — One pack, every kind</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Returns or does</th></tr></thead>
 <tbody><tr><td><code>int totalValue(ArrayList&lt;Item&gt; pack)</code></td><td>the sum of the values</td></tr><tr><td><code>Item mostValuable(ArrayList&lt;Item&gt; pack)</code></td><td>the most valuable item (the first one on a tie), or <code>null</code> for an empty pack</td></tr><tr><td><code>int countKind(ArrayList&lt;Item&gt; pack, String kind)</code></td><td>how many items have that kind</td></tr><tr><td><code>void listPack(ArrayList&lt;Item&gt; pack)</code></td><td>prints <code>1. [Weapon] Iron Axe (12 gold), +2 attack</code>, one line per item, numbered from 1</td></tr></tbody>
 </table>

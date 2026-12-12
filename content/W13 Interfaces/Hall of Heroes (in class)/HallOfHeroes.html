@@ -379,6 +379,7 @@
       break-inside: avoid;
     }
   }
+  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 .35em; }
 </style>
 </head>
 <body>
@@ -397,7 +398,7 @@
 <p><strong>Instructions:</strong> complete each part right after the matching lecture section, then run <code>HallTester</code>. Every line should say <code>ok</code>; a <code>DIFF</code> line shows what was expected. The constructor, getters, and <code>fromCsvLine</code> are given.</p>
 
 <h2>The natural order</h2>
-<table>
+<table><caption>The natural order</caption>
 <thead><tr><th scope="col">Rank by</th><th scope="col">Better is</th><th scope="col">Example</th></tr></thead>
 <tbody><tr><td>1. <code>depthReached</code> (1–3, or <code>Score.VICTORY</code> = 4 for a hero who defeated the Jötunn)</td><td>deeper</td><td>a victory beats any depth 3</td></tr><tr><td>2. <code>gold</code></td><td>more</td><td>depth 3 with 130 gold beats depth 3 with 95</td></tr><tr><td>3. <code>turns</code></td><td>fewer</td><td>95 gold in 98 turns beats 95 gold in 120</td></tr><tr><td>4. <code>name</code></td><td>A to Z, ignoring capitals</td><td><code>ann</code> before <code>Bo</code></td></tr></tbody>
 </table>
@@ -408,7 +409,7 @@
 <strong>1b.</strong> Write <code>toString</code> with <code>String.format("%-12s %-9s %5d gold %4d turns", ...)</code>. The second field is <code>VICTORY</code> for a victory and <code>depth N</code> otherwise.</p>
 
 <h2>Part 2 — The Leaderboard</h2>
-<table>
+<table><caption>Part 2 — The Leaderboard</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Returns or does</th></tr></thead>
 <tbody><tr><td><code>int add(Score score)</code></td><td>adds the score, keeps the list in natural order, and returns its rank (1 = best). <code>Collections.sort</code> and <code>indexOf</code> do most of the work.</td></tr><tr><td><code>ArrayList&lt;Score&gt; top(int n)</code></td><td>a <strong>new</strong> list of the best <code>n</code> scores, or all of them if there are fewer</td></tr><tr><td><code>String show(int n)</code></td><td>the best <code>n</code>, one per line, numbered with <code>%2d. </code>; <code>(no games yet)</code> for an empty board. No newline after the last line.</td></tr></tbody>
 </table>

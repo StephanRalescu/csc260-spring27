@@ -379,6 +379,7 @@
       break-inside: avoid;
     }
   }
+  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 .35em; }
 </style>
 </head>
 <body>
@@ -414,13 +415,13 @@
 <div class="warning"><strong>Due:</strong> Sunday, April 11, 2027, 11:59 pm ET (no late submissions). Submit <code>Draugr.java</code>, <code>FrostWolf.java</code>, <code>Troll.java</code>, and <code>EnemyFactory.java</code> on Canvas. Keep every header and constant exactly as in the starter, and every message exactly as below. Work in IntelliJ, VS Code, or the terminal; run the programs from the folder that holds the encounter files.</div>
 
 <h2>Files</h2>
-<table>
+<table><caption>Files</caption>
 <thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
 <tbody><tr><td><code>Dice.java</code></td><td><strong>Given.</strong> As before.</td></tr><tr><td><code>Character.java</code></td><td><strong>Given:</strong> the Week 11 lecture's superclass: name, HP, attack, defense, <code>takeDamage</code>, <code>heal</code> (returns the HP actually gained), <code>describe</code>.</td></tr><tr><td><code>Hero.java</code></td><td><strong>Given:</strong> <code>Hero extends Character</code>, with gold, mead, and the Week 9 save line.</td></tr><tr><td><code>Enemy.java</code></td><td><strong>Given:</strong> <code>Enemy extends Character</code>, with gold, XP, <code>strike(Hero)</code> (one blow, as in PA3), and <code>takeTurn(Hero)</code>, which just strikes once. <strong>Read it before you start.</strong></td></tr><tr><td><code>Skirmish.java</code></td><td><strong>Given. Don't change it.</strong> The fight: each round the hero attacks the first enemy in line, then every enemy still standing takes its turn.</td></tr><tr><td><code>encounters/</code></td><td><strong>Given:</strong> <code>hunt.txt</code>, <code>troll.txt</code>, <code>bridge.txt</code>.</td></tr><tr><td><code>EnemyFamiliesTester.java</code></td><td><strong>Given.</strong> Checks your classes; writes its own test files.</td></tr><tr><td><code>Draugr.java</code>, <code>FrostWolf.java</code>, <code>Troll.java</code>, <code>EnemyFactory.java</code></td><td>Yours. Starters are provided.</td></tr></tbody>
 </table>
 
 <h2>Part A — The three families <span class="concept-tag">EXTENDS + OVERRIDE</span></h2>
-<table>
+<table><caption>Part A — The three families</caption>
 <thead><tr><th scope="col">Class</th><th scope="col">super(...) stats: name, HP, attack, defense, gold, XP</th><th scope="col">On its turn</th></tr></thead>
 <tbody><tr><td><code>Draugr</code></td><td><code>"Draugr", 18, 4, 3, 8, 30</code></td><td>strikes once, like any enemy. <strong>Don't override anything.</strong></td></tr><tr><td><code>FrostWolf</code></td><td><code>"Frost Wolf", 12, 5, 1, 4, 25</code></td><td>strikes, then strikes <strong>again</strong> if the hero is still alive</td></tr><tr><td><code>Troll</code></td><td><code>"Troll", 30, 6, 2, 15, 60</code></td><td>first <code>heal</code>s <code>REGENERATION</code> (2) HP; if it actually gained any, prints <code>The Troll regenerates 2 HP.</code> (the number it really gained). Then fights like any enemy: call <code>super.takeTurn(hero)</code>.</td></tr></tbody>
 </table>
@@ -440,7 +441,7 @@ troll
 <li>A line may start with a count: <code>2 Frost Wolf</code> means two wolves. Without a count, one.</li>
 <li>Line numbers start at 1 and count <em>every</em> line, blank and comment lines included.</li>
 </ul>
-<table>
+<table><caption>Part B — EnemyFactory</caption>
 <thead><tr><th scope="col">Problem</th><th scope="col">Throw IllegalArgumentException with</th></tr></thead>
 <tbody><tr><td>an unknown name on line 3</td><td><code>ambush.txt line 3: Unknown enemy: Ice Dragon</code> (catch the exception from <code>create</code> and throw a new one with the file name and line in front)</td></tr><tr><td>a count below 1</td><td><code>ambush.txt line 1: count must be at least 1</code></td></tr><tr><td>no enemies at all</td><td><code>ambush.txt: no enemies</code></td></tr></tbody>
 </table>
@@ -614,7 +615,7 @@ No such encounter file: lair.txt</pre>
 
 
 <h2>Grading (100 points)</h2>
-<table>
+<table><caption>Grading (100 points)</caption>
 <thead><tr><th scope="col">Part</th><th scope="col">Points</th><th scope="col">How it's checked</th></tr></thead>
 <tbody><tr><td>Unit tests</td><td>40</td><td>autograder: 24 checks, including a wounded troll near full health, a wolf whose first bite fells the hero, and bad encounter files</td></tr><tr><td>Skirmish output matches the 5 sample runs</td><td>20</td><td>autograder (4 points per run)</td></tr><tr><td>Code quality</td><td>15</td><td>each class extends <code>Enemy</code> directly; <code>Draugr</code> overrides nothing; no strike or dice code copied; <code>@Override</code> on every override; try-with-resources</td></tr><tr><td>Oral review</td><td>25</td><td>a 5-minute conversation about your code</td></tr></tbody>
 </table>

@@ -379,6 +379,7 @@
       break-inside: avoid;
     }
   }
+  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 .35em; }
 </style>
 </head>
 <body>
@@ -395,7 +396,7 @@
 <p>To test the game without typing, the skalds write <strong>scripts</strong>: files of commands, one per line, that the game plays back. A typo in a script shouldn't crash the game. Your validator checks every command, reports the bad ones, and keeps going.</p>
 </div>
 <p><strong>Instructions:</strong> complete each part right after the matching lecture section. <code>main</code> and <code>createScriptFile</code> are given. Messages must match the handout exactly: <code>main</code> prints them.</p>
-<table>
+<table><caption>Valid commands</caption>
 <thead><tr><th scope="col">Command</th><th scope="col">Valid when</th><th scope="col">Pays</th></tr></thead>
 <tbody><tr><td><code>move d</code></td><td><code>d</code> is <code>n</code>, <code>s</code>, <code>e</code>, or <code>w</code> (any capitalization)</td><td>0</td></tr><tr><td><code>take k</code></td><td><code>k</code> is a whole number from 1 to 8 (a pack slot)</td><td>0</td></tr><tr><td><code>pay g</code></td><td><code>g</code> is a whole number from 1 to 1000</td><td><code>g</code> gold</td></tr></tbody>
 </table>
@@ -403,7 +404,7 @@
 
 <h2>Part 1 — Detecting problems: <code>throw</code></h2>
 <p class="hint">Begin after the lecture section on exceptions Java throws for you.</p>
-<table>
+<table><caption>Part 1 — Detecting problems: throw</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Throws <code>IllegalArgumentException</code> with this message when...</th></tr></thead>
 <tbody><tr><td><code>validateDirection(String dir)</code></td><td><code>dir</code> isn't n, s, e, or w (any capitalization): <code>Unknown direction: up</code></td></tr><tr><td><code>validateSlot(int slot)</code></td><td><code>slot</code> isn't 1–<code>PACK_SLOTS</code>: <code>Slot must be 1-8, not 0</code></td></tr><tr><td><code>validateGold(int gold)</code></td><td><code>gold</code> isn't 1–<code>MAX_GOLD</code>: <code>Gold must be 1-1000, not 1001</code></td></tr></tbody>
 </table>

@@ -374,6 +374,7 @@
       break-inside: avoid;
     }
   }
+  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 .35em; }
 </style>
 </head>
 <body>
@@ -394,12 +395,12 @@
 <h2>Part 1 — Object identity and reference semantics</h2>
 <p class="hint">Begin after the lecture section on reference variables, aliasing, object independence, and <code>null</code>.</p>
 <p><strong>File:</strong> <code>Weapon.java</code></p>
-<table>
+<table><caption>Part 1 — Object identity and reference semantics: Field, Type and Access</caption>
 <thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Access</th></tr></thead>
 <tbody><tr><td><code>name</code></td><td>String</td><td>private</td></tr><tr><td><code>forgedBy</code></td><td>String</td><td>private</td></tr><tr><td><code>wear</code></td><td>int</td><td>private</td></tr></tbody>
 </table>
 <p><strong>Constructor:</strong> <code>Weapon(String name, String forgedBy)</code> sets the name and smith; wear starts at 0.</p>
-<table>
+<table><caption>Part 1 — Object identity and reference semantics: Method and Behavior</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Behavior</th></tr></thead>
 <tbody><tr><td><code>String getName()</code></td><td>returns the name</td></tr><tr><td><code>String getForgedBy()</code></td><td>returns the smith</td></tr><tr><td><code>int getWear()</code></td><td>returns the wear</td></tr><tr><td><code>void fight()</code></td><td>a full fight: adds 10 wear</td></tr><tr><td><code>void repair()</code></td><td>the blacksmith restores it: wear back to 0</td></tr><tr><td><code>void strike()</code></td><td>one strike: adds 1 wear</td></tr></tbody>
 </table>
@@ -415,7 +416,7 @@
 <p class="hint">Begin after the lecture section on static constants, utility methods, and method overloading.</p>
 <p><strong>Task A, overloading (in <code>Weapon.java</code>):</strong> add <code>void fight(int strikes)</code>, which adds exactly that many wear points. Keep the original <code>fight()</code>.</p>
 <p><strong>Task B, utility class (<code>ArmoryUtils.java</code>):</strong></p>
-<table>
+<table><caption>Part 3 — Static constants, utility methods, and overloading</caption>
 <thead><tr><th scope="col">Member</th><th scope="col">Details</th></tr></thead>
 <tbody><tr><td><code>static final int BREAK_POINT</code></td><td>20: a weapon with <strong>more</strong> wear than this is broken</td></tr><tr><td><code>static final int FREE_REPAIR</code></td><td>10: the blacksmith fixes this much wear for free</td></tr><tr><td><code>static final int GOLD_PER_WEAR</code></td><td>2</td></tr><tr><td><code>static int computeRepairCost(int wear)</code></td><td>0 if <code>wear &lt;= FREE_REPAIR</code>; otherwise <code>(wear − FREE_REPAIR) × GOLD_PER_WEAR</code></td></tr></tbody>
 </table>
@@ -428,7 +429,7 @@ Unarmed.</pre>
 <h2>Part 4 — Unit testing</h2>
 <p class="hint">Begin after the lecture section on testing classes in isolation.</p>
 <p><strong>File:</strong> <code>WeaponTester.java</code>. For each check, print the actual value, then the expected value on the next line.</p>
-<table>
+<table><caption>Part 4 — Unit testing</caption>
 <thead><tr><th scope="col">#</th><th scope="col">Action</th><th scope="col">Expected</th></tr></thead>
 <tbody><tr><td>1</td><td>Create <code>Weapon("Iron Axe", "Brokk")</code></td><td>—</td></tr><tr><td>2</td><td><code>fight()</code>, then <code>strike()</code> × 3</td><td>—</td></tr><tr><td>3</td><td>Print <code>getWear()</code></td><td>13</td></tr><tr><td>4</td><td>Print <code>ArmoryUtils.computeRepairCost(...)</code></td><td>6 gold</td></tr><tr><td>5</td><td><code>repair()</code>, print <code>getWear()</code></td><td>0</td></tr><tr><td>6</td><td>Create <code>Weapon()</code>; print the name and smith</td><td>Rusty Blade, Unknown smith</td></tr><tr><td>7</td><td><code>Weapon("Rune Sword", "Sindri")</code>: test <code>isBroken()</code> at 20 wear, then 21</td><td>false, true</td></tr><tr><td>8</td><td><code>printWeaponInfo()</code> with the Rune Sword, then with <code>null</code></td><td>see Task D</td></tr><tr><td>9</td><td>Print <code>Weapon.getForgedCount()</code></td><td>3</td></tr><tr><td>10</td><td>Aliasing: <code>Weapon borrowed = axe; borrowed.strike();</code> Print the axe's wear and <code>borrowed == axe</code></td><td>1, true</td></tr></tbody>
 </table>

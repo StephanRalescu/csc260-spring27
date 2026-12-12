@@ -379,6 +379,7 @@
       break-inside: avoid;
     }
   }
+  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 .35em; }
 </style>
 </head>
 <body>
@@ -396,7 +397,7 @@
 </div>
 
 <h2>How it runs</h2>
-<table>
+<table><caption>How it runs</caption>
 <thead><tr><th scope="col">Time</th><th scope="col">What happens</th></tr></thead>
 <tbody><tr><td>5 min</td><td>Pair up. Write on a sticky note: how to run your game, its save file's name, and your own feature. Copy the playtest kit into your partner's game folder (ask first).</td></tr><tr><td>20 min</td><td><strong>Round 1.</strong> You play your partner's game on <em>their</em> laptop, working down the checklist. The author watches and stays quiet: no hints, no fixes, no "oh, it does that because...". You write a report for every bug.</td></tr><tr><td>20 min</td><td><strong>Round 2.</strong> Switch roles. If your round 1 partner's game crashed at the start, join another pair.</td></tr><tr><td>5 min</td><td>Hand each other the reports. Read yours before you leave.</td></tr><tr><td>after class</td><td><strong>Triage</strong>: pick the three bugs you'll fix before Sunday and say why. Fill in the bottom of the report you received and upload it to Canvas.</td></tr></tbody>
 </table>
@@ -404,14 +405,14 @@
 
 <h2>The checklist</h2>
 <p>Each row is a requirement from the PA7 page. Anything that differs from "should happen" is a bug.</p>
-<table>
+<table><caption>The checklist</caption>
 <thead><tr><th scope="col">#</th><th scope="col">Area</th><th scope="col">Try this</th><th scope="col">Should happen</th></tr></thead>
 <tbody><tr><td>1</td><td>Start</td><td>Type <code>five</code> for training points, then <code>9</code>, then a blank name.</td><td>a message each time, then a working hero; no crash</td></tr><tr><td>2</td><td>Start</td><td>Choose <code>load</code> when no save file exists.</td><td>a message, then a new game</td></tr><tr><td>3</td><td>Commands</td><td>Type <code>dance</code>, <code>use</code> with nothing after it, and <code>E</code> in capitals.</td><td>a message for the first two (no turn counted); <code>E</code> moves east</td></tr><tr><td>4</td><td>Rooms</td><td>Walk into a wall; open a chest; walk past a shrine at full HP, then come back hurt.</td><td>the wall stops you; the chest's gold and item reach you; the shrine heals once</td></tr><tr><td>5</td><td>Fights</td><td>Walk into an enemy, then try <code>w</code> to leave.</td><td>you can't leave while it stands</td></tr><tr><td>6</td><td>Fights</td><td>Fight a Frost Wolf and a Troll to the end. Watch the messages.</td><td>the wolf strikes twice; the troll regenerates; gold, XP, and any level-up are announced</td></tr><tr><td>7</td><td>Items</td><td>Load <code>depth2_start.sav</code> (full HP, no enemy here). <code>use healing mead</code>, <code>use rune of fire</code>, <code>use chainmail</code>.</td><td>the mead and the rune are kept; chainmail can't be used</td></tr><tr><td>8</td><td>Gear</td><td>Still in <code>depth2_start.sav</code>: <code>equip chainmail</code>, then <code>inv</code> and <code>stats</code>.</td><td>defense goes up by 2 (Chainmail +3 replaces the Jerkin's +1); the Leather Jerkin goes back into the pack</td></tr><tr><td>9</td><td>Files</td><td><code>save</code> in the middle of a fight; then <code>save</code> outside one, <code>quit</code>, restart, <code>load</code>.</td><td>no save in a fight; after loading, everything is where it was</td></tr><tr><td>10</td><td>Files</td><td>Copy each <code>damaged_*.sav</code> from the kit over the game's save file and load it.</td><td>a message for each of the five; never a crash</td></tr><tr><td>11</td><td>Stairs</td><td>Load <code>depth2_start.sav</code>; find the stairs.</td><td>depth 2 plays from its start; the stairs open depth 3</td></tr><tr><td>12</td><td>The end</td><td>Load <code>jotunn_door.sav</code>, walk east into the Jötunn, and finish the fight.</td><td>victory or death, then the Hall of Heroes with this game in it</td></tr><tr><td>13</td><td>Their feature</td><td>Ask the author what it is, then try to break it.</td><td>it does what they say</td></tr></tbody>
 </table>
 
 <h2>The playtest kit</h2>
 <p>Every PA7 game saves through the same given <code>GameFiles</code>, so these files work in anyone's game. To use one, copy it over the game's save file (same name as theirs) and choose <code>load</code>.</p>
-<table>
+<table><caption>The playtest kit</caption>
 <thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
 <tbody><tr><td><code>depth2_start.sav</code></td><td>a level 2 hero at full HP at the start of depth 2, wielding an Iron Axe and wearing a Leather Jerkin, with a Healing Mead, a Rune of Fire, and Chainmail in the pack</td></tr><tr><td><code>jotunn_door.sav</code></td><td>a level 4 hero on depth 3, one step west of the Jötunn</td></tr><tr><td><code>damaged_header.sav</code></td><td>an old version-1 header</td></tr><tr><td><code>damaged_hero.sav</code></td><td>attack is the word <code>seven</code></td></tr><tr><td><code>damaged_item.sav</code></td><td>an item that doesn't exist</td></tr><tr><td><code>damaged_missing_turns.sav</code></td><td>no <code>TURNS</code> line</td></tr><tr><td><code>damaged_level.sav</code></td><td>level 4 with only 170 XP: an impossible hero</td></tr></tbody>
 </table>

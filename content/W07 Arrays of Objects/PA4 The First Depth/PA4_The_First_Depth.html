@@ -379,6 +379,7 @@
       break-inside: avoid;
     }
   }
+  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 .35em; }
 </style>
 </head>
 <body>
@@ -414,13 +415,13 @@
 <div class="warning"><strong>Due:</strong> Sunday, March 14, 2027, 11:59 pm ET. Submit <code>Room.java</code> and <code>Depth.java</code> on Canvas. Keep every header and constant exactly as in the starter: <code>ExploreDepth</code> and the grader use them. Output must match the sample runs exactly.</div>
 
 <h2>Timeline</h2>
-<table>
+<table><caption>Timeline</caption>
 <thead><tr><th scope="col">When</th><th scope="col">What you can do</th></tr></thead>
 <tbody><tr><td>Week 7 (now)</td><td>Part A, <code>Room</code>: only Weeks 5–6 skills. Then <code>livingEnemies</code>'s idea (collect into a partially filled array) from the Week 7 lectures.</td></tr><tr><td>Week 8, after the 2D arrays lecture</td><td>Parts B and C, <code>Depth</code>.</td></tr></tbody>
 </table>
 
 <h2>Files</h2>
-<table>
+<table><caption>Files</caption>
 <thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
 <tbody><tr><td><code>Dice.java</code>, <code>Hero.java</code></td><td><strong>Given. Don't change them.</strong> The same as PA3.</td></tr><tr><td><code>Enemy.java</code></td><td><strong>Given:</strong> the PA3 checkpoint. You may use your own PA3 <code>Enemy</code> instead if it passes all PA3 tests.</td></tr><tr><td><code>ExploreDepth.java</code></td><td><strong>Given. Don't change it.</strong> The game. Read it: it shows how every method you write is used.</td></tr><tr><td><code>DepthTester.java</code></td><td><strong>Given.</strong> Checks <code>Room</code> first, then <code>Depth</code>. Every actual value should equal its <code>Expected</code> value. It stops at the first <code>null</code> enemy, so finish Part A before running it.</td></tr><tr><td><code>Room.java</code>, <code>Depth.java</code></td><td>Your classes. The starters have every header and constant.</td></tr></tbody>
 </table>
@@ -432,7 +433,7 @@
 "..T..",
 "$...D",
 "+.W.&gt;"</pre>
-<table>
+<table><caption>The layout</caption>
 <thead><tr><th scope="col">Symbol</th><th scope="col">Constant</th><th scope="col">Room</th></tr></thead>
 <tbody><tr><td><code>@</code></td><td><code>START</code></td><td>where the hero starts (an empty room)</td></tr><tr><td><code>.</code></td><td><code>EMPTY</code></td><td>nothing</td></tr><tr><td><code>D</code> <code>W</code> <code>T</code></td><td><code>DRAUGR</code> <code>WOLF</code> <code>TROLL</code></td><td>an enemy, made with <code>Enemy.spawn</code>: Draugr, Frost Wolf, Troll</td></tr><tr><td><code>$</code></td><td><code>TREASURE</code></td><td>a chest with <code>TREASURE_GOLD</code> (12) gold</td></tr><tr><td><code>+</code></td><td><code>SHRINE</code></td><td>heals <code>SHRINE_HEAL</code> (15) HP, once</td></tr><tr><td><code>&gt;</code></td><td><code>STAIRS</code></td><td>the way down: the depth is cleared</td></tr></tbody>
 </table>
@@ -440,25 +441,25 @@
 
 <h2>Part A — Room <span class="concept-tag">CLASSES, NULL</span></h2>
 <p>Private fields: the symbol, whether the room has been visited, its <code>Enemy</code> (or <code>null</code>), its gold, and whether its shrine still glows. Then:</p>
-<table>
+<table><caption>Part A — Room: Member and Does</caption>
 <thead><tr><th scope="col">Member</th><th scope="col">Does</th></tr></thead>
 <tbody><tr><td><code>Room(char symbol)</code></td><td>stores the symbol; not visited. <code>D</code>/<code>W</code>/<code>T</code> → spawn that enemy, otherwise the enemy is <code>null</code>. A <code>$</code> room starts with <code>TREASURE_GOLD</code>; a <code>+</code> room's shrine starts lit.</td></tr><tr><td><code>char getSymbol()</code>, <code>boolean isVisited()</code>, <code>void visit()</code></td><td>the obvious</td></tr><tr><td><code>Enemy getEnemy()</code></td><td>the enemy, or <code>null</code>. A defeated enemy is still returned.</td></tr><tr><td><code>boolean hasLivingEnemy()</code></td><td>an enemy is here and not defeated</td></tr><tr><td><code>int takeGold()</code></td><td>returns the gold and leaves 0 behind</td></tr><tr><td><code>boolean useShrine()</code></td><td><code>true</code> the first time in a lit shrine room (and the shrine goes dark); <code>false</code> otherwise</td></tr><tr><td><code>String describe()</code></td><td>see the table below</td></tr><tr><td><code>char mapSymbol()</code></td><td><code>?</code> if not visited. Once visited: <code>.</code> for the start room and for a room whose enemy is defeated, otherwise the symbol.</td></tr></tbody>
 </table>
-<table>
+<table><caption>Part A — Room: Room and describe() returns</caption>
 <thead><tr><th scope="col">Room</th><th scope="col">describe() returns</th></tr></thead>
 <tbody><tr><td>enemy, standing</td><td><code>A Draugr blocks your path!</code> (the enemy's name)</td></tr><tr><td>enemy, defeated</td><td><code>The Draugr's remains lie frozen in the snow.</code></td></tr><tr><td>treasure</td><td><code>A chest glints in the ice.</code>, or <code>An empty chest.</code> once the gold is taken</td></tr><tr><td>shrine</td><td><code>A shrine to Eir glows softly.</code>, or <code>The shrine is dark.</code> once used</td></tr><tr><td>stairs</td><td><code>Stairs lead down into the dark.</code></td></tr><tr><td>anything else</td><td><code>Ice and silence.</code></td></tr></tbody>
 </table>
 
 <h2>Part B — Depth: the grid and moving <span class="concept-tag">2D ARRAYS</span></h2>
 <p>Private fields: a <code>Room[][]</code>, the hero's row and column, and the number of moves made.</p>
-<table>
+<table><caption>Part B — Depth: the grid and moving</caption>
 <thead><tr><th scope="col">Member</th><th scope="col">Does</th></tr></thead>
 <tbody><tr><td><code>Depth(String[] layout)</code></td><td>builds a <code>SIZE</code> × <code>SIZE</code> grid, one <code>Room</code> per character (<code>layout[r].charAt(c)</code>). The hero starts on the <code>@</code> room, which is visited. Moves start at 0.</td></tr><tr><td><code>int getRow()</code>, <code>int getCol()</code>, <code>int getMoves()</code></td><td>the obvious</td></tr><tr><td><code>Room current()</code></td><td>the hero's room</td></tr><tr><td><code>Room roomAt(int r, int c)</code></td><td>that room, or <code>null</code> if <code>(r, c)</code> is outside the grid</td></tr><tr><td><code>boolean move(char dir)</code></td><td><code>'n'</code>, <code>'s'</code>, <code>'e'</code>, or <code>'w'</code>: moves one room, visits it, counts the move, returns <code>true</code>. Off the grid, or any other character: returns <code>false</code> and changes nothing.</td></tr></tbody>
 </table>
 <p class="hint">Use <code>roomAt</code> inside <code>move</code> to check the target. One bounds check, in one place.</p>
 
 <h2>Part C — Depth: traversals <span class="concept-tag">SEARCH, COUNT, COLLECT</span></h2>
-<table>
+<table><caption>Part C — Depth: traversals</caption>
 <thead><tr><th scope="col">Member</th><th scope="col">Returns</th></tr></thead>
 <tbody><tr><td><code>String map()</code></td><td>5 lines of 5 characters separated by single spaces, lines separated by <code>\n</code> (no newline at the end): <code>@</code> on the hero's room, every other room's <code>mapSymbol()</code></td></tr><tr><td><code>int count(char symbol)</code></td><td>how many rooms were built from that symbol</td></tr><tr><td><code>int[] find(char symbol)</code></td><td><code>{{row, col}}</code> of the first room with that symbol, searching row by row; <code>null</code> if there is none</td></tr><tr><td><code>Enemy[] livingEnemies()</code></td><td>every enemy still standing, row by row, in an array of <strong>exactly</strong> the right length. Collect into a partially filled array first, then <code>Arrays.copyOf</code>.</td></tr></tbody>
 </table>
@@ -697,7 +698,7 @@ You leave Niflheim for now.
 ? ? ? ? ?</pre>
 
 <h2>Grading (100 points)</h2>
-<table>
+<table><caption>Grading (100 points)</caption>
 <thead><tr><th scope="col">Part</th><th scope="col">Points</th><th scope="col">How it's checked</th></tr></thead>
 <tbody><tr><td>ExploreDepth output matches the 3 sample runs + 2 hidden runs</td><td>25</td><td>autograder (5 points per run)</td></tr><tr><td>Room and Depth unit tests</td><td>40</td><td>autograder: 41 checks, including edges (walls, a missing symbol, defeated enemies)</td></tr><tr><td>Code quality</td><td>10</td><td>fields private; constants used, never raw characters such as <code>'$'</code>; one bounds check; loops use <code>SIZE</code> or <code>.length</code></td></tr><tr><td>Oral review</td><td>25</td><td>a 5-minute conversation about your code</td></tr></tbody>
 </table>

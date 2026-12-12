@@ -379,6 +379,7 @@
       break-inside: avoid;
     }
   }
+  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 .35em; }
 </style>
 </head>
 <body>
@@ -399,21 +400,21 @@
 
 <h2>The kit</h2>
 <p>Download the PA7 kit. <strong>Given</strong> files are posted checkpoints and lecture code; don't change them. <strong>Starter</strong> files are yours to finish. Everything compiles from the first day: the starter's methods are stubs.</p>
-<table>
+<table><caption>The kit</caption>
 <thead><tr><th scope="col">File</th><th scope="col">Given or yours</th><th scope="col">What it is</th></tr></thead>
 <tbody><tr><td><code>Dice</code>, <code>Character</code></td><td>given</td><td>Week 12 versions; <code>Character</code> adds <code>protected void raiseMaxHp(int amount)</code> for leveling up</td></tr><tr><td><code>Enemy</code>, <code>Draugr</code>, <code>FrostWolf</code>, <code>Troll</code>, <code>Jotunn</code>, <code>EnemyFactory</code></td><td>given</td><td>the abstract <code>Enemy</code> (Week 12), PA6's checkpoint enemies (each now writes its own <code>takeTurn</code>), the lecture's Jötunn, and PA6's factory, which now knows <code>"Jotunn"</code></td></tr><tr><td><code>Item</code>, <code>Weapon</code>, <code>Armor</code></td><td>given</td><td>the Week 11 Item Family key</td></tr><tr><td><code>Usable</code>, <code>Shrine</code></td><td>given</td><td>the Week 13 lecture's interface and shrine</td></tr><tr><td><code>Items</code></td><td>given</td><td>makes any of the 8 items from its name (<code>Items.create("Rune of Fire")</code>), and says what each chest holds</td></tr><tr><td><code>Room</code>, <code>Depth</code>, <code>DepthFiles</code></td><td>given</td><td>PA5's versions plus the Jötunn (<code>J</code>), a <code>Shrine</code> object per shrine room, chest loot (<code>peekItem</code>, <code>takeItem</code>), and <code>new Depth(layout, number)</code></td></tr><tr><td><code>GameFiles</code></td><td>given</td><td>saves and loads the whole game (see <em>Saving: given</em> below). It uses your <code>Hero</code>'s save lines and your <code>Pack</code>.</td></tr><tr><td><code>SavedGame</code>, <code>Combat</code>, <code>Command</code></td><td>given</td><td>a whole game in progress (with turns); the hero's blow; the Week 10 <code>Command</code> class</td></tr><tr><td><code>depth1.txt</code>, <code>depth2.txt</code>, <code>depth3.txt</code></td><td>given</td><td>the three depths. Depth 1 is PA5's; depth 3 holds the Jötunn's hall.</td></tr><tr><td><code>CoreTester</code></td><td>given</td><td>checks some of Parts 1–3. The grader checks more.</td></tr><tr><td><code>Pack</code>, <code>Hero</code>, <code>Potion</code>, <code>Rune</code>, <code>FireRune</code>, <code>WardingRune</code></td><td><strong>starter: yours</strong></td><td>Parts 1–3</td></tr><tr><td><code>Score</code>, <code>Leaderboard</code></td><td><strong>yours</strong></td><td>your Week 13 in-class Hall of Heroes, or the key posted after class on Thursday, April 15</td></tr><tr><td>your game's classes, and <code>Niflheim</code></td><td><strong>yours</strong></td><td>Part 4. The game must start with <code>java Niflheim</code>.</td></tr></tbody>
 </table>
 
 <h2>Part 1 — The Pack</h2>
 <p class="hint">You can start this on April 12: it's an <code>ArrayList</code> with rules.</p>
-<table>
+<table><caption>Part 1 — The Pack</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Returns or does</th></tr></thead>
 <tbody><tr><td><code>public static final int CAPACITY = 8</code></td><td>given</td></tr><tr><td><code>int size()</code>, <code>boolean isEmpty()</code>, <code>boolean isFull()</code></td><td>as the names say</td></tr><tr><td><code>boolean add(Item item)</code></td><td>adds it and returns <code>true</code>; returns <code>false</code> and changes nothing if the pack is full or <code>item</code> is <code>null</code></td></tr><tr><td><code>Item find(String name)</code></td><td>the first item with that name, ignoring capitals and spaces around it; <code>null</code> if none</td></tr><tr><td><code>boolean remove(Item item)</code></td><td>removes <strong>that very object</strong> (compare with <code>==</code>) and returns <code>true</code>; <code>false</code> if it isn't there</td></tr><tr><td><code>ArrayList&lt;Item&gt; getItems()</code></td><td>the items in the order they were added, in a <strong>new</strong> list</td></tr><tr><td><code>int totalValue()</code></td><td>the total value in gold</td></tr><tr><td><code>String describe()</code></td><td>one line per item, numbered from 1: <code>1. [Weapon] Iron Axe (12 gold), +2 attack</code>; <code>(empty)</code> for an empty pack; no newline after the last line</td></tr></tbody>
 </table>
 
 <h2>Part 2 — The Hero</h2>
 <p>The starter's <code>Hero</code> is Week 11's, with the mead counter gone (a Healing Mead is an item now) and a stub for every new method. A new hero has level 1, no XP, 10 gold, a pack holding one Healing Mead, and nothing equipped: the constructor already does that.</p>
-<table>
+<table><caption>Part 2 — The Hero</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Returns or does</th></tr></thead>
 <tbody><tr><td><code>int gainXp(int amount)</code></td><td>ignores amounts below 1. Adds the XP, then levels up while the level is below <code>MAX_LEVEL</code> (5) and the XP reaches <code>XP_TABLE[level]</code> (<code>{0, 100, 250, 450, 700}</code>). Each level: <code>raiseMaxHp(LEVEL_HP)</code> (+5 max HP and HP). Returns the number of levels gained.</td></tr><tr><td><code>int getLevel()</code>, <code>int getXp()</code></td><td>as the names say</td></tr><tr><td><code>Weapon equip(Weapon w)</code><br><code>Armor equip(Armor a)</code></td><td>equips it and returns what it replaces (or <code>null</code>). Throws <code>IllegalArgumentException</code> for <code>null</code>. The pack is the game's business, not the hero's.</td></tr><tr><td><code>Weapon getWeapon()</code>, <code>Armor getArmor()</code></td><td>what's equipped, or <code>null</code></td></tr><tr><td><code>int getAttack()</code> <em>(override)</em></td><td>the base attack, <strong>+1 for each level above 1</strong>, + the weapon's bonus</td></tr><tr><td><code>int getDefense()</code> <em>(override)</em></td><td>the base defense + the armor's bonus + the ward</td></tr><tr><td><code>void ward(int amount)</code>, <code>int getWard()</code>, <code>void endFight()</code></td><td>a ward adds to defense (positive amounts only) until <code>endFight</code> sets it back to 0</td></tr><tr><td><code>boolean spendGold(int amount)</code></td><td>pays and returns <code>true</code>; returns <code>false</code> and pays nothing if the hero is short or the amount is negative (for merchants and other features)</td></tr><tr><td><code>Pack getPack()</code></td><td>given</td></tr><tr><td><code>String toSaveLine()</code></td><td><code>HERO,name,hp,maxHp,attack,defense,gold,level,xp</code> with the <strong>base</strong> attack and defense: <code>super.getAttack()</code>, not your override</td></tr><tr><td><code>static Hero fromSaveLine(String line)</code></td><td>the reverse, through the private constructor. Throws <code>IllegalArgumentException</code> for a damaged line, and (in the constructor) for a level outside 1–5 or one that doesn't match the XP</td></tr></tbody>
 </table>
@@ -422,7 +423,7 @@
 <h2>Part 3 — Things you can use</h2>
 <p class="hint">Begin after Tuesday's lecture, <em>Interfaces: Things You Can Use</em>.</p>
 <p>Every potion and rune implements the given <code>Usable</code>: <code>boolean use(Hero hero, Enemy foe)</code>, where <code>foe</code> is the enemy being fought or <code>null</code>, and the result says whether the item was used up. Print what happens.</p>
-<table>
+<table><caption>Part 3 — Things you can use</caption>
 <thead><tr><th scope="col">Class</th><th scope="col">What to do</th></tr></thead>
 <tbody><tr><td><code>Potion</code></td><td>add <code>implements Usable</code>. At full health nothing happens and the potion is kept (<code>false</code>). Otherwise heal the hero by the potion's amount, print <code>You drink the Healing Mead and recover N HP.</code> (N is what <code>heal</code> returns), and return <code>true</code>. Works in a fight or not.</td></tr><tr><td><code>Rune</code></td><td>make it <code>abstract</code> and have it <code>implements Usable</code>, <strong>without</strong> writing <code>use</code>: each kind of rune writes its own</td></tr><tr><td><code>FireRune</code></td><td>with no foe or a defeated one, nothing happens (<code>false</code>). Otherwise the foe takes <code>DAMAGE</code> (8) and the rune is used up.</td></tr><tr><td><code>WardingRune</code></td><td>outside a fight (no foe, or a defeated one), nothing happens. Otherwise <code>hero.ward(WARD)</code> (+2) and the rune is used up.</td></tr></tbody>
 </table>
@@ -442,11 +443,11 @@ VISITED,?????
 VISITED,?????
 VISITED,?????
 VISITED,?????</pre>
-<table>
+<table><caption>Saving (given): the save file, line by line</caption>
 <thead><tr><th scope="col">Line</th><th scope="col">Means</th></tr></thead>
 <tbody><tr><td><code>HERO,...</code></td><td>your <code>Hero.toSaveLine</code>; loading calls your <code>Hero.fromSaveLine</code></td></tr><tr><td><code>WEAPON,name</code>, <code>ARMOR,name</code></td><td>only if something is equipped; loading calls your <code>equip</code></td></tr><tr><td><code>ITEM,name</code></td><td>one per pack item, in pack order; loading adds each to your <code>Pack</code></td></tr><tr><td><code>DEPTH,number,row,col,moves</code>, <code>TURNS,turns</code></td><td>where the hero is, and the turns taken in the whole game</td></tr><tr><td><code>VISITED,v????</code> ×5</td><td>as in PA5</td></tr></tbody>
 </table>
-<table>
+<table><caption>Saving (given): GameFiles methods</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Does</th></tr></thead>
 <tbody><tr><td><code>static void save(String filename, SavedGame game)</code></td><td>writes the file; throws <code>FileNotFoundException</code> if it can't</td></tr><tr><td><code>static SavedGame load(String filename)</code></td><td>reads it back and rebuilds the depth from <code>layoutFile(number)</code>. Throws <code>FileNotFoundException</code> if there's no save and <code>IllegalArgumentException</code> (with a message for the player) if the save is damaged. Your game catches both.</td></tr><tr><td><code>static String layoutFile(int depthNumber)</code></td><td><code>depth2.txt</code> for 2: use it for the stairs too</td></tr></tbody>
 </table>
@@ -473,7 +474,7 @@ Every check matches. (The grader runs more.)</pre>
 
 <h2>Part 4 — Your game</h2>
 <p>Write the game you designed for the milestone: your classes, your names, your structure. Change your design where you need to; at the demo, tell us what changed and why. The game must:</p>
-<table>
+<table><caption>Part 4 — Your game</caption>
 <thead><tr><th scope="col">Area</th><th scope="col">Required</th></tr></thead>
 <tbody><tr><td>Start</td><td><code>java Niflheim</code> asks for a new game or a load, then a name and training points (0–4) for a new hero. Bad input never crashes it.</td></tr><tr><td>Depths</td><td>start on depth 1; entering the stairs (<code>&gt;</code>) opens the next depth from <code>GameFiles.layoutFile</code>; the Jötunn waits in depth 3's <code>J</code> room. A missing or damaged layout file gives a message, not a crash.</td></tr><tr><td>Commands</td><td><code>n s e w look map attack use &lt;item&gt; equip &lt;item&gt; inv stats save load help quit</code>, through the given <code>Command</code> class; an invalid command costs no turn and says what's wrong; every valid one counts as a turn</td></tr><tr><td>Rooms</td><td>chests give their gold and their item (if the pack has room); a lit shrine heals a hurt hero; an enemy blocks the room</td></tr><tr><td>Fights</td><td>while an enemy stands, the hero can't leave. <code>attack</code> uses <code>Combat.heroAttacks</code>; <code>use</code> works on potions and runes; after either, a living enemy takes its turn (<code>takeTurn</code>). A defeated enemy gives its gold and XP, announces any level-up, and ends the fight (<code>endFight</code>).</td></tr><tr><td>Gear</td><td><code>equip</code> moves a weapon or armor from the pack to the hero and puts what it replaces back in the pack; <code>inv</code> and <code>stats</code> show it all</td></tr><tr><td>Files</td><td><code>save</code> and <code>load</code> through the given <code>GameFiles</code>, any time outside a fight; a missing or damaged save gives a message, never a crash</td></tr><tr><td>The end</td><td>defeating the Jötunn wins; HP 0 loses. Either way the game is recorded in the Hall of Heroes (<code>scores.csv</code>; a victory has depth <code>Score.VICTORY</code>) and the top 5 are shown. Quitting records nothing.</td></tr><tr><td>Your feature</td><td>the one from your milestone, small enough to finish, and visible in a demo: a merchant (<code>spendGold</code>), a new enemy or item, traps, a difficulty setting, shrines in the save file, ...</td></tr></tbody>
 </table>
@@ -686,13 +687,13 @@ Your saga ranks #1 in the Hall of Heroes:
 
 <h2>Grading</h2>
 <h3>Fixed core: 50 points (the grader)</h3>
-<table>
+<table><caption>Fixed core: 50 points (the grader)</caption>
 <thead><tr><th scope="col">Part</th><th scope="col">Points</th><th scope="col">The grader checks</th></tr></thead>
 <tbody><tr><td>1 Pack</td><td>15</td><td>every method, the capacity, removing the right object, the copy, <code>describe</code></td></tr><tr><td>2 Hero</td><td>20</td><td>levels and XP, equipment, wards, <code>spendGold</code>, save lines (and damaged ones), and the given <code>GameFiles</code> saving and loading your hero and pack</td></tr><tr><td>3 Usable items</td><td>15</td><td>every potion and rune, in and out of fights</td></tr></tbody>
 </table>
 <h3>Game and demo: 50 points</h3>
 <p>The first four rows are checked <strong>before your oral review</strong>: your instructor runs your game with a new hero and with the playtest kit's saves (<code>depth2_start.sav</code>, <code>jotunn_door.sav</code>, damaged saves). The last two are your <strong>5-minute oral review</strong>, which you book for shortly after the due date.</p>
-<table>
+<table><caption>Game and demo: 50 points</caption>
 <thead><tr><th scope="col"></th><th scope="col">Points</th><th scope="col">Full credit when...</th></tr></thead>
 <tbody><tr><td>Plays through (before)</td><td>10</td><td>a new game starts and plays without crashing, and a game loaded from <code>jotunn_door.sav</code> runs to a victory or a death</td></tr><tr><td>Fights and gear (before)</td><td>10</td><td>every command in the table works as described; levels, potions, both runes, and equipping all show up in play</td></tr><tr><td>Files (before)</td><td>6</td><td>save, quit, load, and continue; a damaged save and a missing one each give a message</td></tr><tr><td>Hall of Heroes (before)</td><td>4</td><td>a finished game is recorded and the top 5 shown, best first</td></tr><tr><td>Your feature (live)</td><td>8</td><td>you show it running in the first minute; it works, it's finished, and you can say where it lives in your code</td></tr><tr><td>Walkthrough (live)</td><td>12</td><td>two questions, 6 points each: one about a course concept, shown in your code, and one about a method of yours we pick when we read your code. You find the code and explain what it does and why.</td></tr></tbody>
 </table>

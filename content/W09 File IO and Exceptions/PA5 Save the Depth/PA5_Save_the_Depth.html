@@ -379,6 +379,7 @@
       break-inside: avoid;
     }
   }
+  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 .35em; }
 </style>
 </head>
 <body>
@@ -418,7 +419,7 @@
 <div class="warning"><strong>Due:</strong> Sunday, March 28, 2027, 11:59 pm ET. Submit <code>DepthFiles.java</code> on Canvas. Keep every header and constant exactly as in the starter, and every exception message exactly as below: <code>Niflheim</code> prints them, and the grader checks them. Work in IntelliJ, VS Code, or the terminal; run the programs from the folder that holds <code>depth1.txt</code>.</div>
 
 <h2>Files</h2>
-<table>
+<table><caption>Files</caption>
 <thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
 <tbody><tr><td><code>Dice.java</code>, <code>Enemy.java</code></td><td><strong>Given.</strong> As in PA4.</td></tr><tr><td><code>Hero.java</code></td><td><strong>Given:</strong> the Week 9 lecture hero, with validation, <code>toSaveLine()</code>, and <code>static Hero fromSaveLine(String line)</code>, which throws <code>IllegalArgumentException</code> for a damaged line.</td></tr><tr><td><code>Room.java</code>, <code>Depth.java</code></td><td><strong>Given:</strong> the PA4 checkpoint plus <code>Room.clear()</code> and <code>Depth.restore(row, col, moves, visited)</code>, which loading needs. Read <code>restore</code>: it throws for an impossible position.</td></tr><tr><td><code>SavedGame.java</code></td><td><strong>Given.</strong> Holds what <code>loadGame</code> returns: a hero, a depth, and the depth's number.</td></tr><tr><td><code>Niflheim.java</code></td><td><strong>Given. Don't change it.</strong> The game, now with <code>new</code>/<code>load</code> at the start and a <code>save</code> command. Read its <code>try</code>/<code>catch</code> blocks: they decide what each of your exceptions means to the player.</td></tr><tr><td><code>depth1.txt</code></td><td><strong>Given.</strong> The first depth's layout.</td></tr><tr><td><code>DepthFilesTester.java</code></td><td><strong>Given.</strong> Writes good and damaged test files and checks your methods against them.</td></tr><tr><td><code>DepthFiles.java</code></td><td>Yours. The starter has the three headers and the constants.</td></tr></tbody>
 </table>
@@ -426,7 +427,7 @@
 <h2>Part A — <code>readLayout</code> <span class="concept-tag">READ + VALIDATE</span></h2>
 <p><code>public static String[] readLayout(String filename) throws FileNotFoundException</code> reads a layout file: exactly <code>Depth.SIZE</code> (5) lines, each exactly 5 characters from <code>SYMBOLS</code>, with exactly one <code>@</code>. It returns the 5 lines as a <code>String[]</code>.</p>
 <p>A missing file throws <code>FileNotFoundException</code> (let <code>Scanner</code> throw it). For anything else wrong, throw <code>IllegalArgumentException</code> with the <strong>first</strong> problem found, reading top to bottom. Line numbers start at 1:</p>
-<table>
+<table><caption>Part A — readLayout</caption>
 <thead><tr><th scope="col">Problem</th><th scope="col">Message</th></tr></thead>
 <tbody><tr><td>a line isn't 5 characters</td><td><code>depth1.txt line 3: expected 5 symbols, found 4</code></td></tr><tr><td>a character isn't in <code>SYMBOLS</code></td><td><code>depth1.txt line 2: unknown symbol 'X'</code></td></tr><tr><td>a 6th line</td><td><code>depth1.txt: more than 5 rows</code></td></tr><tr><td>fewer than 5 lines</td><td><code>depth1.txt: expected 5 rows, found 4</code></td></tr><tr><td>not exactly one <code>@</code></td><td><code>depth1.txt: expected exactly one start '@', found 2</code></td></tr></tbody>
 </table>
@@ -442,7 +443,7 @@ VISITED,??v??
 VISITED,?????
 VISITED,?????
 VISITED,?????</pre>
-<table>
+<table><caption>Part B — saveGame</caption>
 <thead><tr><th scope="col">Line</th><th scope="col">Contents</th></tr></thead>
 <tbody><tr><td>1</td><td><code>HEADER</code></td></tr><tr><td>2</td><td><code>hero.toSaveLine()</code></td></tr><tr><td>3</td><td><code>DEPTH,</code> depth number, the hero's row, column, and the number of moves, separated by commas</td></tr><tr><td>4–8</td><td>one per row: <code>VISITED,</code> then 5 characters, <code>v</code> for a visited room and <code>?</code> for one never visited</td></tr></tbody>
 </table>
@@ -451,7 +452,7 @@ VISITED,?????</pre>
 <h2>Part C — <code>loadGame</code> <span class="concept-tag">PARSE + TRANSLATE</span></h2>
 <p><code>public static SavedGame loadGame(String filename, String[] layout) throws FileNotFoundException</code> reads a save written by <code>saveGame</code>, builds <code>new Depth(layout)</code>, calls <code>depth.restore(row, col, moves, visited)</code>, and returns <code>new SavedGame(hero, depth, depthNumber)</code>.</p>
 <p>A missing file throws <code>FileNotFoundException</code>. Everything else throws <code>IllegalArgumentException</code>:</p>
-<table>
+<table><caption>Part C — loadGame</caption>
 <thead><tr><th scope="col">Problem</th><th scope="col">Message</th></tr></thead>
 <tbody><tr><td>the file is empty, or line 1 isn't <code>HEADER</code></td><td><code>not a Niflheim save file</code></td></tr><tr><td>no line 2</td><td><code>the HERO line is missing</code></td></tr><tr><td>a damaged or impossible HERO line</td><td>whatever <code>Hero.fromSaveLine</code> throws: don't catch it</td></tr><tr><td>no line 3</td><td><code>the DEPTH line is missing</code></td></tr><tr><td>line 3 doesn't start with the word <code>DEPTH</code></td><td><code>expected a DEPTH line, found: </code> + the line</td></tr><tr><td>line 3 has missing or non-number fields</td><td><code>damaged DEPTH line: </code> + the line</td></tr><tr><td>fewer than 5 VISITED lines</td><td><code>expected 5 VISITED lines, found 4</code></td></tr><tr><td>a VISITED line doesn't start with <code>VISITED,</code>, isn't followed by exactly 5 marks, or has a mark other than <code>v</code> or <code>?</code></td><td><code>damaged VISITED line: </code> + the line</td></tr><tr><td>an impossible position</td><td>whatever <code>Depth.restore</code> throws: don't catch it</td></tr></tbody>
 </table>
@@ -640,7 +641,7 @@ You leave Niflheim for now.
 The layout is damaged: depth1.txt line 4: expected 5 symbols, found 4</pre>
 
 <h2>Grading (100 points)</h2>
-<table>
+<table><caption>Grading (100 points)</caption>
 <thead><tr><th scope="col">Part</th><th scope="col">Points</th><th scope="col">How it's checked</th></tr></thead>
 <tbody><tr><td>Unit tests</td><td>45</td><td>autograder: 21 checks, including layouts, a save-and-load round trip, and damaged saves not in the tester</td></tr><tr><td>Niflheim output matches the 4 sample runs + 1 hidden run</td><td>20</td><td>autograder (4 points per run)</td></tr><tr><td>Code quality</td><td>10</td><td>try-with-resources for every file; constants used (<code>HEADER</code>, <code>SYMBOLS</code>, <code>Depth.SIZE</code>); no exception swallowed silently</td></tr><tr><td>Oral review</td><td>25</td><td>a 5-minute conversation about your code</td></tr></tbody>
 </table>

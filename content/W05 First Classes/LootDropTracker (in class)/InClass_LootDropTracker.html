@@ -374,6 +374,7 @@
       break-inside: avoid;
     }
   }
+  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 .35em; }
 </style>
 </head>
 <body>
@@ -395,7 +396,7 @@
 
 <h2>Part 1 — Public interface</h2>
 <p class="hint">Begin after lecture sections 1–2 (Discovery and Specification).</p>
-<table>
+<table><caption>Part 1 — Public interface</caption>
 <thead><tr><th scope="col">Method header</th><th scope="col">Description</th><th scope="col">Type</th></tr></thead>
 <tbody><tr><td><code>void collectLoot(int gold)</code></td><td>Records a loot drop</td><td>?</td></tr><tr><td><code>int getTotalGold()</code></td><td>Returns the total gold earned</td><td>?</td></tr><tr><td><code>int getDropCount()</code></td><td>Returns the number of drops</td><td>?</td></tr><tr><td><code>double getAverageValue()</code></td><td>Returns the average gold per drop</td><td>?</td></tr><tr><td><code>void reset()</code></td><td>Resets for a new descent</td><td>?</td></tr></tbody>
 </table>
@@ -441,7 +442,7 @@ After 2x multiplier: Total = 1300</pre>
 
 <h2>Part 5 — Independent work (outside class)</h2>
 <p><strong>5a.</strong> Add <code>public String getRarityTier()</code>, an accessor:</p>
-<table>
+<table><caption>Part 5 — Independent work (outside class)</caption>
 <thead><tr><th scope="col">Average gold</th><th scope="col">Returns</th></tr></thead>
 <tbody><tr><td>400 and above</td><td><code>"Legendary"</code></td></tr><tr><td>250–399</td><td><code>"Epic"</code></td></tr><tr><td>100–249</td><td><code>"Rare"</code></td></tr><tr><td>below 100</td><td><code>"Common"</code></td></tr><tr><td>no drops yet</td><td><code>"N/A"</code></td></tr></tbody>
 </table>

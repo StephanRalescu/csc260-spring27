@@ -379,6 +379,7 @@
       break-inside: avoid;
     }
   }
+  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 .35em; }
 </style>
 </head>
 <body>
@@ -403,7 +404,7 @@
 
 <h2>What your final game must do</h2>
 <p>These are the requirements PA7 will hold you to. Your design must cover all of them.</p>
-<table>
+<table><caption>What your final game must do</caption>
 <thead><tr><th scope="col">Area</th><th scope="col">Required</th></tr></thead>
 <tbody><tr><td>World</td><td>three depths, each a 5 × 5 grid of rooms read from a layout file; stairs lead down; the Jötunn waits on depth 3</td></tr><tr><td>Hero</td><td>HP, attack, defense, gold, XP and levels; a pack of up to 8 items; one equipped weapon and one equipped armor</td></tr><tr><td>Items</td><td>weapons, armor, potions, and runes, as in the design's item table; potions and runes are used up</td></tr><tr><td>Enemies</td><td>Draugr, Frost Wolf, Troll, Jötunn, each fighting as described (two strikes, regeneration, frost breath)</td></tr><tr><td>Commands</td><td><code>n s e w</code>, <code>look</code>, <code>map</code>, <code>attack</code>, <code>use</code> <em>item</em>, <code>equip</code> <em>item</em>, <code>inv</code>, <code>stats</code>, <code>save</code>, <code>load</code>, <code>help</code>, <code>quit</code></td></tr><tr><td>Files</td><td>save and load the whole game; damaged or missing files never crash it</td></tr><tr><td>Leaderboard</td><td>finished games are recorded and listed in order: deeper first, then more gold, then fewer turns</td></tr><tr><td>Your feature</td><td><strong>one feature of your own</strong>, small enough to finish: a merchant, a new enemy, a new item kind, traps, a map legend, a difficulty setting...</td></tr></tbody>
 </table>
@@ -417,10 +418,10 @@
 <li><strong>One walkthrough.</strong> Pick a scenario that uses your own feature. List, in order, which class does what.</li>
 </ol>
 
-<h2>Grading (20 points, Active Learning)</h2>
-<table>
+<h2>Grading (200 points, Active Learning)</h2>
+<table><caption>Grading (200 points, Active Learning)</caption>
 <thead><tr><th scope="col">Part</th><th scope="col">Points</th><th scope="col">Full credit when...</th></tr></thead>
-<tbody><tr><td>Requirements</td><td>3</td><td>complete, in your words, with a sample of play and a clear own feature</td></tr><tr><td>Classes</td><td>3</td><td>sensible classes; four rejected nouns with correct reasons</td></tr><tr><td>CRC cards</td><td>6</td><td>every class; responsibilities high-level; collaborations match on both cards</td></tr><tr><td>UML diagram</td><td>6</td><td>every class; all three relationships, each used correctly (is-a, has-a, knows-about)</td></tr><tr><td>Walkthrough</td><td>2</td><td>the steps follow your cards; any gap you found is fixed</td></tr></tbody>
+<tbody><tr><td>Requirements</td><td>30</td><td>complete, in your words, with a sample of play and a clear own feature</td></tr><tr><td>Classes</td><td>30</td><td>sensible classes; four rejected nouns with correct reasons</td></tr><tr><td>CRC cards</td><td>60</td><td>every class; responsibilities high-level; collaborations match on both cards</td></tr><tr><td>UML diagram</td><td>60</td><td>every class; all three relationships, each used correctly (is-a, has-a, knows-about)</td></tr><tr><td>Walkthrough</td><td>20</td><td>the steps follow your cards; any gap you found is fixed</td></tr></tbody>
 </table>
 
 <h2>Hints</h2>

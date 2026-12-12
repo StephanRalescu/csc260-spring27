@@ -379,6 +379,7 @@
       break-inside: avoid;
     }
   }
+  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 .35em; }
 </style>
 </head>
 <body>
@@ -399,7 +400,7 @@
 
 <h2>Part 1 — Sum, minimum, maximum, average</h2>
 <p class="hint">Begin after the lecture section on sum, minimum, and the most valuable item.</p>
-<table>
+<table><caption>Part 1 — Sum, minimum, maximum, average</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Returns</th></tr></thead>
 <tbody><tr><td><code>int total()</code></td><td>the sum of the gems</td></tr><tr><td><code>int smallest()</code></td><td>the smallest gem, or 0 if the chest is empty</td></tr><tr><td><code>int largest()</code></td><td>the largest gem, or 0 if the chest is empty</td></tr><tr><td><code>double average()</code></td><td>the average gem value, or 0.0 if the chest is empty</td></tr></tbody>
 </table>
@@ -407,7 +408,7 @@
 
 <h2>Part 2 — Removing</h2>
 <p class="hint">Begin after the lecture section on removing elements and filtering.</p>
-<table>
+<table><caption>Part 2 — Removing</caption>
 <thead><tr><th scope="col">Method</th><th scope="col">Does</th></tr></thead>
 <tbody><tr><td><code>boolean removeAt(int pos)</code></td><td>removes the gem at <code>pos</code> (0-based) by moving the <strong>last</strong> gem into its place (a chest has no order). Returns <code>false</code> and changes nothing if <code>pos</code> isn't a used slot.</td></tr><tr><td><code>int removeAllBelow(int threshold)</code></td><td>removes every gem worth <strong>less than</strong> <code>threshold</code>, keeping the others in their order. Returns how many it removed. One pass, two indexes, as in the lecture's <code>removeKind</code>.</td></tr></tbody>
 </table>

@@ -379,6 +379,7 @@
       break-inside: avoid;
     }
   }
+  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 .35em; }
 </style>
 </head>
 <body>
@@ -396,7 +397,7 @@
 </div>
 <p><strong>Instructions:</strong> put every file from <code>given/</code> and <code>starter/</code> in one folder (IntelliJ, VS Code, or the terminal all work). Don't change any given file. Complete each part right after the matching lecture section.</p>
 
-<table>
+<table><caption>Files</caption>
 <thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
 <tbody><tr><td><code>Dice</code>, <code>Character</code>, <code>Hero</code></td><td>as in Week 11, except that <code>Dice</code> is now a <code>final</code> class and <code>Character.takeDamage</code> is a <code>final</code> method</td></tr><tr><td><code>Enemy</code></td><td>now <strong>abstract</strong>, with <code>public abstract void takeTurn(Hero hero)</code>, <code>strike(hero)</code>, the <strong>protected</strong> helper <code>strike(hero, ignoreDefense)</code>, and <code>toString()</code></td></tr><tr><td><code>IceBat</code>, <code>Jotunn</code></td><td>the lecture's monsters: examples to copy from</td></tr><tr><td><code>Arena</code></td><td>fights a new hero against each monster on the roster, 20 seeded fights each, then shows one fight in full</td></tr><tr><td><code>MonsterCheck</code></td><td>checks every monster on the roster</td></tr><tr><td><code>MyMonster</code>, <code>Monsters</code> (starter)</td><td>your monster, and the roster you add it to</td></tr></tbody>
 </table>
@@ -409,7 +410,7 @@
 <strong>1d.</strong> Add your monster at the end of <code>Monsters.roster()</code>: one line. Run <code>MonsterCheck</code> until every line says <code>ok</code>.</p>
 
 <h3>The menu</h3>
-<table>
+<table><caption>The menu</caption>
 <thead><tr><th scope="col">Monster</th><th scope="col">name, HP, attack, defense, gold, XP</th><th scope="col">On its turn</th></tr></thead>
 <tbody><tr><td><code>Mare</code></td><td><code>"Mare", 22, 8, 4, 12, 45</code></td><td>If the hero has <strong>more than half</strong> their max HP (<code>hero.getHp() &gt; hero.getMaxHp() / 2</code>): print <code>The Mare rides your dreams...</code>, strike, then heal itself by <strong>half the damage</strong> (<code>damage / 2</code>). If it recovered any HP, print <code>The Mare feeds and recovers N HP.</code> Otherwise it just strikes.</td></tr><tr><td><code>FireGiant</code></td><td><code>"Fire Giant", 40, 7, 3, 40, 150</code></td><td>Has a <code>boolean</code> field <code>charged</code>, <code>false</code> at first. Not charged: print <code>The Fire Giant raises its burning sword.</code> and become charged (no attack). Charged: print <code>The Fire Giant swings twice!</code>, strike, strike again <strong>if the hero is still alive</strong>, and stop being charged.</td></tr><tr><td><code>IceWraith</code></td><td><code>"Ice Wraith", 20, 7, 7, 15, 50</code></td><td>Rolls <code>Dice.roll(2)</code>. On a 1: print <code>The Ice Wraith flickers out of sight.</code> (no attack). On a 2: print <code>The Ice Wraith's cold touch passes through your armor.</code> and strike <strong>ignoring the hero's defense</strong>, using the protected helper.</td></tr><tr><td>your own</td><td>your choice</td><td>Must use at least one of: a field of its own, <code>Dice</code>, the protected <code>strike(hero, true)</code>, or <code>heal</code>. It must print what it does every turn, and it may not copy the damage formula: hurt the hero only through <code>strike</code>.</td></tr></tbody>
 </table>

@@ -374,6 +374,7 @@
       break-inside: avoid;
     }
   }
+  caption { caption-side: top; text-align: left; font-weight: 600; padding: 0 0 .35em; }
 </style>
 </head>
 <body>
@@ -409,11 +410,11 @@
 
 <h2>The game rules you need</h2>
 <p>These come from the Niflheim design and are already in the starter file as <code>final</code> constants. Use the constant names in your code, never the raw numbers.</p>
-<table>
+<table><caption>The game rules you need: Rule and Value</caption>
 <thead><tr><th scope="col">Rule</th><th scope="col">Value</th></tr></thead>
 <tbody><tr><td>Hero base HP / attack / defense / gold</td><td>30 / 5 / 2 / 10</td></tr><tr><td>Training points</td><td>4 (attack points chosen by the player; the rest go to defense)</td></tr><tr><td>Damage per hit</td><td><code>max(1, attackerAttack + roll - defenderDefense)</code></td></tr><tr><td>Preview die roll</td><td>every roll is <strong>3</strong> (real dice arrive in PA2)</td></tr></tbody>
 </table>
-<table>
+<table><caption>The game rules you need: Enemy, HP, Attack and Defense</caption>
 <thead><tr><th scope="col">Enemy</th><th scope="col">HP</th><th scope="col">Attack</th><th scope="col">Defense</th></tr></thead>
 <tbody><tr><td>Draugr</td><td>18</td><td>4</td><td>3</td></tr><tr><td>Frost Wolf</td><td>12</td><td>5</td><td>1</td></tr><tr><td>Troll</td><td>30</td><td>6</td><td>2</td></tr><tr><td>Jotunn</td><td>60</td><td>8</td><td>4</td></tr></tbody>
 </table>
@@ -439,7 +440,7 @@
 
 <h2>Part 4 — Fight preview <span class="concept-tag">INTEGER MATH</span></h2>
 <p>For each enemy, compute four numbers, assuming <strong>every roll is 3</strong>:</p>
-<table>
+<table><caption>Part 4 — Fight preview</caption>
 <thead><tr><th scope="col">Value</th><th scope="col">Meaning</th><th scope="col">Formula</th></tr></thead>
 <tbody><tr><td><code>dealt</code></td><td>damage the hero deals per hit</td><td><code>max(1, heroAttack + 3 - enemyDefense)</code></td></tr><tr><td><code>hits</code></td><td>hits the hero needs to defeat it</td><td><code>enemyHp / dealt</code>, rounded <strong>up</strong></td></tr><tr><td><code>taken</code></td><td>damage the hero takes per hit</td><td><code>max(1, enemyAttack + 3 - heroDefense)</code></td></tr><tr><td><code>survive</code></td><td>hits the hero can take before reaching 0 HP</td><td><code>heroHp / taken</code>, rounded <strong>up</strong></td></tr></tbody>
 </table>
@@ -517,7 +518,7 @@ Jotunn          6    10      7       5  AVOID</pre>
 <div class="warning"><strong>Notice the repetition.</strong> You compute the same four formulas four times, with only the enemy's numbers changed. That's on purpose. In PA2 you'll replace the copies with <em>methods</em>, and see why programmers write them.</div>
 
 <h2>Grading (100 points)</h2>
-<table>
+<table><caption>Grading (100 points)</caption>
 <thead><tr><th scope="col">Part</th><th scope="col">Points</th><th scope="col">How it's checked</th></tr></thead>
 <tbody><tr><td>Output matches the 3 sample runs + 2 hidden runs</td><td>60</td><td>autograder (12 points per run)</td></tr><tr><td>Code quality: constants used instead of raw numbers, clear variable names, consistent indentation</td><td>15</td><td>instructor review</td></tr><tr><td>Oral review</td><td>25</td><td>a 5-minute conversation about your code</td></tr></tbody>
 </table>

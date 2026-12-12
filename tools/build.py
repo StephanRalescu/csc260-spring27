@@ -626,7 +626,7 @@ def main():
             th["scope"] = "col"
             for s in th.find_all("strong"):
                 s.unwrap()
-    first = ssoup.find("p")
+    first = ssoup.find(["p", "h2"])  # the course title: a paragraph, or a heading since Dec 11
     if first and "Object-Oriented Programming I" in first.get_text():
         first.decompose()  # the page title says it
     pdf = publish_file("CSC260_Spring27_Syllabus_Ralescu.pdf", "syllabus")
