@@ -39,7 +39,7 @@ the site.
      wrong weekday or a misplaced event, and the fix belongs in the syllabus, not here.
    - The kit files in `data/holdback.yml` go to the private repo's clone,
      `../csc260-spring27-holdback`, not to `content/`. If sync says that clone has changes, list
-     them for Stephan. After his OK, commit and push it along with this repo. The daily
+     them for Stephan. After his OK, commit and push it along with this repo. The hourly
      `release.yml` workflow publishes each held file on its release date; never put one in
      `content/` or anywhere else in this repo.
 3. Review the changes with `git status` and `git diff --stat`. Then show Stephan a short summary:

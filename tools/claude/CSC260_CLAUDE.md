@@ -114,7 +114,7 @@ would publish, such as a key file out of its `key` folder.
 **Held kit files.** Some PA kit files in `given/` folders stay off the site until a release date.
 `site/data/holdback.yml` lists each one with its date.
 - Edit them in `Spring27/` like any other file. The next sync copies them to the private repo
-  `csc260-spring27-holdback`, not to the site, and a daily workflow publishes each one on its date.
+  `csc260-spring27-holdback`, not to the site, and an hourly workflow publishes each one on its date.
 - Never move, rename or copy one to another place in `Spring27/`: the sync would treat the new
   path as an ordinary file and publish it early.
 - If a PA's due date moves, its checkpoint date moves too. Tell Stephan that `holdback.yml` needs

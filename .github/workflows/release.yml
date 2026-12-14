@@ -1,12 +1,13 @@
 name: Release held files on their dates
 
-# Every day at 05:15 UTC (00:15 New York time in winter, 01:15 after DST starts), rebuild and
-# redeploy the site with the same build as a push (pages.yml). Each held file in data/holdback.yml
-# goes live on the first run after 12:00 a.m. on its release date. It commits nothing, so running
-# it again gives the same site.
+# Every hour at :15, rebuild and redeploy the site with the same build as a push (pages.yml).
+# Each held file in data/holdback.yml goes live on the first run after 12:00 a.m. New York time on
+# its release date. Hourly because GitHub can start a scheduled run many hours late (a daily
+# 05:15 UTC run started about 15 hours late in Dec 2026). It commits nothing, so running it again
+# gives the same site.
 on:
   schedule:
-    - cron: "15 5 * * *"
+    - cron: "15 * * * *"
   workflow_dispatch:
 
 permissions:
