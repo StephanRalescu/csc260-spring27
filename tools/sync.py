@@ -43,6 +43,7 @@ PUBLISH_EXT = {".ipynb", ".html", ".java", ".txt", ".sav", ".jpg", ".png", ".pdf
 SKIP_PUBLIC = [
     (r"^0\d_.*\.md$", "planning document (instructor)"),
     (r"^brand/", "brand source (the site keeps its own copy of the logo)"),
+    (r"^W01 [^/]+/W01 (Setup|INF 120 Skills) Check\.ipynb$", "Week 1 checks (kept off the site)"),
 ]
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"

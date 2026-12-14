@@ -12,6 +12,7 @@ DENY = [
     (r"(^|/)_superseded(/|$)", "superseded files"),
     (r"(^|/)_canvas_upload(/|$)", "Canvas upload copies"),
     (r"(^|/)CSC299(/|$)", "CSC 299 independent study"),
+    (r"(^|/)_to_delete(/|$)", "scratch files to delete"),
     (r"(^|/)grading(/|$)", "grader and hidden-run inputs"),
     (r"(^|/)instructor[^/]*(/|$)", "instructor folders"),
     (r"(^|/)key[^/]*(/|$)", "answer keys and checkpoints"),
